@@ -32,6 +32,14 @@ fun open(activity: Activity) {
     openFlagsScreen(activity)
 }
 
+/** Drops the cached values after a backup restore wrote the preferences directly. */
+@Export
+fun reload() {
+    overrides = null
+    seen = null
+    lastFlush = 0L
+}
+
 @Export
 fun booleanOverride(key: String?, original: Boolean): Boolean =
     override(key, original) { it.toBooleanStrictOrNull() }

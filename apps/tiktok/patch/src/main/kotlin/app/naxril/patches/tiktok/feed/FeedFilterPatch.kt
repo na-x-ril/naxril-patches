@@ -49,6 +49,11 @@ val feedFilter =
                 FeedFilterSettings.hideDrama,
                 FeedFilterSettings.viewsRange,
                 FeedFilterSettings.likesRange,
+                // Shown in the range dialog, hidden on the page by the host's stored layout.
+                FeedFilterSettings.minViews,
+                FeedFilterSettings.maxViews,
+                FeedFilterSettings.minLikes,
+                FeedFilterSettings.maxLikes,
             ),
         )
 

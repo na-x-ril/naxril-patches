@@ -93,6 +93,8 @@ object DownloadSettings : SettingsGroup(TikTokStrings) {
 }
 
 object BackupSettings : SettingsGroup(TikTokStrings) {
+    val backupAll by action(icon = Vector.lucide("upload"))
+    val restoreAll by action(icon = Vector.lucide("download"))
     val resetSettings by action(icon = Vector.lucide("rotate-ccw"))
 }
 

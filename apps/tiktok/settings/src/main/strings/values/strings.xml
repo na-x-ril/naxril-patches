@@ -122,6 +122,10 @@
     <string name="export_settings_summary">Save every setting and the imported fonts to a JSON file.</string>
     <string name="import_settings">Import settings</string>
     <string name="import_settings_summary">Load settings and the imported fonts from a JSON file.</string>
+    <string name="backup_all">Back up all</string>
+    <string name="backup_all_summary">Save every setting, feature-flag override and the custom font path to one file.</string>
+    <string name="restore_all">Restore all</string>
+    <string name="restore_all_summary">Load settings, feature-flag overrides and the custom font path from a backup file.</string>
     <string name="reset_settings">Reset to defaults</string>
     <string name="reset_settings_summary">Every switch in this bundle goes back to its default. This cannot be undone.</string>
     <string name="reset_settings_confirm">Reset</string>

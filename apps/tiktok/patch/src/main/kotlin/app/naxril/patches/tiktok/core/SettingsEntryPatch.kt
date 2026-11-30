@@ -37,6 +37,8 @@ val settingsGear =
             section(
                 TikTokSettingsPages.Misc,
                 TikTokStrings.sectionSettingsBackup,
+                BackupSettings.backupAll,
+                BackupSettings.restoreAll,
                 BackupSettings.resetSettings,
             ),
         )
@@ -87,6 +89,8 @@ val settingsGear =
                     int(gear),
                 )
             }
+            onAction(BackupSettings.backupAll) { call(SettingsBackup.backup, activity) }
+            onAction(BackupSettings.restoreAll) { call(SettingsBackup.restore, activity) }
             onAction(BackupSettings.resetSettings) { call(SettingsBackup.resetSettings, activity) }
         }
     }
