@@ -13,15 +13,15 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
-import android.view.Window
 import android.view.WindowInsetsController
-import android.view.WindowManager
 import android.widget.BaseAdapter
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
 import app.naxril.bundle.ReseamPatches
+import app.naxril.bundle.DialogButton
+import app.naxril.bundle.dialogSurface
 import app.reseam.runtime.Export
 import app.reseam.runtime.ui.ListItem
 import app.reseam.runtime.ui.Tokens
@@ -270,84 +270,33 @@ private class FlagsDialog(private val activity: Activity, private val ui: Ui) {
     }
 
     private fun edit(entry: Entry) {
-        val edit = Dialog(activity)
-        edit.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        val padding = ui.px(Tokens.SPACE_XXL.toFloat())
-        val container =
-            LinearLayout(activity).apply {
-                orientation = LinearLayout.VERTICAL
-                background = ui.shape(ui.colors.surfaceContainerHigh, Tokens.RADIUS_XL.toFloat())
-                setPadding(0, padding, 0, padding)
-            }
-        val header =
-            LinearLayout(activity).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(padding, 0, padding, 0)
-            }
-        header.addView(
-            ui.text(entry.key, ui.type.headlineSmall, ui.colors.onSurface),
-            matchWidth(),
-        )
-        header.addView(
-            ui.text(entry.details(), ui.type.bodyMedium, ui.colors.onSurfaceVariant).apply {
-                setPadding(0, ui.px(Tokens.SPACE_LG.toFloat()), 0, 0)
-            },
-            matchWidth(),
-        )
-        container.addView(header, matchWidth())
         val input = ui.textField("Value").text(entry.override ?: entry.default)
-        container.addView(
-            input,
-            matchWidth().apply {
-                leftMargin = padding
-                rightMargin = padding
-                topMargin = ui.px(Tokens.SPACE_LG.toFloat())
-            },
-        )
-        val buttons =
-            LinearLayout(activity).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = android.view.Gravity.END or android.view.Gravity.CENTER_VERTICAL
-                setPadding(padding, ui.px(Tokens.SPACE_LG.toFloat()), padding - ui.px(12f), 0)
+        val actions =
+            buildList {
+                add(DialogButton("Cancel") {})
+                if (entry.override != null) {
+                    add(
+                        DialogButton("Remove") {
+                            removeOverride(entry.key)
+                            entry.override = null
+                            update(entry)
+                        },
+                    )
+                }
+                add(
+                    DialogButton("Set", 76f, 12f) {
+                        setOverride(entry.key, input.text)
+                        entry.override = input.text
+                        update(entry)
+                    },
+                )
             }
-        buttons.addView(
-            actionButton("Cancel") { edit.dismiss() },
-            buttonParams(1f, buttons.childCount),
-        )
-        if (entry.override != null) {
-            buttons.addView(
-                actionButton("Remove") {
-                    removeOverride(entry.key)
-                    entry.override = null
-                    update(entry)
-                    edit.dismiss()
-                },
-                buttonParams(1f, buttons.childCount),
-            )
-        }
-        buttons.addView(
-            actionButton("Set") {
-                setOverride(entry.key, input.text)
-                entry.override = input.text
-                update(entry)
-                edit.dismiss()
-            },
-            buttonParams(1.15f, buttons.childCount),
-        )
-        container.addView(buttons, matchWidth())
-        edit.setContentView(container)
-        edit.window?.let { window ->
-            window.setBackgroundDrawable(ColorDrawable(0))
-            window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-            window.setDimAmount(Tokens.SCRIM)
-            val width =
-                (activity.resources.displayMetrics.widthPixels -
-                        2 * ui.px((Tokens.SPACE_XXXL + Tokens.SPACE_SM).toFloat()))
-                    .coerceAtMost(ui.px(Tokens.DIALOG_MAX_WIDTH.toFloat()))
-                    .coerceAtLeast(ui.px(Tokens.DIALOG_MIN_WIDTH.toFloat()))
-            window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT)
-        }
-        edit.show()
+        dialogSurface(activity, ui)
+            .title(entry.key)
+            .message(entry.details())
+            .content(input)
+            .actions(*actions.toTypedArray())
+            .show()
     }
 
     private fun confirmReset() {
@@ -372,14 +321,6 @@ private class FlagsDialog(private val activity: Activity, private val ui: Ui) {
         entry.search = entry.searchText()
         applyFilter()
     }
-
-    private fun actionButton(label: String, onClick: () -> Unit) =
-        ui.button(label) { onClick() }
-
-    private fun buttonParams(weight: Float, index: Int) =
-        LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, weight).apply {
-            if (index > 0) marginStart = ui.px(Tokens.SPACE_SM.toFloat())
-        }
 
     private fun searchHint() =
         if (entries.isEmpty()) "Search flags" else "Search ${entries.size} flags"
