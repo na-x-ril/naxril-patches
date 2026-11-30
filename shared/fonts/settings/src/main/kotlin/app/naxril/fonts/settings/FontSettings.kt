@@ -8,6 +8,7 @@ import app.reseam.patch.settings.SettingsGroup
 import app.reseam.patch.settings.Vector
 import app.reseam.patch.settings.action
 import app.reseam.patch.settings.choice
+import app.reseam.patch.settings.text
 
 object FontSettings : SettingsGroup(FontStrings) {
     val font by
@@ -20,5 +21,8 @@ object FontSettings : SettingsGroup(FontStrings) {
             ),
             icon = Vector.lucide("type"),
         )
-    val fontFile by action(icon = Vector.lucide("file-type"))
+
+    val fontFile by text(default = "", icon = Vector.lucide("file-type"))
+
+    val pickFontFile by action(icon = Vector.lucide("file-type"))
 }

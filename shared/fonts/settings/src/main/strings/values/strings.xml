@@ -5,7 +5,9 @@
     <string name="font_app">App font</string>
     <string name="font_system">System font</string>
     <string name="font_custom">Custom font</string>
-    <string name="font_file">Font file</string>
-    <string name="font_file_summary">A .ttf or .otf file for Custom font.</string>
+    <string name="font_file">Font file path</string>
+    <string name="font_file_summary">Path of a .ttf or .otf file for Custom font.</string>
+    <string name="pick_font_file">Pick font file</string>
+    <string name="pick_font_file_summary">Choose a font from the system file picker.</string>
     <string name="font_file_unreadable">This file is not a font</string>
 </resources>

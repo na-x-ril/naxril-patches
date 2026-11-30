@@ -23,7 +23,7 @@ import app.reseam.patch.settings.SettingsSection
 import app.reseam.patch.settings.onAction
 import app.reseam.patch.types.MethodRef
 
-val fontSettings = arrayOf(FontSettings.font, FontSettings.fontFile)
+val fontSettings = arrayOf(FontSettings.font, FontSettings.fontFile, FontSettings.pickFontFile)
 
 /** Draws [app]'s text in the font chosen in its settings; [section] places [fontSettings] on [host]'s screen. */
 fun customFontFor(app: CompatiblePackage, host: SettingsHost, section: SettingsSection): ReseamPatch =
@@ -34,7 +34,7 @@ fun customFontFor(app: CompatiblePackage, host: SettingsHost, section: SettingsS
 
         execute {
             appEntry { Fonts.init(application) }
-            onAction(FontSettings.fontFile) { Fonts.pickFont(activity) }
+            onAction(FontSettings.pickFontFile) { call(Fonts.pickFont, activity) }
 
             // Compose and custom text renderers set the typeface on a paint; the platform's text views
             // set it on theirs internally, so text views are covered by their own setTypeface.
