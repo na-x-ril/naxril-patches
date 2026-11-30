@@ -1,87 +1,139 @@
 <p align="center">
-  <img src="https://reseam.app/logo.svg" alt="Reseam logo" width="96">
+  <img src="https://reseam.app/logo.svg" width="96" alt="Reseam">
 </p>
 
-<h1 align="center">Reseam patch bundle template</h1>
+<h1 align="center">naxril Patches</h1>
 
-Start here to write your own patches for [Reseam](https://reseam.app). Copy this repository, rename a few things, and you have a bundle that builds, signs itself, and publishes releases Reseam Manager can install.
+<p align="center">
+  Reseam patches for TikTok, ported from
+  <a href="https://github.com/na-x-ril/onlynazril-patches">onlynazril-patches</a>
+  with adjustments for the Reseam runtime.
+</p>
 
-It ships two example patches that work on any app:
+<p align="center">
+  <a href="https://reseam.app/add/?url=https%3A%2F%2Fgithub.com%2Fna-x-ril%2Fnaxril-patches">
+    <img src=".github/assets/add-to-reseam.svg" alt="Add to Reseam">
+  </a>
+</p>
 
-- `Enable debugging` edits the manifest.
-- `Allow screenshots` redirects calls into Kotlin code shipped in the bundle (an extension).
+## Compatibility
 
-The [docs](https://reseam.app/docs/authoring/start/) walk through this template step by step.
+| App | Package | Versions |
+|---|---|---|
+| TikTok | `com.zhiliaoapp.musically` | `47.9.3`–`48.0.2` |
+
+The bundle targets Reseam engine `1.2.0`.
+
+This is the first public port. Behavior and defaults are being aligned with
+onlynazril-patches, so expect changes between minor releases.
 
 ## Patches
 
-<!-- patches:start -->
-<!-- patches:end -->
+| Patch | What it does |
+|---|---|
+| AMOLED theme | Turns every dark surface colour black, keeping alpha. |
+| App refresh rate | Sets the app's preferred display refresh rate: Default, 60, 90, or 120 fps. |
+| Copy comments without username | Copies only the comment text, without the author name. |
+| Custom font | Shows the app in the system font or a font file you choose. |
+| Downloads | Saves videos and photos without the watermark when TikTok exposes the download address. |
+| Feature flag overrides | Sets TikTok's server settings and experiments by key. |
+| Feed filter | Removes ads, survey cards, LIVE items, drama videos, and videos outside a view- or like-count range from the feed. |
+| Handle, time & region | Shows @handles, the region, and the post time on feed videos and comments, including comment polls, and copies a handle on hold. |
+| Hide CAPTCHA popups | Skips the risk-control puzzle TikTok shows while browsing. |
+| Hide search bar under videos | Hides the suggested search bar under videos. |
+| Keep screen on | Keeps the display awake while TikTok is open. |
+| Keep the refresh rate | Stops TikTok from lowering your screen's refresh rate. |
+| Pause image search | Hides the image-search entries TikTok shows while a video is paused. |
+| Profile background | Answers the gate that carries the profile background. |
+| Reseam settings button | Adds a button to the Profile tab that opens Reseam Settings. |
+| Resume playback | Continues a video from the position TikTok stored, with start and end skips. |
+| Speed up only | Holding the like or comment button only speeds the video up. It no longer likes or opens the comments; a tap still does. |
 
-## Setup
+Most patches have their own setting. After patching, open the gear on the Profile tab to reach them.
 
-- JDK 17.
-- Android SDK, with `ANDROID_HOME` pointing at it.
-- The `reseam` CLI, on `PATH` or at the path in `RESEAM_BIN`. Use the version that matches the plugin version in `settings.gradle.kts`. Releases ship Linux x64 and Windows x64 binaries; on other platforms [build it from source](https://reseam.app/docs/cli/install/).
-- A signing key: `reseam bundle keygen --out ~/.reseam/bundle-signing.key`. It prints the public key users will trust. Keep the key file private and out of the repository.
+## Install
 
-## Make it yours
+1. Install [Reseam Manager](https://reseam.app/download/).
+2. Open the Add to Reseam link above, or add this repository as a patch source.
+3. Download a clean TikTok APK.
+4. Select the patches and patch the APK.
+5. Install the patched APK.
 
-1. Set `name`, `author`, and `description` in `manifest.toml`, and `rootProject.name` in `settings.gradle.kts`.
-2. Rename `apps/example` to the app you patch and change the `app.example` packages to your own.
-3. Replace the example patches with your own.
+Do not use a TikTok APK that already contains another patch bundle. Patch a clean APK, or extensions can stack and cause crashes, jank, or duplicate UI.
 
-Layout:
+Reseam does not distribute TikTok or patched APKs. This repository contains patches only.
 
-```text
-manifest.toml                     bundle name, author, description
-settings.gradle.kts               Reseam plugin version
-apps/<app>/patch/                 Kotlin patches and their translated names, one module per app
-apps/<app>/extensions/<name>/     Kotlin code injected into the app
-apps/<app>/settings/              in-app settings and translated strings (optional)
-shared/<name>/                    extensions used by more than one app
+## Build
+
+Requirements:
+
+- JDK 17
+- Android SDK, with `ANDROID_HOME` set
+- Reseam CLI `1.2.0` on `PATH`, or `RESEAM_BIN` pointing to it
+
+```bash
+./gradlew bundle
+reseam bundle list --verbose build/reseam/naxril.reseam
 ```
 
-Modules need no build script beyond naming their string table with `reseamStrings`. The `app.reseam.workspace` plugin configures the rest from the layout. How to write patches is in [Your first patch](https://reseam.app/docs/authoring/first_patch/).
+Patch a clean APK:
 
-## Build and test
-
-```shell
-./gradlew bundle
-reseam bundle list build/reseam/example-patches.reseam
+```bash
 reseam patch app.apk \
-  --bundle build/reseam/example-patches.reseam \
-  --trust <public key> \
-  --enable "Enable debugging" \
-  --output patched.apk
+  --bundle build/reseam/naxril.reseam \
+  --trust 47f4f2525f5e1fd4fbc79c2badbe91824bfea7eb8bc55b376dd6bc2552f53775 \
+  --preset all \
+  --output app-patched.apk
 ```
 
 ## Release
 
-The workflow in `.github/workflows/release.yml` runs on `v*` tags, on GitHub and on Forgejo, including Codeberg. It builds and signs the bundle, then [`reseam release patches`](https://reseam.app/docs/cli/release/) adds the release to the `patches.json` of your latest release with the commit subjects since the previous tag as its notes, and publishes both on a release.
+Releases are built by `.github/workflows/release.yml` when a `v*` tag is pushed.
 
-1. Add the signing key as the repository secret `BUNDLE_SIGNING_KEY_B64`: `base64 -w0 ~/.reseam/bundle-signing.key`.
-2. On Forgejo, set the repository variable `RUNNER` to the label of a runner with Java and Node.js. GitHub uses `ubuntu-latest`.
-3. Push a tag: `git tag v0.1.0 && git push origin v0.1.0`.
+One-time setup:
 
-After publishing, the workflow lists the released patches between the `patches:start` and `patches:end` markers in `README.md`, grouped by app, and commits the change to your default branch. Without the markers it leaves the README alone.
+1. Add the bundle signing key as the repository secret `BUNDLE_SIGNING_KEY_B64`:
 
-Share your patch source with this link. It opens Reseam Manager, which shows the source's apps, patches and signing key before adding it, and keeps it up to date from your latest release. Every release lists the link too.
+   ```bash
+   base64 -w0 ~/.reseam/bundle-signing.key
+   ```
+
+2. Keep the original key file backed up. Replacing it makes every user trust the bundle again.
+
+Release:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The workflow builds and signs the bundle, publishes `naxril.reseam` and `patches.json` as release assets, and updates the patch list in this README.
+
+## Signing key
+
+Bundles are signed with this Ed25519 public key:
 
 ```text
-https://reseam.app/add/?url=https%3A%2F%2Fgithub.com%2F<owner>%2F<repo>
+47f4f2525f5e1fd4fbc79c2badbe91824bfea7eb8bc55b376dd6bc2552f53775
 ```
 
-Put it behind the button in `.github/assets/add-to-reseam.svg` at the top of your README:
+Reseam Manager shows this key before adding the source. Compare it with the value above.
 
-```markdown
-[![Add to Reseam](.github/assets/add-to-reseam.svg)](https://reseam.app/add/?url=https%3A%2F%2Fgithub.com%2F<owner>%2F<repo>)
-```
+## Credits
 
-Without Reseam Manager, the link opens a page with the steps to add the source. Publish your public key where users can check it against the one Reseam Manager shows.
+- [onlynazril-patches](https://github.com/na-x-ril/onlynazril-patches): upstream behavior, defaults, and portions of patch logic.
 
-When you move to a new Reseam version, bump the plugin version in `settings.gradle.kts`. The release workflow downloads the CLI of that same version.
+## Acknowledgments
+
+- [Morphe patches template](https://github.com/MorpheApp/morphe-patches-template) and [Morphe patcher](https://github.com/MorpheApp/morphe-patcher): project scaffold and patch-building tooling used by the upstream project. Morphe does not publish the TikTok patches in this bundle; no Morphe TikTok patch code is included.
+- [Reseam](https://reseam.app): engine, patch API, settings runtime, and the template this bundle is built from.
+- [crimera/dexscope](https://github.com/crimera/dexscope): APK and DEX inspection during development.
+- Android SDK and the open-source tools used to inspect and build APKs.
+
+This project is not affiliated with TikTok, ByteDance, Reseam, Morphe, crimera, or the upstream onlynazril project. "Morphe" is referenced only to describe compatibility and lineage, not as part of this project's name or branding.
 
 ## License
 
-AGPL-3.0-or-later.
+AGPL-3.0-or-later. See [LICENSE](LICENSE).
+
+Files derived from GPLv3 projects keep their original copyright and license notices. The source repository is not legal advice; check the upstream notices before redistributing derived files.

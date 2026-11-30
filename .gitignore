@@ -11,6 +11,20 @@ local.properties
 *.key
 *.keystore
 *.jks
+*.apk
+*.idsig
+*.der
+*.pk8
+make.fish
 
 .DS_Store
 Thumbs.db
+
+# Nix: `direnv allow` writes the shell cache here, and nix build leaves result links.
+.direnv/
+/result
+.local/
+
+# Local working notes.
+PLAN.md
+PORTING-STATUS.md

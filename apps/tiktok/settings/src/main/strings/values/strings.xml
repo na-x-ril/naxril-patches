@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="page_feed">Feed</string>
+    <string name="page_feed_summary">Handle, post time, feed filters, resume and search</string>
+    <string name="page_content">Content &amp; appearance</string>
+    <string name="page_content_summary">Comment copy, profile background and font</string>
+    <string name="page_privacy">Privacy</string>
+    <string name="page_privacy_summary">The risk-control CAPTCHA puzzle</string>
+    <string name="page_download">Download</string>
+    <string name="page_download_summary">Watermark and saving posts</string>
+    <string name="page_misc">Misc</string>
+    <string name="page_misc_summary">Display, refresh rate, feature flags and the settings backup</string>
+
+    <string name="section_name">Name</string>
+    <string name="section_region">Region and time</string>
+    <string name="section_feed_filter">Feed filter</string>
+    <string name="section_resume">Resume playback</string>
+    <string name="section_pause">Pause</string>
+    <string name="section_search">Search</string>
+    <string name="section_speed_up">Speed up</string>
+    <string name="section_comments">Comments</string>
+    <string name="section_profile_background">Profile background</string>
+    <string name="section_captcha">Captcha</string>
+    <string name="section_download">Download</string>
+    <string name="section_display">Display</string>
+    <string name="section_refresh_rate">Refresh rate</string>
+    <string name="section_feature_flags">Feature flags</string>
+    <string name="section_settings_backup">Settings backup</string>
+
+    <string name="handle_names">Show @handles</string>
+    <string name="handle_names_summary">Shows the @handle instead of the nickname. Each surface below has its own switch.</string>
+    <string name="handle_feed">Feed videos</string>
+    <string name="handle_feed_summary">Author line, region and post time in the feed.</string>
+    <string name="handle_comments">Comments</string>
+    <string name="handle_comments_summary">Comment authors, their time and region, and the poll date.</string>
+    <string name="copy_handle">Copy handle on hold</string>
+    <string name="copy_handle_summary">Hold a name in the feed or a comment to copy its @handle.</string>
+    <string name="comment_details">Comment time and region</string>
+    <string name="comment_details_summary">Adds the post date and region to comments and polls.</string>
+
+    <string name="region_mode">Display country</string>
+    <string name="region_mode_summary">Show the country after the time. Off hides it; Code is the two-letter code; Name follows the app language.</string>
+    <string name="region_mode_off">Off</string>
+    <string name="region_mode_code">Code</string>
+    <string name="region_mode_name">Name</string>
+    <string name="post_time">Post time</string>
+    <string name="post_time_summary">Show when the video was posted, even when TikTok hides it.</string>
+    <string name="compact_time">Compact time units</string>
+    <string name="compact_time_summary">Remove the space between the number and the unit: 2h, 2mnt.</string>
+    <string name="date_format">Date format</string>
+    <string name="date_format_summary">How a post older than a week is written. Auto follows the app language.</string>
+    <string name="date_format_auto">Auto</string>
+    <string name="date_format_custom">Custom</string>
+    <string name="custom_date_pattern">Custom pattern</string>
+    <string name="custom_date_pattern_summary">A SimpleDateFormat pattern, checked against a real date before it is saved.</string>
+    <string name="hour_in_dates">Hour in dates</string>
+    <string name="hour_in_dates_summary">Show the hour and minute next to the date once it is four weeks old.</string>
+
+    <string name="hide_ads">Filter ads</string>
+    <string name="hide_ads_summary">Drops ads and promoted-music posts, including the full-screen ad at startup.</string>
+    <string name="hide_live">Filter LIVE</string>
+    <string name="hide_live_summary">Hides LIVE videos and the LIVE entry from the feed.</string>
+    <string name="hide_survey">Filter survey cards</string>
+    <string name="hide_survey_summary">Hides TikTok\'s survey cards from the feed.</string>
+    <string name="hide_drama">Filter drama</string>
+    <string name="hide_drama_summary">Hides mini-drama and series videos from the feed.</string>
+    <string name="min_views">Min views</string>
+    <string name="min_views_summary">Hide videos below this play count. Empty leaves it off.</string>
+    <string name="max_views">Max views</string>
+    <string name="max_views_summary">Hide videos above this play count. Empty leaves it off.</string>
+    <string name="min_likes">Min likes</string>
+    <string name="min_likes_summary">Hide videos below this digg count. Empty leaves it off.</string>
+    <string name="max_likes">Max likes</string>
+    <string name="max_likes_summary">Hide videos above this digg count. Empty leaves it off.</string>
+    <string name="views_range">Views range</string>
+    <string name="views_range_summary">Set min and max play counts in one dialog. Empty leaves a bound off.</string>
+    <string name="likes_range">Likes range</string>
+    <string name="likes_range_summary">Set min and max digg counts in one dialog. Empty leaves a bound off.</string>
+
+    <string name="pause_image_search">Disable image search on pause</string>
+    <string name="pause_image_search_summary">Hides the image-search entries while a video is paused.</string>
+
+    <string name="speed_up_only">Speed up only</string>
+    <string name="speed_up_only_summary">A hold on Like or Comments speeds the video up without liking it or opening its comments. A tap still does both.</string>
+
+    <string name="hide_video_search_bar">Hide feed search suggestion</string>
+    <string name="hide_video_search_bar_summary">Hides the Search bar TikTok adds under a video in the feed.</string>
+
+    <string name="resume_playback">Resume playback</string>
+    <string name="resume_playback_summary">Continues a video from the position TikTok stored.</string>
+    <string name="resume_start_seconds">Skip from start</string>
+    <string name="resume_start_seconds_summary">Seconds before a stored position is used.</string>
+    <string name="resume_end_seconds">Skip from end</string>
+    <string name="resume_end_seconds_summary">Seconds before the end that are not resumed.</string>
+
+    <string name="copy_comments_without_username">Copy without username</string>
+    <string name="copy_comments_without_username_summary">Copies only the comment text, without the author name.</string>
+    <string name="profile_background">Profile background</string>
+    <string name="profile_background_summary">Enables the profile background on accounts the rollout has not reached.</string>
+
+    <string name="hide_captcha">Hide CAPTCHA popups</string>
+    <string name="hide_captcha_summary">Skips the risk-control puzzle TikTok shows while browsing.</string>
+
+    <string name="remove_watermark">Remove watermark</string>
+    <string name="remove_watermark_summary">Saves the media without the watermark.</string>
+    <string name="download_any_post">Download any post</string>
+    <string name="download_any_post_summary">Allows saving when the author turned it off.</string>
+    <string name="best_quality">Best quality</string>
+    <string name="best_quality_summary">Takes the highest playback variant the post carries instead of the watermarked download address.</string>
+
+    <string name="keep_screen_on">Keep screen on</string>
+    <string name="keep_screen_on_summary">Keeps the display awake while TikTok is open.</string>
+    <string name="keep_refresh_rate">Keep the refresh rate</string>
+    <string name="keep_refresh_rate_summary">Stops TikTok from lowering your screen\'s refresh rate during videos.</string>
+    <string name="refresh_rate">App refresh rate</string>
+    <string name="refresh_rate_summary">Default, 60, 90 or 120 fps for the app window.</string>
+    <string name="refresh_rate_default">Default (system)</string>
+    <string name="open_flags">Feature flags</string>
+    <string name="open_flags_summary">Browse the flags TikTok has read and override one of them.</string>
+
+    <string name="export_settings">Export settings</string>
+    <string name="export_settings_summary">Save every setting and the imported fonts to a JSON file.</string>
+    <string name="import_settings">Import settings</string>
+    <string name="import_settings_summary">Load settings and the imported fonts from a JSON file.</string>
+    <string name="reset_settings">Reset to defaults</string>
+    <string name="reset_settings_summary">Every switch in this bundle goes back to its default. This cannot be undone.</string>
+    <string name="reset_settings_confirm">Reset</string>
+</resources>

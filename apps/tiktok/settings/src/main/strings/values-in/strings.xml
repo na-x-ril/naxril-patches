@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="page_feed">Feed</string>
+    <string name="page_feed_summary">Handle, waktu posting, filter feed, lanjutkan, dan pencarian</string>
+    <string name="page_content">Konten &amp; tampilan</string>
+    <string name="page_content_summary">Salin komentar, latar profil, dan font</string>
+    <string name="page_privacy">Privasi</string>
+    <string name="page_privacy_summary">Teka-teki CAPTCHA kontrol risiko</string>
+    <string name="page_download">Unduhan</string>
+    <string name="page_download_summary">Watermark dan menyimpan postingan</string>
+    <string name="page_misc">Lainnya</string>
+    <string name="page_misc_summary">Tampilan, refresh rate, feature flag, dan cadangan pengaturan</string>
+
+    <string name="section_name">Nama</string>
+    <string name="section_region">Wilayah dan waktu</string>
+    <string name="section_feed_filter">Filter feed</string>
+    <string name="section_resume">Lanjutkan pemutaran</string>
+    <string name="section_pause">Jeda</string>
+    <string name="section_search">Pencarian</string>
+    <string name="section_speed_up">Percepat</string>
+    <string name="section_comments">Komentar</string>
+    <string name="section_profile_background">Latar profil</string>
+    <string name="section_captcha">Captcha</string>
+    <string name="section_download">Unduhan</string>
+    <string name="section_display">Tampilan</string>
+    <string name="section_refresh_rate">Refresh rate</string>
+    <string name="section_feature_flags">Feature flag</string>
+    <string name="section_settings_backup">Cadangan pengaturan</string>
+
+    <string name="handle_names">Tampilkan @handle</string>
+    <string name="handle_names_summary">Menampilkan @handle sebagai ganti nama panggilan. Tiap permukaan di bawah punya sakelarnya sendiri.</string>
+    <string name="handle_feed">Video feed</string>
+    <string name="handle_feed_summary">Baris penulis, wilayah, dan waktu posting di feed.</string>
+    <string name="handle_comments">Komentar</string>
+    <string name="handle_comments_summary">Penulis komentar, waktu dan wilayahnya, serta tanggal polling.</string>
+    <string name="copy_handle">Salin handle saat ditahan</string>
+    <string name="copy_handle_summary">Tahan nama di feed atau komentar untuk menyalin @handle-nya.</string>
+    <string name="comment_details">Waktu dan wilayah komentar</string>
+    <string name="comment_details_summary">Menambahkan tanggal posting dan wilayah ke komentar dan polling.</string>
+
+    <string name="region_mode">Tampilkan negara</string>
+    <string name="region_mode_summary">Tampilkan negara setelah waktu. Mati menyembunyikannya; Kode adalah dua huruf; Nama mengikuti bahasa aplikasi.</string>
+    <string name="region_mode_off">Mati</string>
+    <string name="region_mode_code">Kode</string>
+    <string name="region_mode_name">Nama</string>
+    <string name="post_time">Waktu posting</string>
+    <string name="post_time_summary">Tampilkan kapan video diposting, meski TikTok menyembunyikannya.</string>
+    <string name="compact_time">Satuan waktu ringkas</string>
+    <string name="compact_time_summary">Hapus spasi antara angka dan satuan: 2j, 2mnt.</string>
+    <string name="date_format">Format tanggal</string>
+    <string name="date_format_summary">Cara menulis postingan yang lebih lama dari seminggu. Otomatis mengikuti bahasa aplikasi.</string>
+    <string name="date_format_auto">Otomatis</string>
+    <string name="date_format_custom">Kustom</string>
+    <string name="custom_date_pattern">Pola kustom</string>
+    <string name="custom_date_pattern_summary">Pola SimpleDateFormat, diperiksa terhadap tanggal nyata sebelum disimpan.</string>
+    <string name="hour_in_dates">Jam pada tanggal</string>
+    <string name="hour_in_dates_summary">Tampilkan jam dan menit di samping tanggal setelah berumur empat minggu.</string>
+
+    <string name="hide_ads">Filter iklan</string>
+    <string name="hide_ads_summary">Membuang iklan dan postingan musik promosi, termasuk iklan layar penuh saat mulai.</string>
+    <string name="hide_live">Filter LIVE</string>
+    <string name="hide_live_summary">Menyembunyikan video LIVE dan entri LIVE dari feed.</string>
+    <string name="hide_survey">Filter kartu survei</string>
+    <string name="hide_survey_summary">Menyembunyikan kartu survei TikTok dari feed.</string>
+    <string name="hide_drama">Filter drama</string>
+    <string name="hide_drama_summary">Menyembunyikan video mini-drama dan serial dari feed.</string>
+    <string name="min_views">Min tayangan</string>
+    <string name="min_views_summary">Sembunyikan video di bawah jumlah tayangan ini. Kosong berarti mati.</string>
+    <string name="max_views">Maks tayangan</string>
+    <string name="max_views_summary">Sembunyikan video di atas jumlah tayangan ini. Kosong berarti mati.</string>
+    <string name="min_likes">Min suka</string>
+    <string name="min_likes_summary">Sembunyikan video di bawah jumlah suka ini. Kosong berarti mati.</string>
+    <string name="max_likes">Maks suka</string>
+    <string name="max_likes_summary">Sembunyikan video di atas jumlah suka ini. Kosong berarti mati.</string>
+    <string name="views_range">Rentang tayangan</string>
+    <string name="views_range_summary">Atur min dan maks tayangan dalam satu dialog. Kosong berarti batas mati.</string>
+    <string name="likes_range">Rentang suka</string>
+    <string name="likes_range_summary">Atur min dan maks suka dalam satu dialog. Kosong berarti batas mati.</string>
+
+    <string name="pause_image_search">Nonaktifkan pencarian gambar saat dijeda</string>
+    <string name="pause_image_search_summary">Menyembunyikan entri pencarian gambar saat video dijeda.</string>
+
+    <string name="speed_up_only">Hanya percepat</string>
+    <string name="speed_up_only_summary">Menahan Suka atau Komentar mempercepat video tanpa menyukainya atau membuka komentarnya. Ketukan tetap melakukan keduanya.</string>
+
+    <string name="hide_video_search_bar">Sembunyikan saran pencarian di feed</string>
+    <string name="hide_video_search_bar_summary">Menyembunyikan bilah Pencarian yang ditambahkan TikTok di bawah video pada feed.</string>
+
+    <string name="resume_playback">Lanjutkan pemutaran</string>
+    <string name="resume_playback_summary">Melanjutkan video dari posisi yang disimpan TikTok.</string>
+    <string name="resume_start_seconds">Lewati dari awal</string>
+    <string name="resume_start_seconds_summary">Detik sebelum posisi tersimpan dipakai.</string>
+    <string name="resume_end_seconds">Lewati dari akhir</string>
+    <string name="resume_end_seconds_summary">Detik sebelum akhir yang tidak dilanjutkan.</string>
+
+    <string name="copy_comments_without_username">Salin tanpa nama pengguna</string>
+    <string name="copy_comments_without_username_summary">Menyalin hanya teks komentar, tanpa nama penulis.</string>
+    <string name="profile_background">Latar profil</string>
+    <string name="profile_background_summary">Mengaktifkan latar profil pada akun yang belum menerima peluncuran fitur.</string>
+
+    <string name="hide_captcha">Sembunyikan popup CAPTCHA</string>
+    <string name="hide_captcha_summary">Melewati teka-teki kontrol risiko yang ditampilkan TikTok saat menjelajah.</string>
+
+    <string name="remove_watermark">Hapus watermark</string>
+    <string name="remove_watermark_summary">Menyimpan media tanpa watermark.</string>
+    <string name="download_any_post">Unduh semua postingan</string>
+    <string name="download_any_post_summary">Mengizinkan penyimpanan saat penulis menonaktifkannya.</string>
+    <string name="best_quality">Kualitas terbaik</string>
+    <string name="best_quality_summary">Mengambil varian pemutaran tertinggi yang dibawa postingan, bukan alamat unduhan ber-watermark.</string>
+
+    <string name="keep_screen_on">Layar tetap menyala</string>
+    <string name="keep_screen_on_summary">Menjaga layar tetap menyala selama TikTok terbuka.</string>
+    <string name="keep_refresh_rate">Pertahankan refresh rate</string>
+    <string name="keep_refresh_rate_summary">Mencegah TikTok menurunkan refresh rate layar saat memutar video.</string>
+    <string name="refresh_rate">Refresh rate aplikasi</string>
+    <string name="refresh_rate_summary">Bawaan, 60, 90, atau 120 fps untuk jendela aplikasi.</string>
+    <string name="refresh_rate_default">Bawaan (sistem)</string>
+    <string name="open_flags">Feature flag</string>
+    <string name="open_flags_summary">Lihat flag yang dibaca TikTok dan timpa salah satunya.</string>
+
+    <string name="export_settings">Ekspor pengaturan</string>
+    <string name="export_settings_summary">Simpan semua pengaturan dan font yang diimpor ke file JSON.</string>
+    <string name="import_settings">Impor pengaturan</string>
+    <string name="import_settings_summary">Muat pengaturan dan font yang diimpor dari file JSON.</string>
+    <string name="reset_settings">Kembalikan ke bawaan</string>
+    <string name="reset_settings_summary">Semua sakelar di bundel ini kembali ke bawaan. Tidak bisa dibatalkan.</string>
+    <string name="reset_settings_confirm">Reset</string>
+</resources>

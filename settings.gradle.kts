@@ -12,7 +12,11 @@ pluginManagement {
 }
 
 plugins {
-    id("app.reseam.workspace") version "1.2.1"
+    id("app.reseam.workspace") version "1.2.0"
 }
 
-rootProject.name = "example-patches"
+rootProject.name = "naxril-patches"
+
+// The `app.reseam.workspace` plugin discovers modules from the layout: one
+// directory per app under `apps/`, one per shared module under `shared/`.
+// Nothing else has to be included here.

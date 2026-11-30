@@ -1,0 +1,115 @@
+// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package app.naxril.tiktok.settings
+
+import app.reseam.patch.settings.Choice
+import app.reseam.patch.settings.SettingsGroup
+import app.reseam.patch.settings.Vector
+import app.reseam.patch.settings.Verbatim
+import app.reseam.patch.settings.action
+import app.reseam.patch.settings.choice
+import app.reseam.patch.settings.text
+import app.reseam.patch.settings.toggle
+
+object FeedSettings : SettingsGroup(TikTokStrings) {
+    // Name
+    val handleNames by toggle(default = true, icon = Vector.lucide("at-sign"))
+    val handleFeed by toggle(default = true, icon = Vector.lucide("clapperboard"))
+    val handleComments by toggle(default = false, icon = Vector.lucide("message-square"))
+    val copyHandle by toggle(default = true, icon = Vector.lucide("clipboard"))
+
+    // Name: region and post time
+    val regionMode by
+        choice(
+            default = "code",
+            choices =
+                listOf(
+                    Choice("off", TikTokStrings.regionModeOff),
+                    Choice("code", TikTokStrings.regionModeCode),
+                    Choice("name", TikTokStrings.regionModeName),
+                ),
+            icon = Vector.lucide("globe"),
+        )
+    val postTime by toggle(default = false, icon = Vector.lucide("clock"))
+    val compactTime by toggle(default = true, icon = Vector.lucide("timer"))
+    val dateFormat by
+        choice(
+            default = "auto",
+            choices =
+                listOf(
+                    Choice("auto", TikTokStrings.dateFormatAuto),
+                    Choice("yyyy-MM-dd", Verbatim("yyyy-MM-dd")),
+                    Choice("dd/MM/yyyy", Verbatim("dd/MM/yyyy")),
+                    Choice("custom", TikTokStrings.dateFormatCustom),
+                ),
+            icon = Vector.lucide("calendar-clock"),
+        )
+    val customDatePattern by text(default = "", icon = Vector.lucide("text-cursor-input"))
+    val hourInDates by toggle(default = true, icon = Vector.lucide("clock-alert"))
+
+    // Pause
+    val pauseImageSearch by toggle(default = true, icon = Vector.lucide("image-off"))
+
+    // Search
+    val hideVideoSearchBar by toggle(default = true, icon = Vector.lucide("search-x"))
+
+    // Speed up
+    val speedUpOnly by toggle(default = true, icon = Vector.lucide("fast-forward"))
+}
+
+object FeedFilterSettings : SettingsGroup(TikTokStrings) {
+    val hideAds by toggle(default = true, icon = Vector.lucide("megaphone-off"))
+    val hideSurvey by toggle(default = false, icon = Vector.lucide("file-x"))
+    val hideLive by toggle(default = false, icon = Vector.lucide("radio"))
+    val hideDrama by toggle(default = false, icon = Vector.lucide("video-off"))
+    val minViews by text(default = "", icon = Vector.lucide("eye"))
+    val maxViews by text(default = "", icon = Vector.lucide("eye-off"))
+    val minLikes by text(default = "", icon = Vector.lucide("trending-up"))
+    val maxLikes by text(default = "", icon = Vector.lucide("trending-down"))
+    val viewsRange by action(icon = Vector.lucide("eye"))
+    val likesRange by action(icon = Vector.lucide("trending-up"))
+}
+
+object ResumePlaybackSettings : SettingsGroup(TikTokStrings) {
+    val resumePlayback by toggle(default = false, icon = Vector.lucide("circle-play"))
+    val resumeStartSeconds by text(default = "4", icon = Vector.lucide("skip-forward"))
+    val resumeEndSeconds by text(default = "4", icon = Vector.lucide("skip-back"))
+}
+
+object ContentSettings : SettingsGroup(TikTokStrings) {
+    val copyCommentsWithoutUsername by toggle(default = true, icon = Vector.lucide("clipboard"))
+    val profileBackground by toggle(default = false, icon = Vector.lucide("image"))
+}
+
+object PrivacySettings : SettingsGroup(TikTokStrings) {
+    val hideCaptcha by toggle(default = true, icon = Vector.lucide("shield-check"))
+}
+
+object DownloadSettings : SettingsGroup(TikTokStrings) {
+    val removeWatermark by toggle(default = true, icon = Vector.lucide("droplet-off"))
+    val downloadAnyPost by toggle(default = true, icon = Vector.lucide("download"))
+    val bestQuality by toggle(default = true, icon = Vector.lucide("badge-check"))
+}
+
+object BackupSettings : SettingsGroup(TikTokStrings) {
+    val resetSettings by action(icon = Vector.lucide("rotate-ccw"))
+}
+
+object MiscSettings : SettingsGroup(TikTokStrings) {
+    val keepScreenOn by toggle(default = true, icon = Vector.lucide("sun"))
+    val keepRefreshRate by toggle(default = false, icon = Vector.lucide("monitor-up"))
+    val refreshRate by
+        choice(
+            default = "default",
+            choices =
+                listOf(
+                    Choice("default", TikTokStrings.refreshRateDefault),
+                    Choice("60", Verbatim("60 fps")),
+                    Choice("90", Verbatim("90 fps")),
+                    Choice("120", Verbatim("120 fps")),
+                ),
+            icon = Vector.lucide("monitor-up"),
+        )
+    val openFlags by action(icon = Vector.lucide("list-filter"))
+}

@@ -1,5 +1,6 @@
 [bundle]
-name = "example-patches"
-author = "Your Name"
-description = "Example patches for Reseam"
+name = "naxril"
+author = "na-x-ril"
+description = "Personal Reseam patches for TikTok."
+license = "AGPL-3.0-or-later"
 format_version = 1
