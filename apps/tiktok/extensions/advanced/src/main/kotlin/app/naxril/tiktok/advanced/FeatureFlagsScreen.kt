@@ -285,8 +285,9 @@ private class FlagsDialog(private val activity: Activity, private val ui: Ui) {
                 }
                 add(
                     DialogButton("Set", 76f, 12f) {
-                        setOverride(entry.key, input.text)
-                        entry.override = input.text
+                        val value = input.text.trim()
+                        setOverride(entry.key, value)
+                        entry.override = value
                         update(entry)
                     },
                 )
