@@ -6,9 +6,11 @@ package app.naxril.patches.tiktok.feed
 import app.reseam.patch.Type
 import app.reseam.patch.after
 import app.reseam.patch.appEntry
+import app.reseam.patch.before
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.klass
 import app.reseam.patch.method
+import app.reseam.patch.methodTarget
 import app.reseam.patch.methods
 import app.reseam.patch.patch
 import app.reseam.patch.settings.gate
@@ -58,6 +60,24 @@ val feedFilter =
         )
 
         execute {
+            // The full filter must run at the home page's own entry. The fetch return fires for
+            // only some paths; a page that reaches the presenter without it kept out-of-range
+            // videos on screen. Other presenters never pass this hook.
+            homePageEntry.before { call(FeedFilter.filterPage, param(0)) }
+            feedItemsSet.before { call(FeedFilter.filterGenericSet, param(0)) }
+            feedItemsClone.after { call(FeedFilter.filterGenericClone, result) }
+
+            // An ad can reach the panel through DataLayerAbility without touching a page. The
+            // insert callback and the survey-card shortcut are those two paths.
+            insertCallback.before {
+                val source = param(1)
+                val list = param(2)
+                list.assign(call(FeedFilter.filterInsertList, source, list))
+            }
+            surveyInsert.before {
+                whenTrue(call(FeedFilter.isSurveyEnabled)) { returnVoid() }
+            }
+
             feedApi.all
                 .also { check(it.isNotEmpty()) { "No For You feed loaders" } }
                 .forEach { it.after { FeedFilter.filter(result) } }
@@ -113,6 +133,62 @@ val feedFilter =
             }
         }
     }
+
+/**
+ * The home presenter's page entry. Hooking the shared base class filtered every presenter in the
+ * app, so the class is identified by the pager model's own four methods and the page entry is its
+ * `handleData(Object)` bridge.
+ */
+private val homePageEntry =
+    methodTarget("homePageEntry") {
+        val owners =
+            methods("pagerModels") {
+                name("getListCount")
+                returns(Type.Int)
+                params()
+            }.all.map { it.owner }.distinct()
+        val pagerMethods = listOf("getItems", "getListCount", "insertItemList", "setItems")
+        val home =
+            owners.firstNotNullOfOrNull { owner ->
+                val holder = bytecode.findClass(owner) ?: return@firstNotNullOfOrNull null
+                val names = holder.methods.map { it.name }.toSet()
+                if (!names.containsAll(pagerMethods)) return@firstNotNullOfOrNull null
+                holder.methods.firstOrNull {
+                    it.name == "handleData" &&
+                        it.parameterTypes == listOf(Type.Object) &&
+                        it.instructions.isNotEmpty()
+                }
+            } ?: error("The home feed page entry was not found")
+        home
+    }
+
+private val feedItemList = klass("com.ss.android.ugc.aweme.feed.model.FeedItemList")
+private val feedItemsSet =
+    feedItemList.methods("feedItemsSet") {
+        name("setItems")
+        params(Type.List)
+        returns(Type.Void)
+    }.single()
+private val feedItemsClone =
+    feedItemList.methods("feedItemsClone") {
+        name("clone")
+        params()
+        returns(FEED_ITEM_LIST)
+    }.single()
+
+private val feedPanel =
+    klass("com.ss.android.ugc.aweme.feed.panel.BaseListFragmentPanel")
+private val insertCallback =
+    feedPanel.methods("feedInsert") {
+        params(Type.Int, Type.String, Type.List)
+        returns(Type.Void)
+    }.single()
+private val surveyInsert =
+    feedPanel.methods("surveyInsert") {
+        params(Type.Int, AWEME)
+        returns(Type.Void)
+        strings("survey_card")
+    }.single()
 
 private val feedApi =
     klass("com.ss.android.ugc.aweme.feed.api.FeedApi").methods("feedApi") {
