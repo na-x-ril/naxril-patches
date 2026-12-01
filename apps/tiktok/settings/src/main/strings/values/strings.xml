@@ -25,6 +25,7 @@
     <string name="section_display">Display</string>
     <string name="section_refresh_rate">Refresh rate</string>
     <string name="section_feature_flags">Feature flags</string>
+    <string name="section_tweaks">Forced flags</string>
     <string name="section_settings_backup">Settings backup</string>
 
     <string name="handle_names">Show @handles</string>
@@ -117,6 +118,23 @@
     <string name="refresh_rate_default">Default (system)</string>
     <string name="open_flags">Feature flags</string>
     <string name="open_flags_summary">Browse the flags TikTok has read and override one of them.</string>
+
+    <string name="profile_avatar_left">Avatar on the left</string>
+    <string name="profile_avatar_left_summary">Forces the profile header to place the picture and the info block on the left.</string>
+    <string name="seamless_search">Seamless search transition</string>
+    <string name="seamless_search_summary">Forces the smoother animation when a search result opens the video.</string>
+    <string name="auto_load_comments">Auto-load more comments</string>
+    <string name="auto_load_comments_summary">Lets the comment list load the next page before you reach the end.</string>
+    <string name="comment_load_threshold">Auto-load threshold</string>
+    <string name="comment_load_threshold_summary">How many comments from the end the next page starts loading. TikTok\'s default is 8.</string>
+    <string name="three_times_speed">Allow 3x playback</string>
+    <string name="three_times_speed_summary">Adds 3x to the long-press speed-up and the speed menu.</string>
+    <string name="lock_long_press_speed">Lock long-press speed</string>
+    <string name="lock_long_press_speed_summary">Keeps the video fast after you let go of a hold, until you tap it again.</string>
+    <string name="long_press_speed_up">Long-press speed-up</string>
+    <string name="long_press_speed_up_summary">Forces the hold-to-speed-up on when TikTok turns it off for your account or region.</string>
+    <string name="tako_quick_mention">Tako quick mention</string>
+    <string name="tako_quick_mention_summary">Forces the Tako AI quick-mention entry on when TikTok gates it off.</string>
 
     <string name="export_settings">Export settings</string>
     <string name="export_settings_summary">Save every setting and the imported fonts to a JSON file.</string>

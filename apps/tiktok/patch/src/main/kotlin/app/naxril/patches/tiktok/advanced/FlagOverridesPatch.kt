@@ -20,6 +20,7 @@ import app.naxril.patches.tiktok.core.tiktokSettings
 import app.naxril.tiktok.advanced.bindings.FlagOverrides
 import app.naxril.tiktok.settings.MiscSettings
 import app.naxril.tiktok.settings.TikTokStrings
+import app.naxril.tiktok.settings.TweaksSettings
 
 private val OVERRIDES =
     mapOf(
@@ -47,6 +48,18 @@ val flagOverrides =
                 TikTokSettingsPages.Misc,
                 TikTokStrings.sectionFeatureFlags,
                 MiscSettings.openFlags,
+            ),
+            section(
+                TikTokSettingsPages.Feed,
+                TikTokStrings.sectionTweaks,
+                TweaksSettings.profileAvatarLeft,
+                TweaksSettings.seamlessSearch,
+                TweaksSettings.autoLoadComments,
+                TweaksSettings.commentLoadThreshold,
+                TweaksSettings.threeTimesSpeed,
+                TweaksSettings.lockLongPressSpeed,
+                TweaksSettings.longPressSpeedUp,
+                TweaksSettings.takoQuickMention,
             ),
         )
 

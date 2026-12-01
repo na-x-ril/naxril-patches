@@ -25,6 +25,7 @@
     <string name="section_display">Tampilan</string>
     <string name="section_refresh_rate">Refresh rate</string>
     <string name="section_feature_flags">Feature flag</string>
+    <string name="section_tweaks">Flag yang dipaksa</string>
     <string name="section_settings_backup">Cadangan pengaturan</string>
 
     <string name="handle_names">Tampilkan @handle</string>
@@ -117,6 +118,23 @@
     <string name="refresh_rate_default">Bawaan (sistem)</string>
     <string name="open_flags">Feature flag</string>
     <string name="open_flags_summary">Lihat flag yang dibaca TikTok dan timpa salah satunya.</string>
+
+    <string name="profile_avatar_left">Avatar di kiri</string>
+    <string name="profile_avatar_left_summary">Memaksa header profil menaruh gambar dan blok info di kiri.</string>
+    <string name="seamless_search">Transisi pencarian mulus</string>
+    <string name="seamless_search_summary">Memaksa animasi yang lebih halus saat hasil pencarian membuka video.</string>
+    <string name="auto_load_comments">Muat komentar otomatis</string>
+    <string name="auto_load_comments_summary">Membuat daftar komentar memuat halaman berikutnya sebelum kamu mencapai ujungnya.</string>
+    <string name="comment_load_threshold">Ambang muat otomatis</string>
+    <string name="comment_load_threshold_summary">Berapa komentar dari akhir sebelum halaman berikutnya mulai dimuat. Bawaan TikTok adalah 8.</string>
+    <string name="three_times_speed">Izinkan pemutaran 3x</string>
+    <string name="three_times_speed_summary">Menambahkan 3x ke percepat tahan dan menu kecepatan.</string>
+    <string name="lock_long_press_speed">Kunci kecepatan tahan</string>
+    <string name="lock_long_press_speed_summary">Membuat video tetap cepat setelah kamu melepas tahanan, sampai kamu ketuk lagi.</string>
+    <string name="long_press_speed_up">Percepat tahan</string>
+    <string name="long_press_speed_up_summary">Memaksa percepat tahan menyala saat TikTok mematikannya untuk akun atau wilayahmu.</string>
+    <string name="tako_quick_mention">Sebut cepat Tako</string>
+    <string name="tako_quick_mention_summary">Memaksa entri sebut cepat Tako AI menyala saat TikTok menutupnya.</string>
 
     <string name="export_settings">Ekspor pengaturan</string>
     <string name="export_settings_summary">Simpan semua pengaturan dan font yang diimpor ke file JSON.</string>

@@ -9,6 +9,7 @@ import android.app.Activity
 import android.content.Context
 import android.os.SystemClock
 import app.naxril.bundle.ReseamPatches
+import app.naxril.tiktok.settings.TweaksSettings
 import app.reseam.runtime.Export
 import app.reseam.runtime.Reseam
 import org.json.JSONObject
@@ -19,8 +20,22 @@ private const val KEY_OVERRIDES = "overrides"
 private const val KEY_SEEN = "seen"
 private const val FLUSH_MS = 5_000L
 
+/**
+ * The flags this bundle forces on, keyed by flag and read once per process from the Forced flags
+ * settings. A forced value beats a user override, so a flag the user also set by hand keeps the
+ * value the switch promises. Each flag applies only while its switch is on.
+ */
+private const val AVATAR_LEFT = "profile_left_align_avatar_at_right_opt"
+private const val SEAMLESS_SEARCH = "search_detail_seamless_transition_v1"
+private const val COMMENT_THRESHOLD = "comment_auto_load_more_threshold"
+private const val PLAYBACK_3X = "feed_support_3x_speed"
+private const val SPEED_LOCK = "long_press_speed_up_lock"
+private const val SPEED_ENABLE = "long_press_speed_up_enable"
+private const val TAKO_MENTION = "enable_tako_quick_mention"
+
 private var context: Context? = null
 private var overrides: Map<String, String>? = null
+private var forced: Map<String, String>? = null
 private var seen: LinkedHashMap<String, String>? = null
 private var lastFlush = 0L
 private val writer = Executors.newSingleThreadExecutor { runnable ->
@@ -36,6 +51,7 @@ fun open(activity: Activity) {
 @Export
 fun reload() {
     overrides = null
+    forced = null
     seen = null
     lastFlush = 0L
 }
@@ -103,7 +119,36 @@ fun clearOverrides() {
 }
 
 private inline fun <T> override(key: String?, original: T, parse: (String) -> T?): T =
-    key?.let(overrides()::get)?.let(parse) ?: original
+    key?.let { forced()[it] ?: overrides()[it] }?.let(parse) ?: original
+
+/**
+ * The forced flags for this process, built once from the settings. A read before the settings are
+ * ready returns nothing, so an early flag keeps the app's own value and the first later read gets
+ * the forced one.
+ */
+private fun forced(): Map<String, String> {
+    forced?.let { return it }
+    if (!Reseam.isStarted) return emptyMap()
+    val built =
+        try {
+            buildMap {
+                if (TweaksSettings.profileAvatarLeft.value) put(AVATAR_LEFT, "false")
+                if (TweaksSettings.seamlessSearch.value) put(SEAMLESS_SEARCH, "1")
+                if (TweaksSettings.autoLoadComments.value) {
+                    put(COMMENT_THRESHOLD, TweaksSettings.commentLoadThreshold.value.toInt().toString())
+                }
+                if (TweaksSettings.threeTimesSpeed.value) put(PLAYBACK_3X, "true")
+                if (TweaksSettings.lockLongPressSpeed.value) put(SPEED_LOCK, "1")
+                if (TweaksSettings.longPressSpeedUp.value) put(SPEED_ENABLE, "true")
+                if (TweaksSettings.takoQuickMention.value) put(TAKO_MENTION, "1")
+            }
+        } catch (_: Throwable) {
+            // A damaged preferences file must not take every flag read down with it.
+            emptyMap()
+        }
+    forced = built
+    return built
+}
 
 private fun overrides(): Map<String, String> {
     overrides?.let { return it }
