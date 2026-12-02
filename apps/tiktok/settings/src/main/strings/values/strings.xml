@@ -25,7 +25,7 @@
     <string name="section_display">Display</string>
     <string name="section_refresh_rate">Refresh rate</string>
     <string name="section_feature_flags">Feature flags</string>
-    <string name="section_tweaks">Forced flags</string>
+    <string name="section_tweaks">More tweaks</string>
     <string name="section_video">Video</string>
     <string name="section_settings_backup">Settings backup</string>
 
@@ -54,7 +54,7 @@
     <string name="date_format_auto">Auto</string>
     <string name="date_format_custom">Custom</string>
     <string name="custom_date_pattern">Custom pattern</string>
-    <string name="custom_date_pattern_summary">A SimpleDateFormat pattern, checked against a real date before it is saved.</string>
+    <string name="custom_date_pattern_summary">A custom date pattern, checked before it is saved.</string>
     <string name="hour_in_dates">Hour in dates</string>
     <string name="hour_in_dates_summary">Show the hour and minute next to the date once it is four weeks old.</string>
 
@@ -71,13 +71,13 @@
     <string name="max_views">Max views</string>
     <string name="max_views_summary">Hide videos above this play count. Empty leaves it off.</string>
     <string name="min_likes">Min likes</string>
-    <string name="min_likes_summary">Hide videos below this digg count. Empty leaves it off.</string>
+    <string name="min_likes_summary">Hide videos below this like count. Empty leaves it off.</string>
     <string name="max_likes">Max likes</string>
-    <string name="max_likes_summary">Hide videos above this digg count. Empty leaves it off.</string>
+    <string name="max_likes_summary">Hide videos above this like count. Empty leaves it off.</string>
     <string name="views_range">Views range</string>
     <string name="views_range_summary">Set min and max play counts in one dialog. Empty leaves a bound off.</string>
     <string name="likes_range">Likes range</string>
-    <string name="likes_range_summary">Set min and max digg counts in one dialog. Empty leaves a bound off.</string>
+    <string name="likes_range_summary">Set min and max like counts in one dialog. Empty leaves a bound off.</string>
     <string name="block_out_of_range_cache">Block out-of-range cache</string>
     <string name="block_out_of_range_cache_summary">Stops TikTok from saving a feed video locally when its view or like count is outside the range.</string>
 
@@ -102,7 +102,7 @@
     <string name="copy_comments_without_username">Copy without username</string>
     <string name="copy_comments_without_username_summary">Copies only the comment text, without the author name.</string>
     <string name="profile_background">Profile background</string>
-    <string name="profile_background_summary">Enables the profile background on accounts the rollout has not reached.</string>
+    <string name="profile_background_summary">Enables the profile background where TikTok has not turned it on.</string>
 
     <string name="hide_captcha">Hide CAPTCHA popups</string>
     <string name="hide_captcha_summary">Skips the risk-control puzzle TikTok shows while browsing.</string>
@@ -131,7 +131,7 @@
     <string name="auto_load_comments">Auto-load more comments</string>
     <string name="auto_load_comments_summary">Lets the comment list load the next page before you reach the end.</string>
     <string name="comment_load_threshold">Auto-load threshold</string>
-    <string name="comment_load_threshold_summary">Whole number from 1 to 10000: how many comments from the end the next page starts loading. TikTok\'s default is 8.</string>
+    <string name="comment_load_threshold_summary">How many comments from the end trigger loading the next page. TikTok\'s default is 8.</string>
     <string name="three_times_speed">Allow 3x playback</string>
     <string name="three_times_speed_summary">Adds 3x to the long-press speed-up and the speed menu.</string>
     <string name="lock_long_press_speed">Lock long-press speed</string>
@@ -139,18 +139,20 @@
     <string name="long_press_speed_up">Long-press speed-up</string>
     <string name="long_press_speed_up_summary">Forces the hold-to-speed-up on when TikTok turns it off for your account or region.</string>
     <string name="tako_quick_mention">Tako quick mention</string>
-    <string name="tako_quick_mention_summary">Forces the Tako AI quick-mention entry on when TikTok gates it off.</string>
-    <string name="follow_button_inset">Follow button inset</string>
-    <string name="follow_button_inset_summary">Forces the Follow button slightly left, away from the screen edge.</string>
+    <string name="tako_quick_mention_summary">Turns on the Tako AI quick mention when TikTok hides it.</string>
+    <string name="follow_button_inset">Move Follow button left</string>
+    <string name="follow_button_inset_summary">Moves the Follow button slightly away from the screen edge.</string>
+    <string name="minimal_detail_animation">Quicker video opening</string>
+    <string name="minimal_detail_animation_summary">Opens videos with a shorter, less noticeable transition.</string>
 
     <string name="export_settings">Export settings</string>
     <string name="export_settings_summary">Save every setting and the imported fonts to a JSON file.</string>
     <string name="import_settings">Import settings</string>
     <string name="import_settings_summary">Load settings and the imported fonts from a JSON file.</string>
     <string name="backup_all">Back up all</string>
-    <string name="backup_all_summary">Save every setting, feature-flag override and the custom font to one file.</string>
+    <string name="backup_all_summary">Save every setting and the custom font to one file.</string>
     <string name="restore_all">Restore all</string>
-    <string name="restore_all_summary">Load settings, feature-flag overrides and the custom font from a backup file.</string>
+    <string name="restore_all_summary">Load settings and the custom font from a backup file.</string>
     <string name="reset_settings">Reset to defaults</string>
     <string name="reset_settings_summary">Every switch in this bundle goes back to its default. This cannot be undone.</string>
     <string name="reset_settings_confirm">Reset</string>

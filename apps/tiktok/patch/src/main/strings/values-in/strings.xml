@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="flag_overrides">Override feature flag</string>
-    <string name="flag_overrides_description">Mengatur pengaturan server dan eksperimen TikTok berdasarkan kunci.</string>
+    <string name="flag_overrides_description">Mengubah pengaturan tersembunyi TikTok berdasarkan nama.</string>
     <string name="settings_gear">Tombol pengaturan Reseam</string>
     <string name="settings_gear_description">Menambahkan tombol di tab Profil untuk membuka Pengaturan Reseam.</string>
     <string name="downloads">Unduhan</string>
@@ -43,7 +43,7 @@
     <string name="pause_image_search">Jeda pencarian gambar</string>
     <string name="pause_image_search_description">Menyembunyikan entri pencarian gambar yang ditampilkan TikTok saat video dijeda.</string>
     <string name="profile_background">Latar profil</string>
-    <string name="profile_background_description">Menjawab gate yang membawa latar profil.</string>
+    <string name="profile_background_description">Mengaktifkan latar profil di tempat TikTok belum menyalakannya.</string>
     <string name="hide_captcha">Sembunyikan popup CAPTCHA</string>
     <string name="hide_captcha_description">Melewati teka-teki kontrol risiko yang ditampilkan TikTok saat menjelajah.</string>
     <string name="copy_comments_without_username">Salin komentar tanpa nama pengguna</string>
@@ -93,5 +93,5 @@
     <string name="hide_search_suggestions">Sembunyikan saran pencarian</string>
     <string name="hide_search_suggestions_description">Menyembunyikan “Mungkin Anda suka” di halaman pencarian.</string>
     <string name="amoled">Tema AMOLED</string>
-    <string name="amoled_description">Membuat setiap warna permukaan gelap menjadi hitam, dengan mempertahankan alpha.</string>
+    <string name="amoled_description">Membuat setiap warna permukaan gelap menjadi hitam.</string>
 </resources>

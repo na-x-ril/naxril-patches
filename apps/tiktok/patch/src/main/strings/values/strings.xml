@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="flag_overrides">Feature flag overrides</string>
-    <string name="flag_overrides_description">Sets TikTok\'s server settings and experiments by key.</string>
+    <string name="flag_overrides_description">Changes TikTok\'s hidden settings by name.</string>
     <string name="settings_gear">Reseam settings button</string>
     <string name="settings_gear_description">Adds a button to the Profile tab that opens Reseam Settings.</string>
     <string name="downloads">Downloads</string>
@@ -43,7 +43,7 @@
     <string name="pause_image_search">Pause image search</string>
     <string name="pause_image_search_description">Hides the image-search entries TikTok shows while a video is paused.</string>
     <string name="profile_background">Profile background</string>
-    <string name="profile_background_description">Answers the gate that carries the profile background.</string>
+    <string name="profile_background_description">Enables the profile background where TikTok has not turned it on.</string>
     <string name="hide_captcha">Hide CAPTCHA popups</string>
     <string name="hide_captcha_description">Skips the risk-control puzzle TikTok shows while browsing.</string>
     <string name="copy_comments_without_username">Copy comments without username</string>
@@ -93,5 +93,5 @@
     <string name="hide_search_suggestions">Hide search suggestions</string>
     <string name="hide_search_suggestions_description">Hides You may like on the search page.</string>
     <string name="amoled">AMOLED theme</string>
-    <string name="amoled_description">Turns every dark surface colour black, keeping alpha.</string>
+    <string name="amoled_description">Turns every dark surface black.</string>
 </resources>

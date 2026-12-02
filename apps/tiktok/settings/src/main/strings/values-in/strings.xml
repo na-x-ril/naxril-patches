@@ -25,7 +25,7 @@
     <string name="section_display">Tampilan</string>
     <string name="section_refresh_rate">Refresh rate</string>
     <string name="section_feature_flags">Feature flag</string>
-    <string name="section_tweaks">Flag yang dipaksa</string>
+    <string name="section_tweaks">Penyesuaian tambahan</string>
     <string name="section_video">Video</string>
     <string name="section_settings_backup">Cadangan pengaturan</string>
 
@@ -54,7 +54,7 @@
     <string name="date_format_auto">Otomatis</string>
     <string name="date_format_custom">Kustom</string>
     <string name="custom_date_pattern">Pola kustom</string>
-    <string name="custom_date_pattern_summary">Pola SimpleDateFormat, diperiksa terhadap tanggal nyata sebelum disimpan.</string>
+    <string name="custom_date_pattern_summary">Pola tanggal kustom, diperiksa sebelum disimpan.</string>
     <string name="hour_in_dates">Jam pada tanggal</string>
     <string name="hour_in_dates_summary">Tampilkan jam dan menit di samping tanggal setelah berumur empat minggu.</string>
 
@@ -102,7 +102,7 @@
     <string name="copy_comments_without_username">Salin tanpa nama pengguna</string>
     <string name="copy_comments_without_username_summary">Menyalin hanya teks komentar, tanpa nama penulis.</string>
     <string name="profile_background">Latar profil</string>
-    <string name="profile_background_summary">Mengaktifkan latar profil pada akun yang belum menerima peluncuran fitur.</string>
+    <string name="profile_background_summary">Mengaktifkan latar profil di akun yang belum diaktifkan TikTok.</string>
 
     <string name="hide_captcha">Sembunyikan popup CAPTCHA</string>
     <string name="hide_captcha_summary">Melewati teka-teki kontrol risiko yang ditampilkan TikTok saat menjelajah.</string>
@@ -131,7 +131,7 @@
     <string name="auto_load_comments">Muat komentar otomatis</string>
     <string name="auto_load_comments_summary">Membuat daftar komentar memuat halaman berikutnya sebelum kamu mencapai ujungnya.</string>
     <string name="comment_load_threshold">Ambang muat otomatis</string>
-    <string name="comment_load_threshold_summary">Bilangan bulat 1 sampai 10000: berapa komentar dari akhir sebelum halaman berikutnya mulai dimuat. Bawaan TikTok adalah 8.</string>
+    <string name="comment_load_threshold_summary">Berapa komentar dari akhir yang memicu pemuatan halaman berikutnya. Bawaan TikTok adalah 8.</string>
     <string name="three_times_speed">Izinkan pemutaran 3x</string>
     <string name="three_times_speed_summary">Menambahkan 3x ke percepat tahan dan menu kecepatan.</string>
     <string name="lock_long_press_speed">Kunci kecepatan tahan</string>
@@ -139,18 +139,20 @@
     <string name="long_press_speed_up">Percepat tahan</string>
     <string name="long_press_speed_up_summary">Memaksa percepat tahan menyala saat TikTok mematikannya untuk akun atau wilayahmu.</string>
     <string name="tako_quick_mention">Sebut cepat Tako</string>
-    <string name="tako_quick_mention_summary">Memaksa entri sebut cepat Tako AI menyala saat TikTok menutupnya.</string>
-    <string name="follow_button_inset">Tombol Follow lebih ke kiri</string>
-    <string name="follow_button_inset_summary">Memaksa tombol Follow sedikit ke kiri, menjauh dari tepi layar.</string>
+    <string name="tako_quick_mention_summary">Menyalakan sebut cepat Tako AI saat TikTok menyembunyikannya.</string>
+    <string name="follow_button_inset">Geser tombol Follow ke kiri</string>
+    <string name="follow_button_inset_summary">Menggeser tombol Follow sedikit menjauh dari tepi layar.</string>
+    <string name="minimal_detail_animation">Buka video lebih cepat</string>
+    <string name="minimal_detail_animation_summary">Membuka video dengan transisi yang lebih singkat dan tidak mencolok.</string>
 
     <string name="export_settings">Ekspor pengaturan</string>
     <string name="export_settings_summary">Simpan semua pengaturan dan font yang diimpor ke file JSON.</string>
     <string name="import_settings">Impor pengaturan</string>
     <string name="import_settings_summary">Muat pengaturan dan font yang diimpor dari file JSON.</string>
     <string name="backup_all">Cadangkan semua</string>
-    <string name="backup_all_summary">Simpan semua pengaturan, override feature flag, dan font kustom ke satu file.</string>
+    <string name="backup_all_summary">Simpan semua pengaturan dan font kustom ke satu file.</string>
     <string name="restore_all">Pulihkan semua</string>
-    <string name="restore_all_summary">Muat pengaturan, override feature flag, dan font kustom dari file cadangan.</string>
+    <string name="restore_all_summary">Muat pengaturan dan font kustom dari file cadangan.</string>
     <string name="reset_settings">Kembalikan ke bawaan</string>
     <string name="reset_settings_summary">Semua sakelar di bundel ini kembali ke bawaan. Tidak bisa dibatalkan.</string>
     <string name="reset_settings_confirm">Reset</string>
