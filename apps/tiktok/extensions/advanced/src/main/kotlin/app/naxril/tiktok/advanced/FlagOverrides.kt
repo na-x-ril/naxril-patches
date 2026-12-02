@@ -142,7 +142,7 @@ private fun forced(): Map<String, String> {
                 if (TweaksSettings.lockLongPressSpeed.value) put(SPEED_LOCK, "1")
                 if (TweaksSettings.longPressSpeedUp.value) put(SPEED_ENABLE, "true")
                 if (TweaksSettings.takoQuickMention.value) put(TAKO_MENTION, "1")
-                if (TweaksSettings.followTapArea.value) put(FOLLOW_TAP_AREA, "true")
+                if (TweaksSettings.followButtonInset.value) put(FOLLOW_TAP_AREA, "true")
             }
         } catch (_: Throwable) {
             // A damaged preferences file must not take every flag read down with it.

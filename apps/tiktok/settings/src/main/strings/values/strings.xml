@@ -138,8 +138,8 @@
     <string name="long_press_speed_up_summary">Forces the hold-to-speed-up on when TikTok turns it off for your account or region.</string>
     <string name="tako_quick_mention">Tako quick mention</string>
     <string name="tako_quick_mention_summary">Forces the Tako AI quick-mention entry on when TikTok gates it off.</string>
-    <string name="follow_tap_area">Larger follow tap area</string>
-    <string name="follow_tap_area_summary">Forces the wider tap target for the Follow button.</string>
+    <string name="follow_button_inset">Follow button inset</string>
+    <string name="follow_button_inset_summary">Forces the Follow button slightly left, away from the screen edge.</string>
 
     <string name="export_settings">Export settings</string>
     <string name="export_settings_summary">Save every setting and the imported fonts to a JSON file.</string>
