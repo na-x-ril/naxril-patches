@@ -135,6 +135,8 @@
     <string name="long_press_speed_up_summary">Memaksa percepat tahan menyala saat TikTok mematikannya untuk akun atau wilayahmu.</string>
     <string name="tako_quick_mention">Sebut cepat Tako</string>
     <string name="tako_quick_mention_summary">Memaksa entri sebut cepat Tako AI menyala saat TikTok menutupnya.</string>
+    <string name="follow_tap_area">Area klik Follow lebih besar</string>
+    <string name="follow_tap_area_summary">Memaksa area klik tombol Follow diperlebar.</string>
 
     <string name="export_settings">Ekspor pengaturan</string>
     <string name="export_settings_summary">Simpan semua pengaturan dan font yang diimpor ke file JSON.</string>

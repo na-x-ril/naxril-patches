@@ -61,6 +61,7 @@ val flagOverrides =
                 TweaksSettings.lockLongPressSpeed,
                 TweaksSettings.longPressSpeedUp,
                 TweaksSettings.takoQuickMention,
+                TweaksSettings.followTapArea,
             ),
         )
 

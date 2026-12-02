@@ -32,6 +32,7 @@ private const val PLAYBACK_3X = "feed_support_3x_speed"
 private const val SPEED_LOCK = "long_press_speed_up_lock"
 private const val SPEED_ENABLE = "long_press_speed_up_enable"
 private const val TAKO_MENTION = "enable_tako_quick_mention"
+private const val FOLLOW_TAP_AREA = "home_ui_optimize_follow_clickable_area"
 
 private var context: Context? = null
 private var overrides: Map<String, String>? = null
@@ -141,6 +142,7 @@ private fun forced(): Map<String, String> {
                 if (TweaksSettings.lockLongPressSpeed.value) put(SPEED_LOCK, "1")
                 if (TweaksSettings.longPressSpeedUp.value) put(SPEED_ENABLE, "true")
                 if (TweaksSettings.takoQuickMention.value) put(TAKO_MENTION, "1")
+                if (TweaksSettings.followTapArea.value) put(FOLLOW_TAP_AREA, "true")
             }
         } catch (_: Throwable) {
             // A damaged preferences file must not take every flag read down with it.

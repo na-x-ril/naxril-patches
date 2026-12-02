@@ -67,6 +67,7 @@ object TweaksSettings : SettingsGroup(TikTokStrings) {
     val lockLongPressSpeed by toggle(default = true, icon = Vector.lucide("lock"))
     val longPressSpeedUp by toggle(default = true, icon = Vector.lucide("rabbit"))
     val takoQuickMention by toggle(default = true, icon = Vector.lucide("bot"))
+    val followTapArea by toggle(default = true, icon = Vector.lucide("mouse-pointer-click"))
 }
 
 object FeedFilterSettings : SettingsGroup(TikTokStrings) {
