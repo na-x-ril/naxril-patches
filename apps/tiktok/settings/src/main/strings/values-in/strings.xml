@@ -26,6 +26,7 @@
     <string name="section_refresh_rate">Refresh rate</string>
     <string name="section_feature_flags">Feature flag</string>
     <string name="section_tweaks">Flag yang dipaksa</string>
+    <string name="section_video">Video</string>
     <string name="section_settings_backup">Cadangan pengaturan</string>
 
     <string name="handle_names">Tampilkan @handle</string>
@@ -83,6 +84,8 @@
 
     <string name="speed_up_only">Hanya percepat</string>
     <string name="speed_up_only_summary">Menahan Suka atau Komentar mempercepat video tanpa menyukainya atau membuka komentarnya. Ketukan tetap melakukan keduanya.</string>
+    <string name="always_show_seek_bar">Selalu tampilkan seekbar</string>
+    <string name="always_show_seek_bar_summary">Menampilkan bilah progres video di setiap video, tidak hanya yang panjang.</string>
 
     <string name="hide_video_search_bar">Sembunyikan saran pencarian di feed</string>
     <string name="hide_video_search_bar_summary">Menyembunyikan bilah Pencarian yang ditambahkan TikTok di bawah video pada feed.</string>

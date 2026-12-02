@@ -26,6 +26,7 @@
     <string name="section_refresh_rate">Refresh rate</string>
     <string name="section_feature_flags">Feature flags</string>
     <string name="section_tweaks">Forced flags</string>
+    <string name="section_video">Video</string>
     <string name="section_settings_backup">Settings backup</string>
 
     <string name="handle_names">Show @handles</string>
@@ -83,6 +84,8 @@
 
     <string name="speed_up_only">Speed up only</string>
     <string name="speed_up_only_summary">A hold on Like or Comments speeds the video up without liking it or opening its comments. A tap still does both.</string>
+    <string name="always_show_seek_bar">Always show the seekbar</string>
+    <string name="always_show_seek_bar_summary">Shows the video progress bar on every video, not only long ones.</string>
 
     <string name="hide_video_search_bar">Hide feed search suggestion</string>
     <string name="hide_video_search_bar_summary">Hides the Search bar TikTok adds under a video in the feed.</string>

@@ -56,6 +56,9 @@ object FeedSettings : SettingsGroup(TikTokStrings) {
 
     // Speed up
     val speedUpOnly by toggle(default = true, icon = Vector.lucide("fast-forward"))
+
+    // Video
+    val alwaysShowSeekBar by toggle(default = true, icon = Vector.lucide("sliders-horizontal"))
 }
 
 object TweaksSettings : SettingsGroup(TikTokStrings) {
