@@ -45,9 +45,9 @@ fun openFlagsScreen(activity: Activity) {
 private class FlagsDialog(private val activity: Activity, private val ui: Ui) {
     private val dialog = Dialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar)
     private val handler = Handler(Looper.getMainLooper())
-    private val entries = load()
-    private val types = entries.map { it.type }.distinct().sorted()
-    private var filtered = entries
+    private var entries: List<Entry> = emptyList()
+    private var types: List<String> = emptyList()
+    private var filtered: List<Entry> = emptyList()
     private var query = ""
     private var typeFilter: String? = null
     private var onlyOverridden = false
@@ -106,7 +106,6 @@ private class FlagsDialog(private val activity: Activity, private val ui: Ui) {
                 clipToPadding = false
                 setPadding(ui.px(16f), 0, ui.px(16f), 0)
             }
-        renderChips()
         root.addView(
             HorizontalScrollView(activity).apply {
                 isHorizontalScrollBarEnabled = false
@@ -115,6 +114,12 @@ private class FlagsDialog(private val activity: Activity, private val ui: Ui) {
             matchWidth().apply { bottomMargin = ui.px(8f) },
         )
         root.addView(statusRow, matchWidth())
+        dialog.setContentView(root)
+        dialog.setCanceledOnTouchOutside(false)
+        dialog.setOnDismissListener { handler.removeCallbacks(filter) }
+        // Reading and flushing the recorded flags waits until the screen is actually open, so
+        // pressing the row only puts the window up first.
+        dialog.setOnShowListener { loadEntries() }
         adapter = Adapter()
         list =
             ListView(activity).apply {
@@ -171,12 +176,18 @@ private class FlagsDialog(private val activity: Activity, private val ui: Ui) {
                 decor.systemUiVisibility = if (light) visibility or flags else visibility and flags.inv()
             }
         }
-        applyFilter()
         dialog.show()
         dialog.window?.setLayout(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT,
         )
+    }
+
+    private fun loadEntries() {
+        entries = load()
+        types = entries.map { it.type }.distinct().sorted()
+        renderChips()
+        applyFilter()
     }
 
     private fun applyFilter() {
