@@ -275,6 +275,18 @@ fun logRefusedItem(item: Any?) {
     FeedFilterStats.record("list refused ad", 1)
 }
 
+/**
+ * Whether the feed may keep a video in TikTok's local cold cache. Range rules are the only ones
+ * checked here: an ad or a LIVE item is not a video file, but a video outside the count range would
+ * otherwise be downloaded to disk before the page filter ever removes it from the list.
+ */
+@Export
+fun shouldCacheLocally(item: Any?): Boolean {
+    if (item == null || !toggleEnabled("BLOCK_CACHE")) return true
+    val countFilters = activeFilters(adsOnly = false).filter { it is ViewCountFilter || it is LikeCountFilter }
+    return countFilters.none { it.shouldRemove(item) }
+}
+
 // ── isSurveyEnabled ──
 @Export
 fun isSurveyEnabled(): Boolean {

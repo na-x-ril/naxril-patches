@@ -78,6 +78,8 @@
     <string name="views_range_summary">Atur min dan maks tayangan dalam satu dialog. Kosong berarti batas mati.</string>
     <string name="likes_range">Rentang suka</string>
     <string name="likes_range_summary">Atur min dan maks suka dalam satu dialog. Kosong berarti batas mati.</string>
+    <string name="block_out_of_range_cache">Blokir cache di luar rentang</string>
+    <string name="block_out_of_range_cache_summary">Mencegah TikTok menyimpan video feed ke penyimpanan lokal saat tayangan atau sukanya di luar rentang.</string>
 
     <string name="pause_image_search">Nonaktifkan pencarian gambar saat dijeda</string>
     <string name="pause_image_search_summary">Menyembunyikan entri pencarian gambar saat video dijeda.</string>

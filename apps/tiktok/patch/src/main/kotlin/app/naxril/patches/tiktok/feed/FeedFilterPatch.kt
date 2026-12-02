@@ -51,6 +51,7 @@ val feedFilter =
                 FeedFilterSettings.hideDrama,
                 FeedFilterSettings.viewsRange,
                 FeedFilterSettings.likesRange,
+                FeedFilterSettings.blockOutOfRangeCache,
                 // Shown in the range dialog, hidden on the page by the host's stored layout.
                 FeedFilterSettings.minViews,
                 FeedFilterSettings.maxViews,
@@ -86,12 +87,19 @@ val feedFilter =
             friendsPage.after { FeedFilter.filterFriends(result) }
             searchPage.after { FeedFilter.filterSearch(thisObject) }
 
+            // The cold-cache entry downloads a feed video to disk. Refuse it there, before bytes
+            // are written; deleting after the fact only hides a file TikTok already made.
+            videoCache.before {
+                whenFalse(call(FeedFilter.shouldCacheLocally, param(1))) { returnVoid() }
+            }
+
             // Register the toggles and ranges the card filters read, with the extension.
             appEntry {
                 FeedFilter.registerToggle(string("ADS"), string(FeedFilterSettings.hideAds.key), bool(FeedFilterSettings.hideAds.default))
                 FeedFilter.registerToggle(string("SURVEY"), string(FeedFilterSettings.hideSurvey.key), bool(FeedFilterSettings.hideSurvey.default))
                 FeedFilter.registerToggle(string("LIVE"), string(FeedFilterSettings.hideLive.key), bool(FeedFilterSettings.hideLive.default))
                 FeedFilter.registerToggle(string("DRAMA"), string(FeedFilterSettings.hideDrama.key), bool(FeedFilterSettings.hideDrama.default))
+                FeedFilter.registerToggle(string("BLOCK_CACHE"), string(FeedFilterSettings.blockOutOfRangeCache.key), bool(FeedFilterSettings.blockOutOfRangeCache.default))
                 FeedFilter.registerRange(
                     string("VIEWS"),
                     string(FeedFilterSettings.minViews.key), string(FeedFilterSettings.maxViews.key),
@@ -189,6 +197,14 @@ private val surveyInsert =
         returns(Type.Void)
         strings("survey_card")
     }.single()
+
+/** The feed's cold-cache entry: downloads an Aweme's video into the app's local storage. */
+private val videoCache =
+    klass("com.ss.android.ugc.aweme.coldcache.VideoCacheImpl").method("cacheVideo") {
+        name("LIZ")
+        params(AWEME, Type.String, "LX/1ZOn;")
+        returns(Type.Void)
+    }
 
 private val feedApi =
     klass("com.ss.android.ugc.aweme.feed.api.FeedApi").methods("feedApi") {

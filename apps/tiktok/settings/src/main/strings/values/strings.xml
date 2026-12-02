@@ -78,6 +78,8 @@
     <string name="views_range_summary">Set min and max play counts in one dialog. Empty leaves a bound off.</string>
     <string name="likes_range">Likes range</string>
     <string name="likes_range_summary">Set min and max digg counts in one dialog. Empty leaves a bound off.</string>
+    <string name="block_out_of_range_cache">Block out-of-range cache</string>
+    <string name="block_out_of_range_cache_summary">Stops TikTok from saving a feed video locally when its view or like count is outside the range.</string>
 
     <string name="pause_image_search">Disable image search on pause</string>
     <string name="pause_image_search_summary">Hides the image-search entries while a video is paused.</string>

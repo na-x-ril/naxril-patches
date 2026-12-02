@@ -84,6 +84,7 @@ object FeedFilterSettings : SettingsGroup(TikTokStrings) {
     val maxLikes by text(default = "", icon = Vector.lucide("trending-down"))
     val viewsRange by action(icon = Vector.lucide("eye"))
     val likesRange by action(icon = Vector.lucide("trending-up"))
+    val blockOutOfRangeCache by toggle(default = true, icon = Vector.lucide("database-zap"))
 }
 
 object ResumePlaybackSettings : SettingsGroup(TikTokStrings) {
