@@ -10,6 +10,7 @@ import app.reseam.patch.dex.fieldRef
 import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.parameterTypes
 import app.reseam.patch.dex.returnType
+import app.reseam.patch.dex.stringValue
 import app.reseam.patch.klass
 import app.reseam.patch.method
 import app.reseam.patch.methods
@@ -22,6 +23,7 @@ import app.naxril.patches.tiktok.core.TIKTOK
 import app.naxril.patches.tiktok.core.TikTokSettingsPages
 import app.naxril.patches.tiktok.core.tiktokSettings
 import app.naxril.tiktok.interaction.bindings.Handle
+import app.naxril.tiktok.interaction.bindings.MentionText
 import app.naxril.tiktok.interaction.bindings.UploadDate
 import app.naxril.tiktok.settings.FeedSettings
 import app.naxril.tiktok.settings.TikTokStrings
@@ -142,6 +144,20 @@ val handleDetails =
                 bind.after { call(Handle.leaveComments) }
             }
 
+            // TikTok writes a reply's `@name > @name` line straight from Comment.replyToNickName,
+            // bypassing User.getNickname(). Stamp that getter too, or the reply keeps the nickname.
+            getReplyToNickName.after {
+                returnValue(call(Handle.replyName, thisObject, result))
+            }
+
+            // A mention is built from the stamped name and then prefixed with the app's own "@". The
+            // stamp already carries one, so drop it here and let the composer put back the single
+            // "@": without this the inserted mention reads "@@handle".
+            mentionInsert.before {
+                val name = param(1)
+                name.assign(call(MentionText.withoutLeadingAt, name))
+            }
+
             // A hold that starts on a name must not start the feed cell's 2x speed-up.
             val cellClass = bytecode.findClass(CELL_ROOT) ?: error("The feed cell root is missing")
             val superClass = cellClass.superclass ?: error("The feed cell root has no superclass")
@@ -175,6 +191,12 @@ private val userNickname =
         custom { owner == USER }
     }
 
+private val getReplyToNickName =
+    klass(COMMENT).method("getReplyToNickName") {
+        params()
+        returns(Type.String)
+    }
+
 private val authorRoot =
     method("authorRoot") {
         name("onViewCreated")
@@ -190,6 +212,23 @@ private val cellTouch =
         returns(Type.Boolean)
         custom { owner == CELL_ROOT }
     }
+
+// The comment composer's mention insert: (int, name, uid, secUid, tako) -> boolean. The name it
+// inserts is appended to a literal "@" by the method itself, and it builds a MentionSpan, which
+// together pin it; the signature is unique in the APK, so the class is not part of the match.
+private val mentionInsert =
+    method("mentionInsert") {
+        params(Type.Int, Type.String, Type.String, Type.String, Type.Boolean)
+        returns(Type.Boolean)
+        custom {
+            instructions.any { it.stringValue == "@" } &&
+                instructions.any {
+                    it.methodRef?.definingClass == MENTION_SPAN && it.methodRef?.name == "<init>"
+                }
+        }
+    }
+
+private const val MENTION_SPAN = "Lcom/ss/android/ugc/aweme/comment/widgets/MentionSpan;"
 
 private val commentDate =
     methodTarget("commentDate") {

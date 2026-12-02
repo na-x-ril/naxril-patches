@@ -10,6 +10,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.os.PersistableBundle
 import android.text.Editable
+import android.text.TextUtils
 import android.text.TextWatcher
 import android.util.TypedValue
 import android.view.MotionEvent
@@ -82,16 +83,49 @@ private var downY = 0f
 fun displayName(user: Any?): String? {
     if (user == null || !FeedSettings.handleNames.value) return null
     val uid = stringOf(user, "getUid", "uid")
-    if (uid.isNullOrEmpty()) return null
-    regionOf(user)?.let { userRegions[uid] = it }
-    val unique = stringOf(user, "getUniqueId", "uniqueId") ?: return null
+    val unique = stringOf(user, "getUniqueId", "uniqueId")
+    if (!uid.isNullOrEmpty()) {
+        regionOf(user)?.let { userRegions[uid] = it }
+        if (!unique.isNullOrEmpty()) UserIndex.learnUser(uid, unique)
+    }
     val surface = surface() ?: return null
-    if (unique.isBlank() || !surfaceEnabled(surface)) return null
+    if (!surfaceEnabled(surface)) return null
+
+    // A reply's second name is drawn from a stand-in user with no uid. Resolve it through the
+    // comment bound on this thread instead of guessing from a nickname two accounts can share.
+    val raw =
+        if (uid.isNullOrEmpty()) {
+            val nickname = nicknameOf(user) ?: return null
+            UserIndex.handleOfReply(nickname) ?: return null
+        } else {
+            unique ?: return null
+        }
     // Some payloads carry a leading "@"; strip every one and add exactly one back.
-    val stamp = unique.trim().trimStart('@').trim()
+    val stamp = raw.trim().trimStart('@').trim()
     if (stamp.isEmpty()) return null
     val result = "@$stamp"
-    logHandle("surface=$surface unique='$unique' return='$result'")
+    logHandle("surface=$surface unique='$raw' return='$result'")
+    return result
+}
+
+/**
+ * The name on a reply line, which TikTok writes straight from `Comment.replyToNickName` instead of
+ * routing through `User.getNickname()`. Stamp it by the uid the comment carries; leave the name
+ * TikTok drew when the handle cannot be proven.
+ */
+@Export
+fun replyName(comment: Any?, raw: String?): String? {
+    if (raw.isNullOrBlank() || !FeedSettings.handleNames.value) return raw
+    val surface = surface() ?: return raw
+    if (!surfaceEnabled(surface)) return raw
+    val uid = stringOf(comment, "getReplyToUserId", "replyToUserId")
+    val parentCid = stringOf(comment, "getReplyToReplyCommentId", "replyToReplyId")
+    UserIndex.rememberReply(raw, uid, parentCid)
+    val handle = UserIndex.handleOfReply(raw) ?: return raw
+    val stamp = handle.trim().trimStart('@').trim()
+    if (stamp.isEmpty()) return raw
+    val result = "@$stamp"
+    logHandle("surface=$surface reply='$raw' return='$result'")
     return result
 }
 
@@ -104,12 +138,25 @@ fun decorateComment(comment: Any?, view: TextView?) {
         return
     }
     val author = methodOf(comment, "getAuthor")
+    val nickname = nicknameOf(author)
+    val handle = stringOf(author, "getUniqueId", "uniqueId")
+    // Collected before any switch is asked: a reply name can only be resolved to a handle if the
+    // comment that carries it was seen at bind time, whether or not a time or region is drawn.
+    UserIndex.rememberComment(
+        stringOf(comment, "getCid", "cid"),
+        stringOf(author, "getUid", "uid"),
+        nickname,
+        handle,
+    )
+    UserIndex.rememberReply(
+        fieldStringOf(comment, "replyToNickName"),
+        stringOf(comment, "getReplyToUserId", "replyToUserId"),
+        stringOf(comment, "getReplyToReplyCommentId", "replyToReplyId"),
+    )
     val created = longOf(comment, "getCreateTime", "createTime") ?: 0
     val region = stringOf(comment, "getRegion", "regionCode") ?: regionOf(author)
     renderTime(view, created, region)
     if (FeedSettings.copyHandle.value) {
-        val handle = stringOf(author, "getUniqueId", "uniqueId")
-        val nickname = stringOf(author, "getNickname", "nickname")
         // `view` is the comment's time view. The name is a sibling, so climb to the row root and
         // find it there. A comment writes its time before its name, so one pre-draw retry covers
         // the first bind.
@@ -243,12 +290,25 @@ fun blocksCellGesture(root: View?, event: MotionEvent?): Boolean {
     val action = event.actionMasked
     if (action == MotionEvent.ACTION_DOWN) {
         suppressCellGesture = false
-        val name = findNameUnder(event) ?: return false
-        suppressCellGesture = true
-        downX = event.rawX
-        downY = event.rawY
+        // The name this cell owns, not the last one bound anywhere: a hold near the edge of a
+        // neighbouring cell's name must not block this cell's gesture.
+        val name = findTagged(root)?.takeIf { it.isShown } ?: visibleName()
+        if (name != null && name.isShown) {
+            val location = IntArray(2)
+            name.getLocationOnScreen(location)
+            val pad = (24f * name.resources.displayMetrics.density).toInt()
+            if (event.rawX >= location[0] - pad &&
+                event.rawX < location[0] + name.width + pad &&
+                event.rawY >= location[1] - pad &&
+                event.rawY < location[1] + name.height + pad
+            ) {
+                suppressCellGesture = true
+                downX = event.rawX
+                downY = event.rawY
+            }
+        }
     } else if (suppressCellGesture && action == MotionEvent.ACTION_MOVE) {
-        val slop = visibleName()?.let { ViewConfiguration.get(it.context).scaledTouchSlop } ?: 0
+        val slop = findTagged(root)?.let { ViewConfiguration.get(it.context).scaledTouchSlop } ?: 0
         if (abs(event.rawX - downX) > slop || abs(event.rawY - downY) > slop) {
             suppressCellGesture = false
         }
@@ -258,6 +318,17 @@ fun blocksCellGesture(root: View?, event: MotionEvent?): Boolean {
         suppressCellGesture = false
     }
     return blocked
+}
+
+/** The name this cell root owns: the one that carries the hold listener. */
+private fun findTagged(view: View?): View? {
+    if (view == null) return null
+    if (view.getTag(NAME_TAG) != null) return view
+    if (view !is ViewGroup) return null
+    for (index in 0 until view.childCount) {
+        findTagged(view.getChildAt(index))?.let { return it }
+    }
+    return null
 }
 
 private fun surface(): String? {
@@ -348,6 +419,10 @@ private fun attachName(root: View, handle: String?, nickname: String?): Boolean 
         clearNameTags(root)
         return false
     }
+    // TikTok clears ellipsize for short names; a long @handle then loses its tail with no marker.
+    // One line with END ellipsis keeps the visible part honest on feed and comment rows.
+    name.maxLines = 1
+    name.ellipsize = TextUtils.TruncateAt.END
     if (!handle.isNullOrBlank()) {
         name.setTag(HANDLE_TAG, handle.removePrefix("@").removeSuffix("…").trim())
     } else {
@@ -462,26 +537,6 @@ private fun isName(text: String, handle: String?, nickname: String?): Boolean {
     return trimmed == expected || trimmed.startsWith("$expected ")
 }
 
-private fun findNameUnder(event: MotionEvent): View? {
-    synchronized(names) {
-        for (index in names.indices.reversed()) {
-            val name = names[index].get() ?: continue
-            if (!name.isShown) continue
-            val location = IntArray(2)
-            name.getLocationOnScreen(location)
-            val pad = (24f * name.resources.displayMetrics.density).toInt()
-            if (event.rawX >= location[0] - pad &&
-                event.rawX < location[0] + name.width + pad &&
-                event.rawY >= location[1] - pad &&
-                event.rawY < location[1] + name.height + pad
-            ) {
-                return name
-            }
-        }
-    }
-    return null
-}
-
 private fun visibleName(): View? {
     synchronized(names) {
         for (index in names.indices.reversed()) {
@@ -518,6 +573,41 @@ private fun handleOf(text: String?): String? {
         }
     }
     return trimmed.substring(0, end).takeIf { it.isNotEmpty() }
+}
+
+/** The nickname a user is known by, including payloads that only carry a field. */
+private fun nicknameOf(value: Any?): String? {
+    if (value == null) return null
+    stringOf(value, "getNickname", "nickname")?.let { return it }
+    var type: Class<*>? = value.javaClass
+    while (type != null && type != Any::class.java) {
+        try {
+            val field = type.getDeclaredField("nickname")
+            field.isAccessible = true
+            val result = field.get(value)
+            if (result is String && result.isNotEmpty()) return result
+        } catch (_: Throwable) {
+        }
+        type = type.superclass
+    }
+    return null
+}
+
+/** A field the app does not expose through a getter, walked up the class hierarchy. */
+private fun fieldStringOf(value: Any?, name: String): String? {
+    if (value == null) return null
+    var type: Class<*>? = value.javaClass
+    while (type != null && type != Any::class.java) {
+        try {
+            val field = type.getDeclaredField(name)
+            field.isAccessible = true
+            val result = field.get(value)
+            if (result is String && result.isNotEmpty()) return result
+        } catch (_: Throwable) {
+        }
+        type = type.superclass
+    }
+    return null
 }
 
 private fun regionOf(value: Any?): String? =
