@@ -126,7 +126,7 @@
     <string name="auto_load_comments">Auto-load more comments</string>
     <string name="auto_load_comments_summary">Lets the comment list load the next page before you reach the end.</string>
     <string name="comment_load_threshold">Auto-load threshold</string>
-    <string name="comment_load_threshold_summary">How many comments from the end the next page starts loading. TikTok\'s default is 8.</string>
+    <string name="comment_load_threshold_summary">Whole number from 1 to 10000: how many comments from the end the next page starts loading. TikTok\'s default is 8.</string>
     <string name="three_times_speed">Allow 3x playback</string>
     <string name="three_times_speed_summary">Adds 3x to the long-press speed-up and the speed menu.</string>
     <string name="lock_long_press_speed">Lock long-press speed</string>

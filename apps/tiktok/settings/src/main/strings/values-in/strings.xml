@@ -126,7 +126,7 @@
     <string name="auto_load_comments">Muat komentar otomatis</string>
     <string name="auto_load_comments_summary">Membuat daftar komentar memuat halaman berikutnya sebelum kamu mencapai ujungnya.</string>
     <string name="comment_load_threshold">Ambang muat otomatis</string>
-    <string name="comment_load_threshold_summary">Berapa komentar dari akhir sebelum halaman berikutnya mulai dimuat. Bawaan TikTok adalah 8.</string>
+    <string name="comment_load_threshold_summary">Bilangan bulat 1 sampai 10000: berapa komentar dari akhir sebelum halaman berikutnya mulai dimuat. Bawaan TikTok adalah 8.</string>
     <string name="three_times_speed">Izinkan pemutaran 3x</string>
     <string name="three_times_speed_summary">Menambahkan 3x ke percepat tahan dan menu kecepatan.</string>
     <string name="lock_long_press_speed">Kunci kecepatan tahan</string>

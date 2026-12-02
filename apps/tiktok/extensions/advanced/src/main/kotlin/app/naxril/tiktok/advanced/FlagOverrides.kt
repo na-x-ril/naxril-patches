@@ -135,7 +135,7 @@ private fun forced(): Map<String, String> {
                 if (TweaksSettings.profileAvatarLeft.value) put(AVATAR_LEFT, "false")
                 if (TweaksSettings.seamlessSearch.value) put(SEAMLESS_SEARCH, "1")
                 if (TweaksSettings.autoLoadComments.value) {
-                    put(COMMENT_THRESHOLD, TweaksSettings.commentLoadThreshold.value.toInt().toString())
+                    put(COMMENT_THRESHOLD, threshold().toString())
                 }
                 if (TweaksSettings.threeTimesSpeed.value) put(PLAYBACK_3X, "true")
                 if (TweaksSettings.lockLongPressSpeed.value) put(SPEED_LOCK, "1")
@@ -149,6 +149,18 @@ private fun forced(): Map<String, String> {
     forced = built
     return built
 }
+
+private fun threshold(): Int =
+    TweaksSettings.commentLoadThreshold.value
+        .trim()
+        .toIntOrNull()
+        ?.coerceIn(1, 10_000)
+        ?: 20
+
+/** Validation for the numeric text setting; a bad entry keeps the old value. */
+@Export
+fun validThreshold(value: String?): Boolean =
+    value?.trim()?.toIntOrNull()?.let { it in 1..10_000 } ?: false
 
 private fun overrides(): Map<String, String> {
     overrides?.let { return it }

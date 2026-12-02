@@ -12,6 +12,7 @@ import app.reseam.patch.methods
 import app.reseam.patch.patch
 import app.reseam.patch.point
 import app.reseam.patch.settings.onAction
+import app.reseam.patch.settings.onValidate
 import app.reseam.patch.settings.section
 import app.naxril.patches.tiktok.TikTokPatchStrings
 import app.naxril.patches.tiktok.core.TIKTOK
@@ -65,6 +66,11 @@ val flagOverrides =
 
         execute {
             onAction(MiscSettings.openFlags) { call(FlagOverrides.open, activity) }
+            onValidate(TweaksSettings.commentLoadThreshold) {
+                whenFalse(call(FlagOverrides.validThreshold, value)) {
+                    returnValue(string("Enter a whole number from 1 to 10000"))
+                }
+            }
 
             val getters = settingsGetters.all + experimentGetters().all
             check(getters.isNotEmpty()) { "No flag getters" }

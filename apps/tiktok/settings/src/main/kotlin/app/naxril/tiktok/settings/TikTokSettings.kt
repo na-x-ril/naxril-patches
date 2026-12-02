@@ -5,12 +5,10 @@ package app.naxril.tiktok.settings
 
 import app.reseam.patch.settings.Choice
 import app.reseam.patch.settings.SettingsGroup
-import app.reseam.patch.settings.Slider
 import app.reseam.patch.settings.Vector
 import app.reseam.patch.settings.Verbatim
 import app.reseam.patch.settings.action
 import app.reseam.patch.settings.choice
-import app.reseam.patch.settings.number
 import app.reseam.patch.settings.text
 import app.reseam.patch.settings.toggle
 
@@ -64,12 +62,7 @@ object TweaksSettings : SettingsGroup(TikTokStrings) {
     val profileAvatarLeft by toggle(default = true, icon = Vector.lucide("panel-left"))
     val seamlessSearch by toggle(default = true, icon = Vector.lucide("sparkles"))
     val autoLoadComments by toggle(default = true, icon = Vector.lucide("message-square"))
-    val commentLoadThreshold by
-        number(
-            default = 20.0,
-            slider = Slider(min = 1.0, max = 200.0, step = 1.0),
-            icon = Vector.lucide("hash"),
-        )
+    val commentLoadThreshold by text(default = "20", icon = Vector.lucide("hash"))
     val threeTimesSpeed by toggle(default = true, icon = Vector.lucide("gauge"))
     val lockLongPressSpeed by toggle(default = true, icon = Vector.lucide("lock"))
     val longPressSpeedUp by toggle(default = true, icon = Vector.lucide("rabbit"))
