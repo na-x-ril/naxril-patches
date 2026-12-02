@@ -17,13 +17,8 @@ class FontRequest : Fragment() {
         val activity = activity ?: return
         val uri = data?.data
         if (requestCode != REQUEST_CODE || resultCode != Activity.RESULT_OK || uri == null) return
-        runCatching {
-            activity.contentResolver.takePersistableUriPermission(
-                uri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION,
-            )
-        }
-        FontSettings.fontFile.value = uri.toString()
+        val bytes = activity.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+        if (bytes == null || !saveFont(bytes)) return
         FontSettings.font.value = "custom"
         reload()
     }

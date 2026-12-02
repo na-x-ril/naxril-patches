@@ -5,9 +5,6 @@
     <string name="font_app">Font aplikasi</string>
     <string name="font_system">Font sistem</string>
     <string name="font_custom">Font kustom</string>
-    <string name="font_file">Path file font</string>
-    <string name="font_file_summary">Path file .ttf atau .otf untuk Font kustom.</string>
     <string name="pick_font_file">Pilih file font</string>
     <string name="pick_font_file_summary">Pilih font lewat file picker sistem.</string>
-    <string name="font_file_unreadable">File ini bukan font</string>
 </resources>

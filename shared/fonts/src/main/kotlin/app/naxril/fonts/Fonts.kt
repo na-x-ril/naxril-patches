@@ -11,17 +11,15 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.fonts.Font
 import android.graphics.text.TextRunShaper
-import android.net.Uri
 import android.os.Build
-import android.util.Log
 import android.util.Base64
+import android.util.Log
 import android.webkit.WebView
 import android.widget.TextView
 import app.naxril.fonts.settings.FontSettings
 import app.reseam.runtime.Export
 import org.json.JSONObject
 import java.io.File
-import java.io.InputStream
 import java.io.RandomAccessFile
 import java.nio.channels.FileChannel
 import java.util.WeakHashMap
@@ -32,7 +30,6 @@ private val dataDir by lazy { app.dataDir.canonicalPath + File.separator }
 
 @Volatile private var replacement: Replacement? = null
 @Volatile private var decided = false
-@Volatile private var lastSource: String? = null
 private val replaced = WeakHashMap<Typeface, Typeface>()
 
 @Export fun pickFont(activity: Activity) = FontRequest.start(activity)
@@ -40,10 +37,7 @@ private val replaced = WeakHashMap<Typeface, Typeface>()
 @Export
 fun init(application: Application) {
     app = application
-    Log.i(
-        TAG,
-        "init font=${FontSettings.font.value} path=${FontSettings.fontFile.value}",
-    )
+    Log.i(TAG, "init font=${FontSettings.font.value}")
 }
 
 @Export(name = "paintTypeface") fun setTypeface(paint: Paint, typeface: Typeface?): Typeface? = paint.setTypeface(typeface(typeface))
@@ -78,13 +72,9 @@ internal fun fontChanged() {
     }
 }
 
-/** Drops the cached face after the font path or its file changed. */
+/** Drops the cached face after a backup restore replaced the font file. */
 @Export
-fun reload() {
-    lastSource = null
-    fontChanged()
-    if (::app.isInitialized && FontSettings.font.value == "custom") sync()
-}
+fun reload() = fontChanged()
 
 @Volatile private var webCss: String? = null
 
@@ -103,7 +93,6 @@ fun onPageFinished(view: WebView?, url: String?) {
 
 private fun webFontCss(): String? {
     if (!::app.isInitialized) return null
-    if (FontSettings.fontFile.value != lastSource) fontChanged()
     when (FontSettings.font.value) {
         "system" ->
             return "body,body p,body div,body span,body a,body li,body button,body input,body textarea," +
@@ -111,7 +100,7 @@ private fun webFontCss(): String? {
                 "font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif !important;}"
         "custom" -> {
             webCss?.let { return it }
-            val file = sync() ?: return null
+            val file = fontFile().takeIf { it.exists() } ?: return null
             val bytes = Base64.encodeToString(file.readBytes(), Base64.NO_WRAP)
             val css =
                 "@font-face{font-family:ReseamFont;font-style:normal;font-weight:100 900;" +
@@ -128,13 +117,12 @@ private fun webFontCss(): String? {
 
 private fun replacement(): Replacement? {
     if (!::app.isInitialized) return null
-    if (FontSettings.fontFile.value != lastSource) fontChanged()
     if (decided) return replacement
     return synchronized(replaced) {
         if (!decided) {
             replacement = when (FontSettings.font.value) {
                 "system" -> Replacement { Typeface.DEFAULT }
-                "custom" -> sync()?.let(::custom)
+                "custom" -> fontFile().takeIf { it.exists() }?.let(::custom)
                 else -> null
             }
             decided = true
@@ -144,46 +132,47 @@ private fun replacement(): Replacement? {
 }
 
 /**
- * Copies the user's font path into the app's private cache when it changed.
- *
- * The path may be a content URI from the system picker or a path the user typed. Reading it again
- * after an import is what makes a restored path work; the cache is only what the typeface APIs
- * and the WebView CSS read.
+ * The custom font as base64 for the settings backup. Only the bytes are portable: a content URI or
+ * a path from the picker can lose its permission on restore and cannot be read again.
  */
-private fun sync(): File? {
-    val source = FontSettings.fontFile.value
-    val target = fontFile()
-    if (source.isBlank()) {
-        target.delete()
-        lastSource = null
-        return null
-    }
-    if (source == lastSource && target.exists()) return target
-    val copied =
-        runCatching {
-            val input = openSource(source) ?: return@runCatching false
-            input.use { stream ->
-                target.parentFile?.mkdirs()
-                target.outputStream().use(stream::copyTo)
-            }
-            true
-        }
-            .onFailure { Log.w(TAG, "Could not read font from $source", it) }
-            .getOrDefault(false)
-    lastSource = if (copied) source else null
-    if (!copied) target.delete()
-    if (copied) Log.i(TAG, "Font copied from $source") else Log.w(TAG, "Font cache not updated")
-    return target.takeIf { copied }
+@Export
+fun fontBackup(): String? {
+    if (!::app.isInitialized) return null
+    val file = fontFile()
+    if (!file.exists()) return null
+    return runCatching { Base64.encodeToString(file.readBytes(), Base64.NO_WRAP) }.getOrNull()
 }
 
-private fun openSource(source: String): InputStream? =
-    when {
-        source.startsWith("content://") -> app.contentResolver.openInputStream(Uri.parse(source))
-        source.startsWith("file://") ->
-            app.contentResolver.openInputStream(Uri.parse(source))
-                ?: Uri.parse(source).path?.let { File(it).inputStream() }
-        else -> File(source).inputStream()
+/** Writes a font from a backup, or removes it when [base64] is null. */
+@Export
+fun restoreFont(base64: String?) {
+    if (!::app.isInitialized) return
+    val file = fontFile()
+    if (base64.isNullOrBlank()) {
+        file.delete()
+    } else {
+        runCatching {
+            val bytes = Base64.decode(base64, Base64.NO_WRAP)
+            file.parentFile?.mkdirs()
+            file.outputStream().use { it.write(bytes) }
+        }.onFailure { Log.w(TAG, "Could not restore custom font", it) }
     }
+    fontChanged()
+}
+
+/** Stores the bytes the system picker just handed over; no path is kept in settings. */
+internal fun saveFont(bytes: ByteArray): Boolean {
+    if (!::app.isInitialized) return false
+    return runCatching {
+        val file = fontFile()
+        file.parentFile?.mkdirs()
+        file.outputStream().use { it.write(bytes) }
+        fontChanged()
+        true
+    }
+        .onFailure { Log.w(TAG, "Could not save custom font", it) }
+        .getOrDefault(false)
+}
 
 private fun custom(file: File): Replacement =
     if (FontData(map(file), 0).weightAxis) {

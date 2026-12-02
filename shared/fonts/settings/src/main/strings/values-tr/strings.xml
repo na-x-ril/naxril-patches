@@ -5,7 +5,4 @@
     <string name="font_app">Uygulamanın yazı tipi</string>
     <string name="font_system">Sistem yazı tipi</string>
     <string name="font_custom">Özel yazı tipi</string>
-    <string name="font_file">Yazı tipi dosyası</string>
-    <string name="font_file_summary">Özel yazı tipi için bir .ttf veya .otf dosyası.</string>
-    <string name="font_file_unreadable">Bu dosya bir yazı tipi değil</string>
 </resources>

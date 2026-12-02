@@ -23,7 +23,7 @@ import app.reseam.patch.settings.SettingsSection
 import app.reseam.patch.settings.onAction
 import app.reseam.patch.types.MethodRef
 
-val fontSettings = arrayOf(FontSettings.font, FontSettings.fontFile, FontSettings.pickFontFile)
+val fontSettings = arrayOf(FontSettings.font, FontSettings.pickFontFile)
 
 /** Draws [app]'s text in the font chosen in its settings; [section] places [fontSettings] on [host]'s screen. */
 fun customFontFor(app: CompatiblePackage, host: SettingsHost, section: SettingsSection): ReseamPatch =

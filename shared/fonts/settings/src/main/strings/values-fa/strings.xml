@@ -5,7 +5,4 @@
     <string name="font_app">قلم برنامه</string>
     <string name="font_system">قلم سیستم</string>
     <string name="font_custom">قلم سفارشی</string>
-    <string name="font_file">فایل قلم</string>
-    <string name="font_file_summary">فایل .ttf یا .otf برای «قلم سفارشی».</string>
-    <string name="font_file_unreadable">این فایل قلم نیست</string>
 </resources>

@@ -5,7 +5,4 @@
     <string name="font_app">แบบอักษรของแอป</string>
     <string name="font_system">แบบอักษรของระบบ</string>
     <string name="font_custom">แบบอักษรที่กำหนดเอง</string>
-    <string name="font_file">ไฟล์แบบอักษร</string>
-    <string name="font_file_summary">ไฟล์ .ttf หรือ .otf สำหรับแบบอักษรที่กำหนดเอง</string>
-    <string name="font_file_unreadable">ไฟล์นี้ไม่ใช่แบบอักษร</string>
 </resources>

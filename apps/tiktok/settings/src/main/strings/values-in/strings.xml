@@ -141,9 +141,9 @@
     <string name="import_settings">Impor pengaturan</string>
     <string name="import_settings_summary">Muat pengaturan dan font yang diimpor dari file JSON.</string>
     <string name="backup_all">Cadangkan semua</string>
-    <string name="backup_all_summary">Simpan semua pengaturan, override feature flag, dan path font kustom ke satu file.</string>
+    <string name="backup_all_summary">Simpan semua pengaturan, override feature flag, dan font kustom ke satu file.</string>
     <string name="restore_all">Pulihkan semua</string>
-    <string name="restore_all_summary">Muat pengaturan, override feature flag, dan path font kustom dari file cadangan.</string>
+    <string name="restore_all_summary">Muat pengaturan, override feature flag, dan font kustom dari file cadangan.</string>
     <string name="reset_settings">Kembalikan ke bawaan</string>
     <string name="reset_settings_summary">Semua sakelar di bundel ini kembali ke bawaan. Tidak bisa dibatalkan.</string>
     <string name="reset_settings_confirm">Reset</string>

@@ -5,7 +5,4 @@
     <string name="font_app">Fonte do app</string>
     <string name="font_system">Fonte do sistema</string>
     <string name="font_custom">Fonte personalizada</string>
-    <string name="font_file">Arquivo de fonte</string>
-    <string name="font_file_summary">Um arquivo .ttf ou .otf para Fonte personalizada.</string>
-    <string name="font_file_unreadable">Este arquivo não é uma fonte</string>
 </resources>
