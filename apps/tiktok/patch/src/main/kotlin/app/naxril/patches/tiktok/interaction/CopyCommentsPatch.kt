@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 naxril-patches contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.naxril.patches.tiktok.interaction
@@ -15,7 +15,7 @@ import app.reseam.patch.points
 import app.reseam.patch.reserveLocal
 import app.reseam.patch.settings.section
 import app.naxril.patches.tiktok.TikTokPatchStrings
-import app.naxril.patches.tiktok.core.TIKTOK
+import app.naxril.patches.tiktok.core.TIKTOK_PACKAGES
 import app.naxril.patches.tiktok.core.TikTokSettingsPages
 import app.naxril.patches.tiktok.core.tiktokSettings
 import app.naxril.tiktok.interaction.bindings.CommentCopy
@@ -29,7 +29,7 @@ private const val CERT = "Lcom/bytedance/bpea/basics/Cert;"
 val copyComments =
     patch(TikTokPatchStrings.copyCommentsWithoutUsername) {
         description(TikTokPatchStrings.copyCommentsWithoutUsernameDescription)
-        compatibleWith(TIKTOK)
+        compatibleWith(*TIKTOK_PACKAGES)
         settings(
             tiktokSettings,
             section(

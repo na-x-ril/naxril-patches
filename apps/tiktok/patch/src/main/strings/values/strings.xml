@@ -7,7 +7,7 @@
     <string name="downloads">Downloads</string>
     <string name="downloads_description">Saves videos and photos without the watermark, even when the author turned saving off, taking the best variant the post carries.</string>
     <string name="filter_feed">Feed filter</string>
-    <string name="filter_feed_description">Removes ads, survey cards, LIVE items, drama videos and videos outside a view- or like-count range from the feed.</string>
+    <string name="filter_feed_description">Removes ads, survey cards, LIVE items, drama videos, TikTok Shop posts and videos outside a view- or like-count range from the feed.</string>
     <string name="inbox">Inbox</string>
     <string name="inbox_description">Hides chosen sections of the Inbox, such as stories and suggested accounts.</string>
     <string name="navigation_tabs">Navigation tabs</string>
@@ -94,4 +94,12 @@
     <string name="hide_search_suggestions_description">Hides You may like on the search page.</string>
     <string name="amoled">AMOLED theme</string>
     <string name="amoled_description">Turns every dark surface black.</string>
+    <string name="disable_login_requirement">No login required</string>
+    <string name="disable_login_requirement_description">Stops TikTok from forcing you to sign in before you can keep browsing.</string>
+    <string name="always_translate_comments">Always auto-translate comments</string>
+    <string name="always_translate_comments_description">Translates comments as they load with TikTok\'s own translator, without tapping Translate on each one.</string>
+    <string name="remove_contacts_popup">Remove contacts access popup</string>
+    <string name="remove_contacts_popup_description">Stops the friends onboarding dialog that asks for access to your contacts.</string>
+    <string name="fix_login">Fix login</string>
+    <string name="fix_login_description">Makes signing in with Google and Facebook work in the patched app.</string>
 </resources>

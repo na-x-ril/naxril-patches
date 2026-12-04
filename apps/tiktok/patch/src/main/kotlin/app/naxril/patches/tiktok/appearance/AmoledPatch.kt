@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 naxril-patches contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.naxril.patches.tiktok.appearance
@@ -8,7 +8,7 @@ import app.reseam.patch.dex.literal
 import app.reseam.patch.methodTarget
 import app.reseam.patch.patch
 import app.naxril.patches.tiktok.TikTokPatchStrings
-import app.naxril.patches.tiktok.core.TIKTOK
+import app.naxril.patches.tiktok.core.TIKTOK_PACKAGES
 
 private const val BLACK = 0xFF000000L
 private const val DARK_MAX = 0x60
@@ -47,7 +47,7 @@ private val DARK_LITERALS =
 val amoled =
     patch(TikTokPatchStrings.amoled) {
         description(TikTokPatchStrings.amoledDescription)
-        compatibleWith(TIKTOK)
+        compatibleWith(*TIKTOK_PACKAGES)
         enabledByDefault(true)
 
         execute {

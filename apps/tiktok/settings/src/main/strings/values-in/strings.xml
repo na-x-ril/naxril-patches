@@ -21,6 +21,8 @@
     <string name="section_comments">Komentar</string>
     <string name="section_profile_background">Latar profil</string>
     <string name="section_captcha">Captcha</string>
+    <string name="section_login">Masuk</string>
+    <string name="section_contacts">Kontak</string>
     <string name="section_download">Unduhan</string>
     <string name="section_display">Tampilan</string>
     <string name="section_refresh_rate">Refresh rate</string>
@@ -66,6 +68,8 @@
     <string name="hide_survey_summary">Menyembunyikan kartu survei TikTok dari feed.</string>
     <string name="hide_drama">Filter drama</string>
     <string name="hide_drama_summary">Menyembunyikan video mini-drama dan serial dari feed.</string>
+    <string name="hide_shop">Filter TikTok Shop</string>
+    <string name="hide_shop_summary">Menyembunyikan postingan toko dan LIVE yang menjual barang dari feed.</string>
     <string name="min_views">Min tayangan</string>
     <string name="min_views_summary">Sembunyikan video di bawah jumlah tayangan ini. Kosong berarti mati.</string>
     <string name="max_views">Maks tayangan</string>
@@ -156,4 +160,11 @@
     <string name="reset_settings">Kembalikan ke bawaan</string>
     <string name="reset_settings_summary">Semua sakelar di bundel ini kembali ke bawaan. Tidak bisa dibatalkan.</string>
     <string name="reset_settings_confirm">Reset</string>
+
+    <string name="always_translate_comments">Terjemahkan komentar otomatis</string>
+    <string name="always_translate_comments_summary">Menerjemahkan komentar yang termuat dengan penerjemah bawaan TikTok saat Anda menggulir, tanpa mengetuk Terjemahkan.</string>
+    <string name="disable_login_requirement">Tanpa wajib login</string>
+    <string name="disable_login_requirement_summary">Membiarkan Anda terus menjelajah tanpa masuk akun.</string>
+    <string name="remove_contacts_popup">Hilangkan popup kontak</string>
+    <string name="remove_contacts_popup_summary">Menghentikan dialog pengenalan Teman yang meminta akses kontak.</string>
 </resources>

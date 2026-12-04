@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 naxril-patches contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 @file:JvmName("FeedFilter")
@@ -93,6 +93,64 @@ object DramaFilter : IFilter {
     }
     override fun reason(item: Any?): String = "drama"
     private fun nonEmpty(value: Any?): Boolean = value is String && value.isNotEmpty()
+}
+
+// ── ShopFilter ──
+/** TikTok Shop posts: the shop-ad placeholder in the share URL and LIVE rooms selling goods. */
+object ShopFilter : IFilter {
+    private const val SHOP_INFO = "placeholder_product_id"
+    private val ROOM_GOODS_FLAGS =
+        arrayOf("hasCommerceGoods", "existedCommerceGoods", "hasTtlsGoods", "existedTtlsGoods")
+
+    override fun shouldRemove(item: Any?): Boolean {
+        if (item == null) return false
+        val url = reflectProp(item, "getShareUrl", "shareUrl")
+        if (url is String && url.contains(SHOP_INFO)) return true
+        if (java.lang.Boolean.TRUE == readField(item, "isLiveHasProduct")) return true
+        return rooms(item).any { roomSells(it) }
+    }
+
+    override fun reason(item: Any?): String = "shop"
+
+    private fun rooms(item: Any): List<Any> {
+        val result = ArrayList<Any>()
+        add(result, readField(item, "newLiveRoomData"))
+        add(result, readField(item, "cachedLiveRoomStruct"))
+        add(result, readField(item, "room"))
+        var cell = reflectProp(item, "getRoomFeedCellStruct", "mRoomFeedCellStruct")
+        if (cell == null) cell = readField(item, "mRoomFeedCellStruct")
+        add(result, readField(cell, "newLiveRoomData"))
+        add(result, readField(cell, "room"))
+        return result
+    }
+
+    private fun add(rooms: MutableList<Any>, room: Any?) {
+        if (room != null && !rooms.contains(room)) rooms.add(room)
+    }
+
+    private fun roomSells(room: Any?): Boolean {
+        if (room == null) return false
+        if (ROOM_GOODS_FLAGS.any { java.lang.Boolean.TRUE == readField(room, it) }) return true
+        val products = readField(readField(room, "fypCommerceStruct"), "productNum")
+        return (products as? Number)?.toLong()?.let { it > 0 } == true
+    }
+}
+
+/** Reads a declared field anywhere in the object's class hierarchy. */
+private fun readField(obj: Any?, name: String): Any? {
+    var type: Class<*>? = obj?.javaClass ?: return null
+    while (type != null && type != Any::class.java) {
+        try {
+            val field = type.getDeclaredField(name)
+            field.isAccessible = true
+            return field.get(obj)
+        } catch (_: NoSuchFieldException) {
+            type = type.superclass
+        } catch (_: Throwable) {
+            return null
+        }
+    }
+    return null
 }
 
 // ── ViewCountFilter ──
@@ -337,6 +395,7 @@ private fun activeFilters(adsOnly: Boolean): List<IFilter> {
     if (!adsOnly) {
         if (toggleEnabled("LIVE")) filters.add(LiveFilter)
         if (toggleEnabled("DRAMA")) filters.add(DramaFilter)
+        if (toggleEnabled("SHOP")) filters.add(ShopFilter)
 
         val views = rangeValues("VIEWS")
         if (views[0] > 0 || views[1] < Long.MAX_VALUE) filters.add(ViewCountFilter(views))
@@ -406,7 +465,7 @@ fun filterInsertList(source: String?, items: List<Any?>?): List<Any?> {
         return ArrayList(0)
     }
 
-    val filters = activeFilters(adsOnly = false).filter { it is AdsFilter || it is LiveFilter || it is DramaFilter }
+    val filters = activeFilters(adsOnly = false).filter { it is AdsFilter || it is LiveFilter || it is DramaFilter || it is ShopFilter }
     if (filters.isEmpty()) return items
 
     // A single item is a deep link / current video: keep unless it is an ad.

@@ -21,6 +21,8 @@
     <string name="section_comments">Comments</string>
     <string name="section_profile_background">Profile background</string>
     <string name="section_captcha">Captcha</string>
+    <string name="section_login">Sign-in</string>
+    <string name="section_contacts">Contacts</string>
     <string name="section_download">Download</string>
     <string name="section_display">Display</string>
     <string name="section_refresh_rate">Refresh rate</string>
@@ -66,6 +68,8 @@
     <string name="hide_survey_summary">Hides TikTok\'s survey cards from the feed.</string>
     <string name="hide_drama">Filter drama</string>
     <string name="hide_drama_summary">Hides mini-drama and series videos from the feed.</string>
+    <string name="hide_shop">Filter TikTok Shop</string>
+    <string name="hide_shop_summary">Hides shop posts and LIVE rooms selling goods from the feed.</string>
     <string name="min_views">Min views</string>
     <string name="min_views_summary">Hide videos below this play count. Empty leaves it off.</string>
     <string name="max_views">Max views</string>
@@ -156,4 +160,11 @@
     <string name="reset_settings">Reset to defaults</string>
     <string name="reset_settings_summary">Every switch in this bundle goes back to its default. This cannot be undone.</string>
     <string name="reset_settings_confirm">Reset</string>
+
+    <string name="always_translate_comments">Auto-translate comments</string>
+    <string name="always_translate_comments_summary">Translates loaded comments with TikTok\'s own translator as you scroll, without tapping Translate.</string>
+    <string name="disable_login_requirement">No login required</string>
+    <string name="disable_login_requirement_summary">Lets you keep browsing without signing in.</string>
+    <string name="remove_contacts_popup">Remove contacts popup</string>
+    <string name="remove_contacts_popup_summary">Stops the friends onboarding dialog that asks for contacts access.</string>
 </resources>

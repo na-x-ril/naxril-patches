@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 naxril-patches contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.naxril.patches.fonts
@@ -25,11 +25,11 @@ import app.reseam.patch.types.MethodRef
 
 val fontSettings = arrayOf(FontSettings.font, FontSettings.pickFontFile)
 
-/** Draws [app]'s text in the font chosen in its settings; [section] places [fontSettings] on [host]'s screen. */
-fun customFontFor(app: CompatiblePackage, host: SettingsHost, section: SettingsSection): ReseamPatch =
+/** Draws [apps]' text in the font chosen in its settings; [section] places [fontSettings] on [host]'s screen. */
+fun customFontFor(apps: Array<CompatiblePackage>, host: SettingsHost, section: SettingsSection): ReseamPatch =
     patch(FontPatchStrings.customFont) {
         description(FontPatchStrings.customFontDescription)
-        compatibleWith(app)
+        compatibleWith(*apps)
         settings(host, section)
 
         execute {

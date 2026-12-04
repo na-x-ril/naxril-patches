@@ -7,7 +7,7 @@
     <string name="downloads">Unduhan</string>
     <string name="downloads_description">Menyimpan video dan foto tanpa watermark, bahkan saat penulis menonaktifkan penyimpanan, dengan varian terbaik yang dibawa postingan.</string>
     <string name="filter_feed">Filter feed</string>
-    <string name="filter_feed_description">Membuang iklan, kartu survei, item LIVE, video drama, dan video di luar rentang tayangan atau suka dari feed.</string>
+    <string name="filter_feed_description">Membuang iklan, kartu survei, item LIVE, video drama, postingan TikTok Shop, dan video di luar rentang tayangan atau suka dari feed.</string>
     <string name="inbox">Kotak masuk</string>
     <string name="inbox_description">Menyembunyikan bagian Kotak Masuk yang dipilih, seperti cerita dan saran akun.</string>
     <string name="navigation_tabs">Tab navigasi</string>
@@ -94,4 +94,12 @@
     <string name="hide_search_suggestions_description">Menyembunyikan “Mungkin Anda suka” di halaman pencarian.</string>
     <string name="amoled">Tema AMOLED</string>
     <string name="amoled_description">Membuat setiap warna permukaan gelap menjadi hitam.</string>
+    <string name="disable_login_requirement">Tanpa wajib login</string>
+    <string name="disable_login_requirement_description">Menghentikan TikTok memaksa Anda masuk sebelum Anda menjelajah.</string>
+    <string name="always_translate_comments">Selalu terjemahkan komentar otomatis</string>
+    <string name="always_translate_comments_description">Menerjemahkan komentar saat dimuat dengan penerjemah bawaan TikTok, tanpa mengetuk Terjemahkan satu per satu.</string>
+    <string name="remove_contacts_popup">Hilangkan popup akses kontak</string>
+    <string name="remove_contacts_popup_description">Menghentikan dialog pengenalan Teman yang meminta akses ke kontak Anda.</string>
+    <string name="fix_login">Perbaiki login</string>
+    <string name="fix_login_description">Membuat login dengan Google dan Facebook berfungsi di aplikasi yang sudah di-patch.</string>
 </resources>

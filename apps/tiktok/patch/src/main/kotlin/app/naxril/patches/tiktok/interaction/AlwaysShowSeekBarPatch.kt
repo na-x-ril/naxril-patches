@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 naxril-patches contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.naxril.patches.tiktok.interaction
@@ -13,7 +13,7 @@ import app.reseam.patch.settings.gate
 import app.reseam.patch.settings.section
 import app.naxril.patches.tiktok.TikTokPatchStrings
 import app.naxril.patches.tiktok.core.AWEME
-import app.naxril.patches.tiktok.core.TIKTOK
+import app.naxril.patches.tiktok.core.TIKTOK_PACKAGES
 import app.naxril.patches.tiktok.core.TikTokSettingsPages
 import app.naxril.patches.tiktok.core.tiktokSettings
 import app.naxril.tiktok.settings.FeedSettings
@@ -26,7 +26,7 @@ private const val VISIBLE = 0
 val alwaysShowSeekBar =
     patch(TikTokPatchStrings.alwaysShowSeekBar) {
         description(TikTokPatchStrings.alwaysShowSeekBarDescription)
-        compatibleWith(TIKTOK)
+        compatibleWith(*TIKTOK_PACKAGES)
         settings(
             tiktokSettings,
             section(

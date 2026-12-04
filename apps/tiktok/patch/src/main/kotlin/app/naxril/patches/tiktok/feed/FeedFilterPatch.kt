@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 naxril-patches contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.naxril.patches.tiktok.feed
@@ -19,7 +19,7 @@ import app.reseam.patch.settings.section
 import app.naxril.patches.tiktok.TikTokPatchStrings
 import app.naxril.patches.tiktok.core.AWEME
 import app.naxril.patches.tiktok.core.FEED_ITEM_LIST
-import app.naxril.patches.tiktok.core.TIKTOK
+import app.naxril.patches.tiktok.core.TIKTOK_PACKAGES
 import app.naxril.patches.tiktok.core.TikTokSettingsPages
 import app.naxril.patches.tiktok.core.tiktokSettings
 import app.naxril.tiktok.feed.bindings.FeedFilter
@@ -39,7 +39,7 @@ import app.naxril.tiktok.settings.TikTokStrings
 val feedFilter =
     patch(TikTokPatchStrings.filterFeed) {
         description(TikTokPatchStrings.filterFeedDescription)
-        compatibleWith(TIKTOK)
+        compatibleWith(*TIKTOK_PACKAGES)
         settings(
             tiktokSettings,
             section(
@@ -49,6 +49,7 @@ val feedFilter =
                 FeedFilterSettings.hideSurvey,
                 FeedFilterSettings.hideLive,
                 FeedFilterSettings.hideDrama,
+                FeedFilterSettings.hideShop,
                 FeedFilterSettings.viewsRange,
                 FeedFilterSettings.likesRange,
                 FeedFilterSettings.blockOutOfRangeCache,
@@ -99,6 +100,7 @@ val feedFilter =
                 FeedFilter.registerToggle(string("SURVEY"), string(FeedFilterSettings.hideSurvey.key), bool(FeedFilterSettings.hideSurvey.default))
                 FeedFilter.registerToggle(string("LIVE"), string(FeedFilterSettings.hideLive.key), bool(FeedFilterSettings.hideLive.default))
                 FeedFilter.registerToggle(string("DRAMA"), string(FeedFilterSettings.hideDrama.key), bool(FeedFilterSettings.hideDrama.default))
+                FeedFilter.registerToggle(string("SHOP"), string(FeedFilterSettings.hideShop.key), bool(FeedFilterSettings.hideShop.default))
                 FeedFilter.registerToggle(string("BLOCK_CACHE"), string(FeedFilterSettings.blockOutOfRangeCache.key), bool(FeedFilterSettings.blockOutOfRangeCache.default))
                 FeedFilter.registerRange(
                     string("VIEWS"),
@@ -198,11 +200,17 @@ private val surveyInsert =
         strings("survey_card")
     }.single()
 
-/** The feed's cold-cache entry: downloads an Aweme's video into the app's local storage. */
+/**
+ * The feed's cold-cache entry: downloads an Aweme's video into the app's local storage. The last
+ * parameter is an obfuscated callback whose name differs between musically and trill, so only its
+ * position is fixed.
+ */
 private val videoCache =
     klass("com.ss.android.ugc.aweme.coldcache.VideoCacheImpl").method("cacheVideo") {
         name("LIZ")
-        params(AWEME, Type.String, "LX/1ZOn;")
+        param(0, AWEME)
+        param(1, Type.String)
+        paramCount(3)
         returns(Type.Void)
     }
 
@@ -247,7 +255,9 @@ private val midFeedAd =
 private val profileFeedAdFetch =
     method("profileFeedAdFetch") {
         inClass(klass("profileFeedAds") { strings("don't insert: author is empty.") })
-        params(Type.Int, Type.String, Type.Int, Type.String, Type.List)
+        // musically 48.0.2 and trill 46.9.3 give this entry different parameters; the log string
+        // inside the method is the stable anchor on both.
+        strings("don't insert: author is empty.")
         returns(Type.Void)
     }
 

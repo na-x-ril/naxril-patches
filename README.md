@@ -21,6 +21,7 @@
 | App | Package | Versions |
 |---|---|---|
 | TikTok | `com.zhiliaoapp.musically` | `47.9.3`–`48.0.2` |
+| TikTok (Asia) | `com.ss.android.ugc.trill` | `46.9.3` |
 
 The bundle targets Reseam engine `1.2.0`.
 
@@ -32,24 +33,29 @@ onlynazril-patches, so expect changes between minor releases.
 | Patch | What it does |
 |---|---|
 | AMOLED theme | Turns every dark surface colour black, keeping alpha. |
+| Always auto-translate comments | Translates comments as they load with TikTok's own translator. |
 | App refresh rate | Sets the app's preferred display refresh rate: Default, 60, 90, or 120 fps. |
 | Copy comments without username | Copies only the comment text, without the author name. |
 | Custom font | Shows the app in the system font or a font file you choose. |
 | Downloads | Saves videos and photos without the watermark when TikTok exposes the download address. |
 | Feature flag overrides | Sets TikTok's server settings and experiments by key. |
-| Feed filter | Removes ads, survey cards, LIVE items, drama videos, and videos outside a view- or like-count range from the feed. |
+| Feed filter | Removes ads, survey cards, LIVE items, drama videos, TikTok Shop posts, and videos outside a view- or like-count range from the feed. |
+| Fix login | Makes Google and Facebook sign-in work in the patched app. |
 | Handle, time & region | Shows @handles, the region, and the post time on feed videos and comments, including comment polls, and copies a handle on hold. |
 | Hide CAPTCHA popups | Skips the risk-control puzzle TikTok shows while browsing. |
 | Hide search bar under videos | Hides the suggested search bar under videos. |
 | Keep screen on | Keeps the display awake while TikTok is open. |
 | Keep the refresh rate | Stops TikTok from lowering your screen's refresh rate. |
+| No login required | Stops TikTok from forcing you to sign in before you can browse. |
 | Pause image search | Hides the image-search entries TikTok shows while a video is paused. |
 | Profile background | Answers the gate that carries the profile background. |
+| Remove contacts access popup | Stops the friends onboarding dialog that asks for contacts access. |
 | Reseam settings button | Adds a button to the Profile tab that opens Reseam Settings. |
 | Resume playback | Continues a video from the position TikTok stored, with start and end skips. |
 | Speed up only | Holding the like or comment button only speeds the video up. It no longer likes or opens the comments; a tap still does. |
 
 Most patches have their own setting. After patching, open the gear on the Profile tab to reach them.
+No login required, Always auto-translate comments and Remove contacts access popup are always on and have no setting row.
 
 ## Install
 

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 naxril-patches contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.naxril.tiktok.settings
@@ -79,6 +79,7 @@ object FeedFilterSettings : SettingsGroup(TikTokStrings) {
     val hideSurvey by toggle(default = false, icon = Vector.lucide("file-x"))
     val hideLive by toggle(default = false, icon = Vector.lucide("radio"))
     val hideDrama by toggle(default = false, icon = Vector.lucide("video-off"))
+    val hideShop by toggle(default = false, icon = Vector.lucide("shopping-bag"))
     val minViews by text(default = "", icon = Vector.lucide("eye"))
     val maxViews by text(default = "", icon = Vector.lucide("eye-off"))
     val minLikes by text(default = "", icon = Vector.lucide("trending-up"))
@@ -96,11 +97,14 @@ object ResumePlaybackSettings : SettingsGroup(TikTokStrings) {
 
 object ContentSettings : SettingsGroup(TikTokStrings) {
     val copyCommentsWithoutUsername by toggle(default = true, icon = Vector.lucide("clipboard"))
+    val alwaysTranslateComments by toggle(default = true, icon = Vector.lucide("languages"))
     val profileBackground by toggle(default = false, icon = Vector.lucide("image"))
 }
 
 object PrivacySettings : SettingsGroup(TikTokStrings) {
     val hideCaptcha by toggle(default = true, icon = Vector.lucide("shield-check"))
+    val disableLoginRequirement by toggle(default = true, icon = Vector.lucide("log-out"))
+    val removeContactsPopup by toggle(default = true, icon = Vector.lucide("contact-round"))
 }
 
 object DownloadSettings : SettingsGroup(TikTokStrings) {

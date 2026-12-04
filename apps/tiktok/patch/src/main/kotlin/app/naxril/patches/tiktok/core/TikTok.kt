@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 naxril-patches contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.naxril.patches.tiktok.core
@@ -7,10 +7,13 @@ import app.reseam.patch.CompatiblePackage
 import app.reseam.patch.invoke
 
 const val TIKTOK_PACKAGE = "com.zhiliaoapp.musically"
+const val TIKTOK_TRILL_PACKAGE = "com.ss.android.ugc.trill"
 
 // Pinned: TikTok renames its obfuscated members every release, so only versions whose targets were
-// read are listed.
+// read are listed. Trill is TikTok's Asian build; 46.9.3 is the version checked for it.
 val TIKTOK: CompatiblePackage = TIKTOK_PACKAGE("47.9.3", "48.0.2")
+val TIKTOK_TRILL: CompatiblePackage = TIKTOK_TRILL_PACKAGE("46.9.3")
+val TIKTOK_PACKAGES = arrayOf(TIKTOK, TIKTOK_TRILL)
 
 const val AWEME = "com.ss.android.ugc.aweme.feed.model.Aweme"
 const val FEED_ITEM_LIST = "com.ss.android.ugc.aweme.feed.model.FeedItemList"

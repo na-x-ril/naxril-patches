@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 naxril-patches contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.naxril.patches.tiktok.interaction
@@ -19,7 +19,7 @@ import app.reseam.patch.patch
 import app.reseam.patch.points
 import app.reseam.patch.settings.section
 import app.naxril.patches.tiktok.TikTokPatchStrings
-import app.naxril.patches.tiktok.core.TIKTOK
+import app.naxril.patches.tiktok.core.TIKTOK_PACKAGES
 import app.naxril.patches.tiktok.core.TikTokSettingsPages
 import app.naxril.patches.tiktok.core.tiktokSettings
 import app.naxril.tiktok.interaction.bindings.Handle
@@ -44,7 +44,7 @@ private const val AWEME = "Lcom/ss/android/ugc/aweme/feed/model/Aweme;"
 val handleDetails =
     patch(TikTokPatchStrings.handleDetails) {
         description(TikTokPatchStrings.handleDetailsDescription)
-        compatibleWith(TIKTOK)
+        compatibleWith(*TIKTOK_PACKAGES)
         settings(
             tiktokSettings,
             section(
@@ -213,15 +213,26 @@ private val cellTouch =
         custom { owner == CELL_ROOT }
     }
 
-// The comment composer's mention insert: (int, name, uid, secUid, tako) -> boolean. The name it
+// The comment composer's mention insert: (int, name, uid, secUid[, tako]) -> boolean. The name it
 // inserts is appended to a literal "@" by the method itself, and it builds a MentionSpan, which
-// together pin it; the signature is unique in the APK, so the class is not part of the match.
+// together pin it. Trill 46.9.3 drops the trailing boolean, so both shapes are accepted.
 private val mentionInsert =
     method("mentionInsert") {
-        params(Type.Int, Type.String, Type.String, Type.String, Type.Boolean)
         returns(Type.Boolean)
         custom {
-            instructions.any { it.stringValue == "@" } &&
+            val shapes =
+                setOf(
+                    listOf("I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"),
+                    listOf(
+                        "I",
+                        "Ljava/lang/String;",
+                        "Ljava/lang/String;",
+                        "Ljava/lang/String;",
+                        "Z",
+                    ),
+                )
+            parameterTypes.map { it.toString() } in shapes &&
+                instructions.any { it.stringValue == "@" } &&
                 instructions.any {
                     it.methodRef?.definingClass == MENTION_SPAN && it.methodRef?.name == "<init>"
                 }
