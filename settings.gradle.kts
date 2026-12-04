@@ -12,7 +12,7 @@ pluginManagement {
 }
 
 plugins {
-    id("app.reseam.workspace") version "1.2.0"
+    id("app.reseam.workspace") version "1.4.0"
 }
 
 rootProject.name = "naxril-patches"
