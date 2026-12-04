@@ -9,8 +9,6 @@ import android.app.Activity
 import android.app.Application
 import android.graphics.Paint
 import android.graphics.Typeface
-import android.graphics.fonts.Font
-import android.graphics.text.TextRunShaper
 import android.os.Build
 import android.util.Base64
 import android.util.Log
@@ -26,7 +24,6 @@ import java.util.WeakHashMap
 import kotlin.math.abs
 
 private lateinit var app: Application
-private val dataDir by lazy { app.dataDir.canonicalPath + File.separator }
 
 @Volatile private var replacement: Replacement? = null
 @Volatile private var decided = false
@@ -49,17 +46,21 @@ fun init(application: Application) {
 /** The typeface to draw with instead of [typeface]: the chosen font at its weight and slant, for text fonts only. */
 @Export
 fun typeface(typeface: Typeface?): Typeface? {
-    // Telling a text font from an icon font needs the shaped glyph's font, which Android 12 added.
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return typeface
     val replacement = replacement() ?: return typeface
     val original = typeface ?: Typeface.DEFAULT
     return synchronized(replaced) {
         replaced.getOrPut(original) {
-            (if (isText(original)) replacement.at(original.weight, original.isItalic) else original)
+            (if (isText(original)) replacement.at(weightOf(original), italicOf(original)) else original)
                 .also { replaced[it] = it }
         }
     }
 }
+
+private fun weightOf(typeface: Typeface): Int =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) ModernTypeface.weight(typeface) else Typeface.NORMAL
+
+private fun italicOf(typeface: Typeface): Boolean =
+    (typeface.style and Typeface.ITALIC) != 0
 
 internal fun fontFile(): File = File(app.filesDir, "reseam/font")
 
@@ -175,11 +176,17 @@ internal fun saveFont(bytes: ByteArray): Boolean {
 }
 
 private fun custom(file: File): Replacement =
-    if (FontData(map(file), 0).weightAxis) {
-        Replacement { weight -> Typeface.Builder(file).setFontVariationSettings("'wght' $weight").setWeight(weight).build() }
-    } else {
-        val font = Typeface.Builder(file).build()
-        Replacement { font }
+    when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && FontData(map(file), 0).weightAxis ->
+            Replacement(ModernTypeface.variable(file))
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> {
+            val font = ModernTypeface.static(file)
+            Replacement { font }
+        }
+        else -> {
+            val font = Typeface.createFromFile(file)
+            Replacement { font }
+        }
     }
 
 private fun map(file: File) = RandomAccessFile(file, "r").use { it.channel.map(FileChannel.MapMode.READ_ONLY, 0, it.length()) }
@@ -189,29 +196,36 @@ private class Replacement(private val base: (Int) -> Typeface) {
     private val styles = HashMap<Int, Typeface>()
 
     fun at(weight: Int, italic: Boolean): Typeface =
-        synchronized(styles) { styles.getOrPut(weight * 2 + if (italic) 1 else 0) { Typeface.create(base(weight), weight, italic) } }
+        synchronized(styles) {
+            styles.getOrPut(weight * 2 + if (italic) 1 else 0) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    ModernTypeface.withStyle(base(weight), weight, italic)
+                } else {
+                    Typeface.create(base(weight), if (italic) Typeface.ITALIC else Typeface.NORMAL)
+                }
+            }
+        }
 }
 
-private fun isText(typeface: Typeface): Boolean {
+private fun isText(typeface: Typeface): Boolean =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        ShapedText.isText(typeface, app.dataDir.canonicalPath + File.separator)
+    } else {
+        legacyIsText(typeface)
+    }
+
+/**
+ * Android 11 and older cannot name the font behind a shaped glyph. A text font maps Latin letters
+ * and gives narrow and wide letters different widths; an icon font does neither.
+ */
+private fun legacyIsText(typeface: Typeface): Boolean {
     val paint = Paint().apply {
         this.typeface = typeface
         textSize = PROBE_SIZE
     }
-    val glyphs = TextRunShaper.shapeTextRun("a", 0, 1, 0, 1, 0f, 0f, false, paint)
-    if (glyphs.glyphCount() != 1) return false
-    val font = glyphs.getFont(0)
-    // Fonts the app downloads into its storage style content, such as the text creators put on videos.
-    if (font.file?.canonicalPath?.startsWith(dataDir) == true) return false
-    // A font without Latin letters, such as an icon font, draws "a" from a fallback font with other metrics.
-    return ownFont(paint, font) && FontData(font.buffer, font.ttcIndex).isText
-}
-
-private fun ownFont(paint: Paint, font: Font): Boolean {
-    val own = paint.fontMetrics
-    val shaped = Paint.FontMetrics().also { font.getMetrics(paint, it) }
-    return abs(own.ascent - shaped.ascent) < METRIC_TOLERANCE && abs(own.descent - shaped.descent) < METRIC_TOLERANCE
+    if (!paint.hasGlyph("a") || !paint.hasGlyph("A")) return false
+    return abs(paint.measureText("i") - paint.measureText("m")) > PROBE_SIZE * 0.01f
 }
 
 private const val TAG = "ReseamFonts"
 private const val PROBE_SIZE = 100f
-private const val METRIC_TOLERANCE = 0.01f
