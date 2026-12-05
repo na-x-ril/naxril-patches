@@ -55,7 +55,7 @@ fun backup(activity: Activity) {
             .put("bundle", ReseamPatches.NAME)
             .put("format", FORMAT)
             .put("settings", settings)
-            .put("flags", flagOverrides(activity))
+            .put("flags", prunedFlags(activity))
     val font = fontBackup()
 
     Reseam.saveFile(activity, FILE_NAME, "application/zip", Consumer { uri ->
@@ -108,7 +108,7 @@ fun restore(activity: Activity) {
                 archive.json.optJSONObject("flags")?.let { values ->
                     flags(activity)
                         .edit()
-                        .putString(KEY_OVERRIDES, values.toString())
+                        .putString(KEY_OVERRIDES, pruned(values).toString())
                         .commit()
                     reload("app.naxril.tiktok.advanced.FlagOverrides")
                 }
@@ -194,6 +194,50 @@ private fun flags(activity: Activity): SharedPreferences =
 private fun flagOverrides(activity: Activity): JSONObject =
     runCatching { JSONObject(flags(activity).getString(KEY_OVERRIDES, "")) }
         .getOrDefault(JSONObject())
+
+/**
+ * Drops flag overrides the current TikTok build never reads. A flag that has not been seen since
+ * this install cannot apply, and carrying it through a backup only keeps dead keys alive. When no
+ * flag has been seen yet the store is left whole, since nothing proves the keys are dead.
+ */
+private fun prunedFlags(activity: Activity): JSONObject {
+    val stored = flagOverrides(activity)
+    val seen =
+        runCatching {
+            Class.forName("app.naxril.tiktok.advanced.FlagOverrides")
+                .getMethod("seenFlags")
+                .invoke(null) as? Map<*, *>
+        }.getOrNull()
+    if (seen.isNullOrEmpty() || stored.length() == 0) return stored
+    val kept = JSONObject()
+    val keys = stored.keys()
+    while (keys.hasNext()) {
+        val key = keys.next()
+        if (seen.containsKey(key)) kept.put(key, stored.opt(key))
+    }
+    if (kept.length() != stored.length()) {
+        flags(activity).edit().putString(KEY_OVERRIDES, kept.toString()).commit()
+        reload("app.naxril.tiktok.advanced.FlagOverrides")
+    }
+    return kept
+}
+
+private fun pruned(values: JSONObject): JSONObject {
+    val seen =
+        runCatching {
+            Class.forName("app.naxril.tiktok.advanced.FlagOverrides")
+                .getMethod("seenFlags")
+                .invoke(null) as? Map<*, *>
+        }.getOrNull()
+    if (seen.isNullOrEmpty()) return values
+    val kept = JSONObject()
+    val keys = values.keys()
+    while (keys.hasNext()) {
+        val key = keys.next()
+        if (seen.containsKey(key)) kept.put(key, values.opt(key))
+    }
+    return kept
+}
 
 private fun fontBackup(): String? =
     runCatching { Class.forName(FONT_CLASS).getMethod("fontBackup").invoke(null) as? String }.getOrNull()
