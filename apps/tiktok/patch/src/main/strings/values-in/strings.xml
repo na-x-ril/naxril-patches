@@ -102,4 +102,6 @@
     <string name="remove_contacts_popup_description">Menghentikan dialog pengenalan Teman yang meminta akses ke kontak Anda.</string>
     <string name="fix_login">Perbaiki login</string>
     <string name="fix_login_description">Membuat login dengan Google dan Facebook berfungsi di aplikasi yang sudah di-patch.</string>
+    <string name="streak_reminder">Pengingat streak</string>
+    <string name="streak_reminder_description">Menampilkan notifikasi harian yang bisa diketuk untuk mengirim pesan ke obrolan pilihan, menjaga streak DM saat kamu lupa.</string>
 </resources>
