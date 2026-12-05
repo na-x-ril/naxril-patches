@@ -23,7 +23,7 @@
 
       # Keep this in step with the `app.reseam.workspace` plugin version in
       # settings.gradle.kts; the plugin and the CLI are released together.
-      reseamVersion = "1.2.0";
+      reseamVersion = "1.4.0";
 
       mkReseam =
         pkgs:
@@ -33,7 +33,7 @@
 
           src = pkgs.fetchurl {
             url = "https://cdn.reseam.app/engine/v${reseamVersion}/reseam-linux-x64";
-            hash = "sha256-cs5Jbb81OF1AxQNN3TDN0k2wabeef6x7w5bf5Sl6U3o=";
+            hash = "sha256-NH8G5pG+g9H87ITzG5O+ae/sugeHbsfvwdY1sKWPT+U=";
           };
 
           nativeBuildInputs = [ pkgs.autoPatchelfHook ];
