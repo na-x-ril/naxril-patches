@@ -205,9 +205,26 @@ fun pickTime(activity: Activity) {
             StreakSettings.streakTime.value = formatMinute(hour * 60 + chosenMinute)
             settingsChanged(activity)
         }
-    TimePickerDialog(activity, listener, minute / 60, minute % 60, DateFormat.is24HourFormat(activity)).show()
+    val is24Hour = DateFormat.is24HourFormat(activity)
+    val theme =
+        if (reseamDark(activity)) {
+            android.R.style.Theme_Material_Dialog_Alert
+        } else {
+            android.R.style.Theme_Material_Light_Dialog_Alert
+        }
+    val dialog = TimePickerDialog(activity, theme, listener, minute / 60, minute % 60, is24Hour)
+    dialog.setOnShowListener {
+        val metrics = activity.resources.displayMetrics
+        val preferred = (320f * metrics.density).toInt()
+        val maximum = (metrics.widthPixels * 0.86f).toInt()
+        dialog.window?.setLayout(minOf(preferred, maximum), ViewGroup.LayoutParams.WRAP_CONTENT)
+        styleButtons(dialog, activity)
+        spaceButtonBar(dialog, activity)
+    }
+    dialog.show()
 }
 
+/** Rounds and letterstyles the two platform dialog buttons in the current Reseam colors. */
 private fun styleButtons(dialog: AlertDialog, activity: Activity) {
     val ui = runCatching { ReseamPatches.bundle().ui(activity) }.getOrNull()
     val colors = ui?.colors
