@@ -175,10 +175,6 @@
     <string name="streak_recipients_summary">Satu nama pengguna TikTok per baris, atau dipisahkan koma. Obrolan harus sudah ada. Obrolan grup belum didukung.</string>
     <string name="streak_time">Waktu pengingat</string>
     <string name="streak_time_summary">Waktu dalam format HH:mm, mengikuti zona waktu ponsel. Pengingat bisa sedikit terlambat saat ponsel tidur.</string>
-    <string name="streak_delivery">Pengiriman</string>
-    <string name="streak_delivery_summary">Kirim otomatis pada waktu itu, atau hanya tampilkan pengingat. Otomatis kembali ke pengingat kalau gagal.</string>
-    <string name="streak_delivery_remind">Pengingat saja</string>
-    <string name="streak_delivery_auto">Kirim otomatis</string>
     <string name="streak_pick_time">Waktu pengingat</string>
     <string name="streak_pick_time_summary">Membuka pemilih waktu Android dengan tema terang atau gelap yang sama seperti Reseam.</string>
     <string name="streak_message_type">Jenis pesan</string>

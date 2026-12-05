@@ -38,9 +38,9 @@ private const val REPLY_EXTRA = "reply_content_str"
 private const val ACCOUNT_WAIT_MILLIS = 15_000L
 private const val KICK_AFTER_MILLIS = 5_000L
 private const val POLL_MILLIS = 400L
-private const val SETTLE_MILLIS = 4_000L
+private const val SETTLE_MILLIS = 8_000L
 
-@Volatile private var startedHere = false
+@Volatile internal var startedHere = false
 
 internal class UnconfirmedDelivery(cause: Throwable) :
     Exception("TikTok ran the reply, but its dispatch outcome is unknown", cause)
@@ -151,9 +151,9 @@ internal fun awaitReady(context: Context, deadline: Long): Boolean {
 }
 
 /** Prepares messaging for a send. Safe to call when the app was already running. */
-internal fun prepareMessaging(context: Context, deadline: Long): Boolean {
+internal fun prepareMessaging(context: Context, deadline: Long, cold: Boolean): Boolean {
     val service = startMessaging()
-    if (!isReady() && !startedHere) {
+    if (!startedHere && (cold || !isReady())) {
         startedHere = true
         initializeMessaging(service)
         kickMessaging(context)

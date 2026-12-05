@@ -9,6 +9,7 @@
 package app.naxril.tiktok.streak
 
 import android.app.Activity
+import android.app.ActivityManager
 import android.app.AlarmManager
 import android.app.AlertDialog
 import android.app.TimePickerDialog
@@ -46,15 +47,25 @@ private const val RECEIVER = "app.naxril.tiktok.streak.StreakReceiver"
 private const val DEFAULT_MESSAGE = "🔥"
 private const val DEFAULT_MINUTE = 12 * 60
 private const val SEND_BUDGET_MILLIS = 45_000L
+private const val OPEN_BUDGET_MILLIS = 60_000L
+private const val WARM_UP_MILLIS = 10_000L
+private const val COLD_PROCESS_MILLIS = 30_000L
 
 private data class SendResult(val message: String, val allSent: Boolean)
 
 private val sending = AtomicBoolean()
+@Volatile private var processStartedAt = 0L
+
+private fun isColdProcess(): Boolean {
+    val started = processStartedAt
+    return started == 0L || SystemClock.elapsedRealtime() - started < COLD_PROCESS_MILLIS
+}
 
 /** Puts the alarm back after TikTok starts, and catches a reminder missed while it was closed. */
 @Export
 fun onAppEntry(context: Context) {
     val app = context.applicationContext
+    if (processStartedAt == 0L) processStartedAt = SystemClock.elapsedRealtime()
     postToMainThread { onAppEntryNow(app) }
 }
 
@@ -69,18 +80,34 @@ private fun onAppEntryNow(context: Context) {
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
     val now = System.currentTimeMillis()
     if (now < at(now, minute) || notifiedToday(context)) return
-    if (StreakSettings.streakDelivery.value == "auto") {
-        startSend(
-            context,
-            requireEnabled = true,
-            fromNotification = false,
-            force = false,
-            fallback = true,
-            showToast = false,
-        )
-    } else if (showReminder(context)) {
-        markNotified(context)
-    }
+    if (showReminder(context)) markNotified(context)
+}
+
+/** Runs when an activity comes to the front. Sends automatically only here, with the app open. */
+@Export
+fun onAppVisible(activity: Activity) {
+    val context = activity.applicationContext
+    if (!StreakSettings.streakReminder.value) return
+    val handles = recipients()
+    if (handles.isEmpty() || allSent(context, handles)) return
+    val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
+    val now = System.currentTimeMillis()
+    if (now < at(now, minute)) return
+    startSend(
+        context,
+        requireEnabled = true,
+        fromNotification = false,
+        force = false,
+        showToast = false,
+        remindOnFailure = true,
+    )
+}
+
+private fun appVisible(context: Context): Boolean {
+    val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return false
+    val info = ActivityManager.RunningAppProcessInfo()
+    ActivityManager.getMyMemoryState(info)
+    return info.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE
 }
 
 /** Re-arms or clears the reminder after the user changes a setting. */
@@ -138,7 +165,7 @@ internal fun onNotificationSend(context: Context, done: () -> Unit) {
     )
 }
 
-/** From the alarm: send automatically or show the reminder, then arm the next day's alarm. */
+/** From the alarm: show the reminder, then arm the next day's alarm. */
 internal fun onAlarm(context: Context, done: () -> Unit = {}) {
     if (!StreakSettings.streakReminder.value) {
         reconcile(context)
@@ -148,20 +175,20 @@ internal fun onAlarm(context: Context, done: () -> Unit = {}) {
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: DEFAULT_MINUTE
     schedule(context, nextTrigger(System.currentTimeMillis() + 60_000L, minute))
     val handles = recipients()
-    Log.e("StreakAuto", "alarm delivery=${StreakSettings.streakDelivery.value} handles=${handles.size}")
+    Log.e("StreakAuto", "alarm handles=${handles.size} visible=${appVisible(context)}")
     if (handles.isEmpty() || allSent(context, handles)) {
         cancelReminder(context)
         done()
         return
     }
-    if (StreakSettings.streakDelivery.value == "auto") {
+    if (appVisible(context)) {
         startSend(
             context,
             requireEnabled = true,
             fromNotification = false,
             force = false,
-            fallback = true,
             showToast = false,
+            remindOnFailure = true,
             done = done,
         )
         return
@@ -347,16 +374,12 @@ private fun startSend(
     requireEnabled: Boolean,
     fromNotification: Boolean,
     force: Boolean = false,
-    fallback: Boolean = false,
     showToast: Boolean = true,
+    remindOnFailure: Boolean = false,
     done: (() -> Unit)? = null,
 ) {
     if (!sending.compareAndSet(false, true)) {
         if (showToast) context.showToast(TikTokStrings.streakToastBusy)
-        if (fallback) {
-            showReminder(context, failed = true)
-            markNotified(context)
-        }
         done?.invoke()
         return
     }
@@ -374,17 +397,14 @@ private fun startSend(
                 val posted =
                     postToMainThread {
                         try {
-                            if (fromNotification || fallback) {
-                                if (
-                                    result.allSent ||
-                                        !StreakSettings.streakReminder.value ||
-                                        recipients().isEmpty()
-                                ) {
-                                    cancelReminder(context)
-                                } else {
-                                    showReminder(context, failed = true)
-                                    if (fallback) markNotified(context)
-                                }
+                            if (
+                                result.allSent ||
+                                    !StreakSettings.streakReminder.value ||
+                                    recipients().isEmpty()
+                            ) {
+                                cancelReminder(context)
+                            } else if (fromNotification || remindOnFailure) {
+                                showReminder(context, failed = true)
                             }
                             if (showToast) context.showToast(result.message)
                         } finally {
@@ -419,7 +439,9 @@ private fun attempt(context: Context, requireEnabled: Boolean, force: Boolean): 
     if (stickerMode() && !hasSticker(context)) {
         return SendResult(TikTokStrings.streakStickerMissing, allSent = false)
     }
-    val deadline = SystemClock.elapsedRealtime() + SEND_BUDGET_MILLIS
+    val cold = isColdProcess()
+    val budget = if (cold) SEND_BUDGET_MILLIS else OPEN_BUDGET_MILLIS
+    val deadline = SystemClock.elapsedRealtime() + budget
     val self = awaitSignedIn(deadline)
         ?: return SendResult(TikTokStrings.streakToastSignedOut, allSent = false)
     val owner = boundOwner(context, self)
@@ -430,8 +452,12 @@ private fun attempt(context: Context, requireEnabled: Boolean, force: Boolean): 
     if (pending.isEmpty()) {
         return SendResult(TikTokStrings.streakToastAlready, allSent = true)
     }
-    if (!prepareMessaging(context, deadline)) {
+    if (!prepareMessaging(context, deadline, cold)) {
         return SendResult(TikTokStrings.streakToastNotReady, allSent = false)
+    }
+    if (cold) {
+        val wait = minOf(WARM_UP_MILLIS, deadline - SystemClock.elapsedRealtime() - 8_000L)
+        if (wait > 0) SystemClock.sleep(wait)
     }
 
     var sent = 0

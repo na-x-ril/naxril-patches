@@ -3,7 +3,9 @@
 
 package app.naxril.patches.tiktok.misc.streak
 
+import app.reseam.patch.Type
 import app.reseam.patch.appEntry
+import app.reseam.patch.before
 import app.reseam.patch.dex.Method
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.fieldRef
@@ -60,7 +62,6 @@ val streakReminder =
                 StreakSettings.streakReminder,
                 StreakSettings.streakRecipients,
                 StreakSettings.streakPickTime,
-                StreakSettings.streakDelivery,
                 StreakSettings.streakMessageType,
                 StreakSettings.streakMessage,
                 StreakSettings.streakStickerPick,
@@ -143,9 +144,10 @@ val streakReminder =
 
             appEntry { StreakReminder.onAppEntry(application) }
 
+            onResume.before { call(StreakReminder.onAppVisible, thisObject) }
+
             enabledWhile(StreakSettings.streakRecipients, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakPickTime, StreakSettings.streakReminder)
-            enabledWhile(StreakSettings.streakDelivery, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakMessageType, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakMessage, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakStickerPick, StreakSettings.streakReminder)
@@ -241,3 +243,11 @@ private fun readyLookupIn(method: Method): Result<ReadyLookup> {
             ?: return Result.failure(IllegalStateException("no sender asked for after the chat lookup"))
     return Result.success(ReadyLookup(core, business, chat, sender))
 }
+
+private val baseActivity = klass("com.bytedance.ies.foundation.activity.BaseActivity")
+
+private val onResume =
+    baseActivity.method("onResume") {
+        params()
+        returns(Type.Void)
+    }

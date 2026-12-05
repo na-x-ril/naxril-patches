@@ -175,10 +175,6 @@
     <string name="streak_recipients_summary">One TikTok username per line, or separated by commas. The chat must already exist. Group chats are not supported yet.</string>
     <string name="streak_time">When to remind</string>
     <string name="streak_time_summary">Time of day as HH:mm, in the phone\'s time zone. The reminder may arrive a little late while the phone sleeps.</string>
-    <string name="streak_delivery">Delivery</string>
-    <string name="streak_delivery_summary">Send automatically at that time, or only show a reminder. Automatic falls back to a reminder when the send fails.</string>
-    <string name="streak_delivery_remind">Remind only</string>
-    <string name="streak_delivery_auto">Send automatically</string>
     <string name="streak_pick_time">When to remind</string>
     <string name="streak_pick_time_summary">Opens the Android time picker in the same light or dark theme as Reseam.</string>
     <string name="streak_message_type">Message type</string>
