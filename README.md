@@ -20,7 +20,7 @@
 
 | App | Package | Versions |
 |---|---|---|
-| TikTok | `com.zhiliaoapp.musically` | `47.9.3`–`48.0.2` |
+| TikTok | `com.zhiliaoapp.musically` | `48.0.3`, `48.0.4`, `48.1.2`, `48.1.3` |
 | TikTok (Asia) | `com.ss.android.ugc.trill` | `46.9.3` |
 
 The bundle targets Reseam engine `1.2.0`.
@@ -129,6 +129,7 @@ Reseam Manager shows this key before adding the source. Compare it with the valu
 ## Credits
 
 - [onlynazril-patches](https://github.com/na-x-ril/onlynazril-patches): upstream behavior, defaults, and portions of patch logic.
+- [HushFeed](https://github.com/SysAdminDoc/hushfeed): the notification quick-reply send path the streak reminder follows.
 
 ## Acknowledgments
 

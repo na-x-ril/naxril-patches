@@ -11,7 +11,11 @@ const val TIKTOK_TRILL_PACKAGE = "com.ss.android.ugc.trill"
 
 // Pinned: TikTok renames its obfuscated members every release, so only versions whose targets were
 // read are listed. Trill is TikTok's Asian build; 46.9.3 is the version checked for it.
-val TIKTOK: CompatiblePackage = TIKTOK_PACKAGE("47.9.3", "48.0.2")
+val TIKTOK: CompatiblePackage =
+    CompatiblePackage(
+        TIKTOK_PACKAGE,
+        listOf("48.0.3", "48.0.4", "48.1.2", "48.1.3"),
+    )
 val TIKTOK_TRILL: CompatiblePackage = TIKTOK_TRILL_PACKAGE("46.9.3")
 val TIKTOK_PACKAGES = arrayOf(TIKTOK, TIKTOK_TRILL)
 
