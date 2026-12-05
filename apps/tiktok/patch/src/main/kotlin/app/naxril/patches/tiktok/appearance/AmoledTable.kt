@@ -8,6 +8,7 @@ private const val TYPE_TYPE = 0x0201
 private const val DARK_MAX = 0x60
 private const val COLOR_ARGB8 = 0x1c
 private const val COLOR_RGB8 = 0x1d
+private const val OPAQUE = 0xFF000000.toInt()
 
 /**
  * Replaces every dark simple colour in resources.arsc with black, keeping alpha.
@@ -99,7 +100,7 @@ private fun processType(bytes: ByteArray, start: Int, headerSize: Int): Int {
         if (dataType != COLOR_ARGB8 && dataType != COLOR_RGB8) continue
 
         val data = u32(bytes, valueStart + 4)
-        val alpha = if (dataType == COLOR_ARGB8) data and 0xff000000.toInt() else 0
+        val alpha = if (dataType == COLOR_ARGB8) data and 0xff000000.toInt() else OPAQUE
         val rgb = data and 0x00ffffff
         val red = (rgb ushr 16) and 0xff
         val green = (rgb ushr 8) and 0xff
@@ -126,7 +127,7 @@ private fun processComplex(bytes: ByteArray, entryStart: Int, entrySize: Int): I
         val dataType = bytes[valueStart + 3].toInt() and 0xff
         if (dataType != COLOR_ARGB8 && dataType != COLOR_RGB8) continue
         val data = u32(bytes, valueStart + 4)
-        val alpha = if (dataType == COLOR_ARGB8) data and 0xff000000.toInt() else 0
+        val alpha = if (dataType == COLOR_ARGB8) data and 0xff000000.toInt() else OPAQUE
         val rgb = data and 0x00ffffff
         val red = (rgb ushr 16) and 0xff
         val green = (rgb ushr 8) and 0xff
