@@ -420,8 +420,9 @@ private fun attachName(root: View, handle: String?, nickname: String?): Boolean 
         return false
     }
     // TikTok clears ellipsize for short names; a long @handle then loses its tail with no marker.
-    // One line with END ellipsis keeps the visible part honest on feed and comment rows.
-    name.maxLines = 1
+    // setSingleLine also turns off line breaking, so a dot in the handle cannot push the rest onto
+    // a hidden second line and leave "official" followed by blank space.
+    name.setSingleLine(true)
     name.ellipsize = TextUtils.TruncateAt.END
     if (!handle.isNullOrBlank()) {
         name.setTag(HANDLE_TAG, handle.removePrefix("@").removeSuffix("…").trim())
