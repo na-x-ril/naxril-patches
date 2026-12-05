@@ -167,4 +167,65 @@
     <string name="disable_login_requirement_summary">Membiarkan Anda terus menjelajah tanpa masuk akun.</string>
     <string name="remove_contacts_popup">Hilangkan popup kontak</string>
     <string name="remove_contacts_popup_summary">Menghentikan dialog pengenalan Teman yang meminta akses kontak.</string>
+
+    <string name="section_streak">Pengingat streak</string>
+    <string name="streak_reminder">Pengingat streak harian</string>
+    <string name="streak_reminder_summary">Menampilkan notifikasi pada waktu di bawah. Ketuk Kirim di notifikasi untuk menjaga streak DM tetap berjalan.</string>
+    <string name="streak_recipients">Siapa yang dikirimi</string>
+    <string name="streak_recipients_summary">Satu nama pengguna TikTok per baris, atau dipisahkan koma. Obrolan harus sudah ada. Obrolan grup belum didukung.</string>
+    <string name="streak_time">Waktu pengingat</string>
+    <string name="streak_time_summary">Waktu dalam format HH:mm, mengikuti zona waktu ponsel. Pengingat bisa sedikit terlambat saat ponsel tidur.</string>
+    <string name="streak_delivery">Pengiriman</string>
+    <string name="streak_delivery_summary">Kirim otomatis pada waktu itu, atau hanya tampilkan pengingat. Otomatis kembali ke pengingat kalau gagal.</string>
+    <string name="streak_delivery_remind">Pengingat saja</string>
+    <string name="streak_delivery_auto">Kirim otomatis</string>
+    <string name="streak_pick_time">Waktu pengingat</string>
+    <string name="streak_pick_time_summary">Membuka pemilih waktu Android dengan tema terang atau gelap yang sama seperti Reseam.</string>
+    <string name="streak_message_type">Jenis pesan</string>
+    <string name="streak_message_type_summary">Teks mengirim pesan di bawah. Stiker mengirim stiker favorit TikTok.</string>
+    <string name="streak_message_type_text">Teks</string>
+    <string name="streak_message_type_sticker">Stiker</string>
+    <string name="streak_message">Pesan</string>
+    <string name="streak_message_summary">Isi pesan yang ditulis tombol Kirim di setiap obrolan saat Teks dipilih.</string>
+    <string name="streak_sticker_pick">Stiker</string>
+    <string name="streak_sticker_pick_summary">Pilih stiker favorit TikTok.</string>
+    <string name="streak_sticker_pick_title">Pilih stiker favorit</string>
+    <string name="streak_sticker_pick_empty">Belum ada stiker favorit. Tambahkan dulu di obrolan TikTok.</string>
+    <string name="streak_sticker_pick_cancel">Batal</string>
+    <string name="streak_sticker_missing">Pilih stiker dulu.</string>
+    <string name="streak_sticker_unavailable">Kirim stiker tidak tersedia di build TikTok ini.</string>
+    <string name="streak_sticker_failed">Stiker tidak terkirim. Coba lagi.</string>
+    <string name="streak_send_now">Kirim sekarang</string>
+    <string name="streak_send_now_summary">Mengirim pesan hari ini sekarang, tanpa menunggu pengingat.</string>
+    <string name="streak_reset_state">Reset state streak</string>
+    <string name="streak_reset_state_summary">Lupakan status terkirim hari ini. Ikatan akun dan stiker tetap.</string>
+    <string name="streak_reset_done">State streak dibersihkan.</string>
+    <string name="streak_notification_settings">Pengaturan notifikasi</string>
+    <string name="streak_notification_settings_summary">Membuka pengaturan notifikasi Android untuk TikTok, tempat pengingat bisa diizinkan atau dibisukan.</string>
+
+    <string name="streak_status_no_recipients">Tambahkan setidaknya satu nama pengguna di bawah.</string>
+    <string name="streak_status_notifications_off">Notifikasi TikTok mati. Izinkan notifikasi untuk melihat pengingat.</string>
+    <string name="streak_status_sent">Sudah dikirim hari ini. Pengingat berikutnya besok.</string>
+    <string name="streak_status_ready">Ketuk pengingat harian untuk mengirim.</string>
+    <string name="streak_validation_time">Gunakan HH:mm, misalnya 09:30.</string>
+    <string name="streak_validation_recipients">Gunakan nama pengguna TikTok, satu per baris. Obrolan grup belum didukung.</string>
+
+    <string name="streak_notification_title">Jaga streak tetap berjalan</string>
+    <string name="streak_notification_text">Ketuk notifikasi ini untuk mengirim pesan ke obrolan streak.</string>
+    <string name="streak_notification_failed">Pesan tidak terkirim. Ketuk Kirim untuk mencoba lagi.</string>
+    <string name="streak_notification_send">Kirim</string>
+    <string name="streak_notification_open">Buka TikTok</string>
+    <string name="streak_notification_channel">Pengingat streak</string>
+    <string name="streak_notification_channel_description">Pengingat harian untuk menjaga streak pesan TikTok tetap berjalan.</string>
+
+    <string name="streak_toast_sent">Pesan streak terkirim.</string>
+    <string name="streak_toast_partial">Terkirim ke sebagian obrolan. Ketuk Kirim untuk mencoba sisanya.</string>
+    <string name="streak_toast_failed">Gagal mengirim. Ketuk Kirim lagi.</string>
+    <string name="streak_toast_no_recipients">Tambahkan nama pengguna di Pengaturan dulu.</string>
+    <string name="streak_toast_already">Sudah dikirim hari ini.</string>
+    <string name="streak_toast_busy">Pengiriman lain sedang berjalan.</string>
+    <string name="streak_toast_signed_out">Masuk ke TikTok dulu.</string>
+    <string name="streak_toast_other_account">Akun lain sedang masuk.</string>
+    <string name="streak_toast_not_ready">Pesan TikTok tidak siap. Coba lagi.</string>
+    <string name="streak_toast_not_found">Obrolan tidak ditemukan. Buka obrolan itu sekali, lalu coba lagi.</string>
 </resources>

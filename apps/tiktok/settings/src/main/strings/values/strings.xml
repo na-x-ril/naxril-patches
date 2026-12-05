@@ -167,4 +167,65 @@
     <string name="disable_login_requirement_summary">Lets you keep browsing without signing in.</string>
     <string name="remove_contacts_popup">Remove contacts popup</string>
     <string name="remove_contacts_popup_summary">Stops the friends onboarding dialog that asks for contacts access.</string>
+
+    <string name="section_streak">Streak reminder</string>
+    <string name="streak_reminder">Daily streak reminder</string>
+    <string name="streak_reminder_summary">Shows a notification at the time below. Tap Send in the notification to keep your DM streak going.</string>
+    <string name="streak_recipients">Who to message</string>
+    <string name="streak_recipients_summary">One TikTok username per line, or separated by commas. The chat must already exist. Group chats are not supported yet.</string>
+    <string name="streak_time">When to remind</string>
+    <string name="streak_time_summary">Time of day as HH:mm, in the phone\'s time zone. The reminder may arrive a little late while the phone sleeps.</string>
+    <string name="streak_delivery">Delivery</string>
+    <string name="streak_delivery_summary">Send automatically at that time, or only show a reminder. Automatic falls back to a reminder when the send fails.</string>
+    <string name="streak_delivery_remind">Remind only</string>
+    <string name="streak_delivery_auto">Send automatically</string>
+    <string name="streak_pick_time">When to remind</string>
+    <string name="streak_pick_time_summary">Opens the Android time picker in the same light or dark theme as Reseam.</string>
+    <string name="streak_message_type">Message type</string>
+    <string name="streak_message_type_summary">Text sends the message below. Sticker sends a favorite TikTok sticker.</string>
+    <string name="streak_message_type_text">Text</string>
+    <string name="streak_message_type_sticker">Sticker</string>
+    <string name="streak_message">Message</string>
+    <string name="streak_message_summary">What the Send button writes in each chat when Text is selected.</string>
+    <string name="streak_sticker_pick">Sticker</string>
+    <string name="streak_sticker_pick_summary">Pick a favorite TikTok sticker.</string>
+    <string name="streak_sticker_pick_title">Pick a favorite sticker</string>
+    <string name="streak_sticker_pick_empty">No favorite stickers. Add one in a TikTok chat first.</string>
+    <string name="streak_sticker_pick_cancel">Cancel</string>
+    <string name="streak_sticker_missing">Pick a sticker first.</string>
+    <string name="streak_sticker_unavailable">Sticker send is unavailable on this TikTok build.</string>
+    <string name="streak_sticker_failed">Sticker didn\'t send. Try again.</string>
+    <string name="streak_send_now">Send now</string>
+    <string name="streak_send_now_summary">Sends today\'s message now, without waiting for the reminder.</string>
+    <string name="streak_reset_state">Reset streak state</string>
+    <string name="streak_reset_state_summary">Forget today\'s sent state. Keeps the account binding and the chosen sticker.</string>
+    <string name="streak_reset_done">Streak state cleared.</string>
+    <string name="streak_notification_settings">Notification settings</string>
+    <string name="streak_notification_settings_summary">Opens Android\'s notification settings for TikTok, where the reminder can be allowed or silenced.</string>
+
+    <string name="streak_status_no_recipients">Add at least one username below.</string>
+    <string name="streak_status_notifications_off">Notifications are off for TikTok. Allow them to see the reminder.</string>
+    <string name="streak_status_sent">Sent today. Next reminder tomorrow.</string>
+    <string name="streak_status_ready">Tap the daily reminder to send.</string>
+    <string name="streak_validation_time">Use HH:mm, such as 09:30.</string>
+    <string name="streak_validation_recipients">Use TikTok usernames, one per line. Group chats are not supported yet.</string>
+
+    <string name="streak_notification_title">Keep your streak going</string>
+    <string name="streak_notification_text">Tap this notification to message your streak chats.</string>
+    <string name="streak_notification_failed">The message didn\'t go through. Tap Send to try again.</string>
+    <string name="streak_notification_send">Send</string>
+    <string name="streak_notification_open">Open TikTok</string>
+    <string name="streak_notification_channel">Streak reminders</string>
+    <string name="streak_notification_channel_description">Daily reminders to keep a TikTok message streak going.</string>
+
+    <string name="streak_toast_sent">Streak message sent.</string>
+    <string name="streak_toast_partial">Sent to some chats. Tap Send to retry the rest.</string>
+    <string name="streak_toast_failed">Couldn\'t send. Tap Send again.</string>
+    <string name="streak_toast_no_recipients">Add a username in Settings first.</string>
+    <string name="streak_toast_already">Already sent today.</string>
+    <string name="streak_toast_busy">A send is already running.</string>
+    <string name="streak_toast_signed_out">Sign in to TikTok first.</string>
+    <string name="streak_toast_other_account">A different account is signed in.</string>
+    <string name="streak_toast_not_ready">TikTok messaging didn\'t start. Try again.</string>
+    <string name="streak_toast_not_found">No chat found. Open that chat once, then try again.</string>
 </resources>

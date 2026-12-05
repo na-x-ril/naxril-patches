@@ -5,6 +5,7 @@ package app.naxril.tiktok.settings
 
 import app.reseam.patch.settings.Choice
 import app.reseam.patch.settings.SettingsGroup
+import app.reseam.patch.settings.TakesEffect
 import app.reseam.patch.settings.Vector
 import app.reseam.patch.settings.Verbatim
 import app.reseam.patch.settings.action
@@ -117,6 +118,61 @@ object BackupSettings : SettingsGroup(TikTokStrings) {
     val backupAll by action(icon = Vector.lucide("upload"))
     val restoreAll by action(icon = Vector.lucide("download"))
     val resetSettings by action(icon = Vector.lucide("rotate-ccw"))
+}
+
+object StreakSettings : SettingsGroup(TikTokStrings) {
+    val streakReminder by
+        toggle(
+            default = false,
+            icon = Vector.lucide("flame"),
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val streakRecipients by
+        text(
+            default = "",
+            multiline = true,
+            icon = Vector.lucide("users"),
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val streakTime by
+        text(
+            default = "12:00",
+            icon = Vector.lucide("clock"),
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val streakPickTime by action(icon = Vector.lucide("clock"))
+    val streakDelivery by
+        choice(
+            default = "remind",
+            choices =
+                listOf(
+                    Choice("remind", TikTokStrings.streakDeliveryRemind),
+                    Choice("auto", TikTokStrings.streakDeliveryAuto),
+                ),
+            icon = Vector.lucide("send"),
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val streakMessageType by
+        choice(
+            default = "text",
+            choices =
+                listOf(
+                    Choice("text", TikTokStrings.streakMessageTypeText),
+                    Choice("sticker", TikTokStrings.streakMessageTypeSticker),
+                ),
+            icon = Vector.lucide("message-square-text"),
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val streakMessage by
+        text(
+            default = "🔥",
+            icon = Vector.lucide("message-circle"),
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val streakStickerPick by action(icon = Vector.lucide("image"))
+    val streakSendNow by action(icon = Vector.lucide("send"))
+    val streakResetState by action(icon = Vector.lucide("rotate-ccw"))
+    val streakNotificationSettings by action(icon = Vector.lucide("bell"))
 }
 
 object MiscSettings : SettingsGroup(TikTokStrings) {
