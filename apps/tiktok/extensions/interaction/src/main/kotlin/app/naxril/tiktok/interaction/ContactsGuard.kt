@@ -9,6 +9,8 @@ import android.app.Activity
 import android.app.Fragment
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
 import androidx.fragment.app.Fragment as AndroidXFragment
 import app.naxril.tiktok.settings.PrivacySettings
 import app.reseam.runtime.Export
@@ -62,7 +64,9 @@ fun requestPermissions(activity: Activity, permissions: Array<String>, requestCo
     }
     val remaining = withoutContacts(permissions)
     if (remaining.isEmpty()) {
-        activity.onRequestPermissionsResult(requestCode, permissions, granted(permissions.size))
+        deliverResult {
+            activity.onRequestPermissionsResult(requestCode, permissions, granted(permissions.size))
+        }
     } else {
         activity.requestPermissions(remaining.toTypedArray(), requestCode)
     }
@@ -81,7 +85,9 @@ fun fragmentRequestPermissions(
     }
     val remaining = withoutContacts(permissions)
     if (remaining.isEmpty()) {
-        fragment.onRequestPermissionsResult(requestCode, permissions, granted(permissions.size))
+        deliverResult {
+            fragment.onRequestPermissionsResult(requestCode, permissions, granted(permissions.size))
+        }
     } else {
         fragment.requestPermissions(remaining.toTypedArray(), requestCode)
     }
@@ -100,8 +106,22 @@ fun legacyFragmentRequestPermissions(
     }
     val remaining = withoutContacts(permissions)
     if (remaining.isEmpty()) {
-        fragment.onRequestPermissionsResult(requestCode, permissions, granted(permissions.size))
+        deliverResult {
+            fragment.onRequestPermissionsResult(requestCode, permissions, granted(permissions.size))
+        }
     } else {
         fragment.requestPermissions(remaining.toTypedArray(), requestCode)
+    }
+}
+
+/**
+ * Calls a permission callback on the next main-loop turn. A suspend based flow registers its
+ * continuation after requestPermissions returns; completing it inside the call leaves the
+ * continuation null and crashes the relation-auth pipeline.
+ */
+private fun deliverResult(callback: () -> Unit) {
+    Handler(Looper.getMainLooper()).post {
+        runCatching(callback).onFailure {
+        }
     }
 }

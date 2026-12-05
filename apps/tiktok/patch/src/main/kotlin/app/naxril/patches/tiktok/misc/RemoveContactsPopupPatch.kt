@@ -16,6 +16,7 @@ import app.reseam.patch.PatchRuntime
 import app.reseam.patch.Type
 import app.reseam.patch.before
 import app.reseam.patch.dex.AccessFlags
+import app.reseam.patch.methodTarget
 import app.reseam.patch.methods
 import app.reseam.patch.patch
 import app.reseam.patch.points
@@ -25,8 +26,6 @@ import app.reseam.patch.skipWhen
 import app.reseam.patch.types.MethodRef
 
 private const val READ_CONTACTS = "android.permission.READ_CONTACTS"
-private const val CONTACTS_DIALOG = "follow_your_friends_dialog"
-private const val FACEBOOK_EMAIL_DIALOG = "access_facebook_email_dialog"
 private const val POPUP_MANAGER = "Lcom/bytedance/poplayer/core/PopupManager;"
 
 private const val STRING = "Ljava/lang/String;"
@@ -59,14 +58,6 @@ private val contactAuthStates =
         accesses { name("CONTACT") }
     }
 
-/** The cold-start relation-auth dialog builders; the platform enum is their second parameter. */
-private val relationAuthDialogs =
-    methods("relationAuthDialogs") {
-        paramCount(5)
-        returns(Type.Object)
-        strings(FACEBOOK_EMAIL_DIALOG)
-    }
-
 /** Every PopupManager call that can show a keyed dialog, checked at the key itself. */
 private val popupDialogCallers =
     methods("contactsDialogPopupCallers") {
@@ -75,6 +66,28 @@ private val popupDialogCallers =
             paramCount(3)
             hasParam(Type.String)
             returns(Type.Void)
+        }
+    }
+
+private val bpeaContactRequest =
+    methodTarget("bpeaContactRequest") {
+        val cert = "Lcom/bytedance/bpea/basics/Cert;"
+        val weak = "Ljava/lang/ref/WeakReference;"
+        val request =
+            bytecode.classes.firstOrNull { cls ->
+                cls.instanceFields.any { it.fieldType == cert } &&
+                    cls.instanceFields.any { it.fieldType == weak } &&
+                    cls.methods.any {
+                        it.name == "LIZIZ" &&
+                            it.parameterTypes == listOf("[Ljava/lang/String;") &&
+                            it.returnType == cls.descriptor
+                    } &&
+                    cls.methods.any {
+                        it.name == "LIZJ" && it.parameterTypes.size == 1 && it.returnType == "V"
+                    }
+            } ?: error("BPEA permission request not found")
+        request.methods.single {
+            it.name == "LIZJ" && it.parameterTypes.size == 1 && it.returnType == "V"
         }
     }
 
@@ -175,14 +188,72 @@ val removeContactsPopup =
                         }
                     }
                 }
-                relationAuthDialogs.forEach {
-                    before {
-                        whenTrue(call(Translation.shouldSkipContactAuth, param(1))) {
-                            returnNull()
+            }
+
+            runCatching {
+                    val cert = "Lcom/bytedance/bpea/basics/Cert;"
+                    val weak = "Ljava/lang/ref/WeakReference;"
+                    val request = bpeaContactRequest.method
+                    val requestClass = bytecode.classes.first { it.descriptor == request.owner }
+                    val callbackType = request.parameterTypes.single()
+                    val callbackClass = bytecode.classes.first { it.descriptor == callbackType }
+                    val callbackMethod =
+                        callbackClass.methods.first {
+                            it.name == "LIZ" &&
+                                it.parameterTypes.size == 1 &&
+                                it.parameterTypes[0].startsWith("[") &&
+                                it.returnType == "V"
+                        }
+                    val resultArray = callbackMethod.parameterTypes[0]
+                    val resultType = resultArray.substring(1)
+                    val resultClass = bytecode.classes.first { it.descriptor == resultType }
+                    val constructor =
+                        resultClass.methods.first {
+                            it.name == "<init>" &&
+                                it.parameterTypes.size == 2 &&
+                                it.parameterTypes[0] == Type.String
+                        }
+                    val statusType = constructor.parameterTypes[1]
+                    val stateType =
+                        requestClass.instanceFields.first {
+                            it.fieldType != cert &&
+                                it.fieldType != weak &&
+                                it.fieldType.startsWith("L")
+                        }.fieldType
+                    bpeaContactRequest.before {
+                        val permissions =
+                            thisObject
+                                .fieldOfType(stateType)
+                                .fieldOfType("Ljava/util/ArrayList;")
+                        whenTrue(
+                            permissions.callInterface(
+                                "java/util/List",
+                                "contains",
+                                "(Ljava/lang/Object;)Z",
+                                string(READ_CONTACTS),
+                            )
+                        ) {
+                            val granted = newArray(resultArray, int(1))
+                            granted.set(
+                                int(0),
+                                newInstance(
+                                    resultType,
+                                    "(Ljava/lang/String;${statusType})V",
+                                    string(READ_CONTACTS),
+                                    enumValue(statusType, "GRANTED"),
+                                ),
+                            )
+                            param(0).callInterface(
+                                callbackType,
+                                callbackMethod.name,
+                                "(${resultArray})V",
+                                granted,
+                            )
+                            returnVoid()
                         }
                     }
                 }
-            }
+                .onFailure { log.info("BPEA contact hook skipped: ${it.message}") }
 
             // The sheet is shown from more than one place. Filter every PopupManager call by its
             // key, not just the one method that happens to contain the key string.
