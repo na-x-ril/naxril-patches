@@ -103,7 +103,7 @@ fun onAppVisible(activity: Activity) {
     )
 }
 
-private fun appVisible(context: Context): Boolean {
+internal fun appVisible(context: Context): Boolean {
     val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return false
     val info = ActivityManager.RunningAppProcessInfo()
     ActivityManager.getMyMemoryState(info)

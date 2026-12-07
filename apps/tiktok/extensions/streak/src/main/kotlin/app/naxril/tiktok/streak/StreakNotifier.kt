@@ -17,9 +17,11 @@ import app.naxril.bundle.identifier
 import app.naxril.tiktok.settings.TikTokStrings
 
 internal const val CHANNEL_STREAK = "naxril_streak"
+internal const val CHANNEL_SEND = "naxril_streak_send"
 internal const val ACTION_SHOW = "app.naxril.tiktok.streak.SHOW"
 internal const val ACTION_SEND = "app.naxril.tiktok.streak.SEND"
 private const val NOTIFICATION_ID = 0x5354
+internal const val NOTIFICATION_ID_SEND = 0x5358
 
 /** Whether TikTok may post the reminder channel. */
 internal fun notificationsEnabled(context: Context): Boolean {
@@ -91,6 +93,33 @@ internal fun showReminder(context: Context, failed: Boolean = false): Boolean {
         Logger.warn(error) { "Streak: notification unavailable" }
         false
     }
+}
+
+/** Foreground notification while a send started from the reminder runs after TikTok was closed. */
+internal fun sendingNotification(context: Context): Notification {
+    val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+    if (Build.VERSION.SDK_INT >= 26) {
+        manager?.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_SEND,
+                TikTokStrings.streakNotificationChannel,
+                NotificationManager.IMPORTANCE_LOW,
+            ).apply {
+                description = TikTokStrings.streakNotificationChannelDescription
+            }
+        )
+    }
+    val builder =
+        if (Build.VERSION.SDK_INT >= 26) Notification.Builder(context, CHANNEL_SEND)
+        else @Suppress("DEPRECATION") Notification.Builder(context)
+    return builder
+        .setSmallIcon(smallIcon(context))
+        .setContentTitle(TikTokStrings.streakNotificationTitle)
+        .setContentText(TikTokStrings.streakNotificationText)
+        .setOnlyAlertOnce(true)
+        .setOngoing(true)
+        .setCategory(Notification.CATEGORY_SERVICE)
+        .build()
 }
 
 internal fun cancelReminder(context: Context) {

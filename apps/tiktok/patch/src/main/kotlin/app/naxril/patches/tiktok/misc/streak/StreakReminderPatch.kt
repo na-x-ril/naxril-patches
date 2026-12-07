@@ -37,6 +37,7 @@ import app.naxril.tiktok.streak.bindings.StreakReminder
 import app.naxril.tiktok.streak.bindings.StreakStickers
 
 private const val RECEIVER = "app.naxril.tiktok.streak.StreakReceiver"
+private const val SEND_SERVICE = "app.naxril.tiktok.streak.StreakSendService"
 private const val QUICK_REPLY_RECEIVER =
     "Lcom/ss/android/ugc/aweme/im/sdk/notification/PushQuickActionReceiver;"
 private const val IM_CORE_PROXY =
@@ -79,6 +80,8 @@ val streakReminder =
                         "android.permission.RECEIVE_BOOT_COMPLETED" to null,
                         "android.permission.SCHEDULE_EXACT_ALARM" to "32",
                         "android.permission.USE_EXACT_ALARM" to null,
+                        "android.permission.FOREGROUND_SERVICE" to null,
+                        "android.permission.FOREGROUND_SERVICE_DATA_SYNC" to null,
                     )
                     .forEach { (name, maxSdk) ->
                         if (name in declared) return@forEach
@@ -112,6 +115,15 @@ val streakReminder =
                     }
                     receiver.appendChild(filter)
                     application.appendChild(receiver)
+                }
+                if (findByTag("service").none { it["android:name"] == SEND_SERVICE }) {
+                    val service =
+                        createElement("service").apply {
+                            this["android:name"] = SEND_SERVICE
+                            this["android:exported"] = "false"
+                            this["android:foregroundServiceType"] = "dataSync"
+                        }
+                    application.appendChild(service)
                 }
             }
 

@@ -40,6 +40,7 @@ private var overrides: Map<String, String>? = null
 private var forced: Map<String, String>? = null
 private var seen: LinkedHashMap<String, String>? = null
 private var lastFlush = 0L
+private val seenLock = Any()
 private val writer = Executors.newSingleThreadExecutor { runnable ->
     Thread(runnable, "naxril-flags").apply { isDaemon = true }
 }
@@ -52,10 +53,12 @@ fun open(activity: Activity) {
 /** Drops the cached values after a backup restore wrote the preferences directly. */
 @Export
 fun reload() {
-    overrides = null
-    forced = null
-    seen = null
-    lastFlush = 0L
+    synchronized(seenLock) {
+        overrides = null
+        forced = null
+        seen = null
+        lastFlush = 0L
+    }
 }
 
 @Export
@@ -81,21 +84,25 @@ fun stringOverride(key: String?, original: String?): String? = override(key, ori
 
 private fun record(key: String?, value: Any?) {
     if (key.isNullOrBlank() || !Reseam.isStarted) return
-    val map = seen()
-    val type = value?.javaClass?.simpleName ?: "null"
-    map[key] = "$type|${value ?: "null"}"
-    val now = SystemClock.elapsedRealtime()
-    if (now - lastFlush < FLUSH_MS) return
-    lastFlush = now
-    writeSeen(map)
+    synchronized(seenLock) {
+        val map = seen()
+        val type = value?.javaClass?.simpleName ?: "null"
+        map[key] = "$type|${value ?: "null"}"
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastFlush >= FLUSH_MS) {
+            lastFlush = now
+            writeSeen(map)
+        }
+    }
 }
 
 /** A snapshot for the picker; flushes anything the debounce has not written yet. */
-fun seenFlags(): Map<String, String> {
-    val map = seen()
-    writeSeen(map)
-    return LinkedHashMap(map)
-}
+fun seenFlags(): Map<String, String> =
+    synchronized(seenLock) {
+        val map = seen()
+        writeSeen(map)
+        LinkedHashMap(map)
+    }
 
 fun overridden(): Map<String, String> = LinkedHashMap(overrides())
 
@@ -197,7 +204,8 @@ private fun read(key: String): String = prefs()?.getString(key, "").orEmpty()
 private fun writeSeen(map: Map<String, String>) {
     // Copy on the caller's thread; build the JSON and write on the writer. A feed bind can read
     // thousands of flags, and serialising that map on the main thread is a visible frame drop.
-    val copy = LinkedHashMap(map)
+    // The copy is locked because record() calls from boot tasks run on several threads.
+    val copy = synchronized(seenLock) { LinkedHashMap(map) }
     writer.execute {
         val json = JSONObject().apply { copy.forEach { (key, value) -> put(key, value) } }.toString()
         prefs()?.edit()?.putString(KEY_SEEN, json)?.apply()
