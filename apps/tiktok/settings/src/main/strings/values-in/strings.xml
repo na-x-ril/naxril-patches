@@ -174,9 +174,14 @@
     <string name="streak_recipients">Siapa yang dikirimi</string>
     <string name="streak_recipients_summary">Satu nama pengguna TikTok per baris, atau dipisahkan koma. Obrolan harus sudah ada. Obrolan grup belum didukung.</string>
     <string name="streak_time">Waktu pengingat</string>
-    <string name="streak_time_summary">Waktu dalam format HH:mm, mengikuti zona waktu ponsel. Pengingat bisa sedikit terlambat saat ponsel tidur.</string>
+    <string name="streak_time_summary">Waktu dalam format HH:mm, mengikuti zona waktu ponsel. Alarm memakai alarm jam sistem dan membangunkan ponsel pada waktu ini.</string>
     <string name="streak_pick_time">Waktu pengingat</string>
     <string name="streak_pick_time_summary">Membuka pemilih waktu Android dengan tema terang atau gelap yang sama seperti Reseam.</string>
+    <string name="streak_delivery">Mode pengiriman</string>
+    <string name="streak_delivery_summary">Otomatis saat dibuka mengirim setelah waktu pengingat ketika TikTok dibuka. Otomatis kapan saja mengirim dari alarm meski TikTok tertutup. Manual hanya mengirim saat Anda mengetuk pengingat.</string>
+    <string name="streak_delivery_auto_open">Otomatis saat dibuka</string>
+    <string name="streak_delivery_auto_full">Otomatis kapan saja</string>
+    <string name="streak_delivery_manual">Manual saja</string>
     <string name="streak_message_type">Jenis pesan</string>
     <string name="streak_message_type_summary">Teks mengirim pesan di bawah. Stiker mengirim stiker favorit TikTok.</string>
     <string name="streak_message_type_text">Teks</string>
@@ -211,6 +216,8 @@
     <string name="streak_notification_failed">Pesan tidak terkirim. Ketuk Kirim untuk mencoba lagi.</string>
     <string name="streak_notification_send">Kirim</string>
     <string name="streak_notification_open">Buka TikTok</string>
+    <string name="streak_notification_sending_title">Mengirim pesan streak</string>
+    <string name="streak_notification_sending_text">Menjaga streak DM tetap berjalan.</string>
     <string name="streak_notification_channel">Pengingat streak</string>
     <string name="streak_notification_channel_description">Pengingat harian untuk menjaga streak pesan TikTok tetap berjalan.</string>
 

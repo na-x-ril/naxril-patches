@@ -114,8 +114,8 @@ internal fun sendingNotification(context: Context): Notification {
         else @Suppress("DEPRECATION") Notification.Builder(context)
     return builder
         .setSmallIcon(smallIcon(context))
-        .setContentTitle(TikTokStrings.streakNotificationTitle)
-        .setContentText(TikTokStrings.streakNotificationText)
+        .setContentTitle(TikTokStrings.streakNotificationSendingTitle)
+        .setContentText(TikTokStrings.streakNotificationSendingText)
         .setOnlyAlertOnce(true)
         .setOngoing(true)
         .setCategory(Notification.CATEGORY_SERVICE)
@@ -125,6 +125,12 @@ internal fun sendingNotification(context: Context): Notification {
 internal fun cancelReminder(context: Context) {
     val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
     manager?.cancel(NOTIFICATION_ID)
+}
+
+/** Drops a foreground notification left behind when a send process was killed. */
+internal fun cancelSendingNotification(context: Context) {
+    val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+    manager?.cancel(NOTIFICATION_ID_SEND)
 }
 
 internal fun sendPendingIntent(context: Context): PendingIntent {
@@ -145,6 +151,29 @@ internal fun showPendingIntent(context: Context): PendingIntent {
         intent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
+}
+
+/** The tap target of the system alarm-clock icon shown for the daily alarm. */
+internal fun clockPendingIntent(context: Context): PendingIntent? {
+    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
+    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    return PendingIntent.getActivity(
+        context,
+        0x5359,
+        launch,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+}
+
+/** Opens TikTok so the visible-app send path can run when a background start is refused. */
+internal fun openTikTok(context: Context) {
+    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
+    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    try {
+        context.startActivity(launch)
+    } catch (error: Throwable) {
+        Logger.warn(error) { "Streak: could not open TikTok to send" }
+    }
 }
 
 private fun openPendingIntent(context: Context): PendingIntent? {

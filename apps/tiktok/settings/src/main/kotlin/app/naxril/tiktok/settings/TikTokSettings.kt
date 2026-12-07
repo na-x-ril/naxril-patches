@@ -141,6 +141,18 @@ object StreakSettings : SettingsGroup(TikTokStrings) {
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val streakPickTime by action(icon = Vector.lucide("clock"))
+    val streakDelivery by
+        choice(
+            default = "auto_open",
+            choices =
+                listOf(
+                    Choice("auto_open", TikTokStrings.streakDeliveryAutoOpen),
+                    Choice("auto_full", TikTokStrings.streakDeliveryAutoFull),
+                    Choice("manual", TikTokStrings.streakDeliveryManual),
+                ),
+            icon = Vector.lucide("send"),
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
     val streakMessageType by
         choice(
             default = "text",

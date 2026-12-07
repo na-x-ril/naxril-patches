@@ -15,6 +15,7 @@ private const val KEY_OWNER = "owner"
 private const val KEY_SENT_DAY = "sent_day"
 private const val KEY_SENT_HANDLES = "sent_handles"
 private const val KEY_NOTIFIED_DAY = "notified_day"
+private const val KEY_AUTO_DAY = "auto_day"
 
 /** The account the chats belong to. A different account is refused rather than guessed at. */
 @Synchronized
@@ -77,6 +78,7 @@ internal fun clearSent(context: Context) {
         .remove(KEY_SENT_DAY)
         .remove(KEY_SENT_HANDLES)
         .remove(KEY_NOTIFIED_DAY)
+        .remove(KEY_AUTO_DAY)
         .commit()
 }
 
@@ -89,6 +91,19 @@ internal fun markNotified(context: Context) {
     context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         .edit()
         .putString(KEY_NOTIFIED_DAY, today())
+        .commit()
+}
+
+/** Guards the closed-app auto mode to one attempt per day. */
+@Synchronized
+internal fun autoAttemptedToday(context: Context): Boolean =
+    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_AUTO_DAY, "") == today()
+
+@Synchronized
+internal fun markAutoAttempted(context: Context) {
+    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .edit()
+        .putString(KEY_AUTO_DAY, today())
         .commit()
 }
 

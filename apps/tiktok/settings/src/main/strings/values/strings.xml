@@ -174,9 +174,14 @@
     <string name="streak_recipients">Who to message</string>
     <string name="streak_recipients_summary">One TikTok username per line, or separated by commas. The chat must already exist. Group chats are not supported yet.</string>
     <string name="streak_time">When to remind</string>
-    <string name="streak_time_summary">Time of day as HH:mm, in the phone\'s time zone. The reminder may arrive a little late while the phone sleeps.</string>
+    <string name="streak_time_summary">Time of day as HH:mm, in the phone\'s time zone. The alarm uses the system alarm clock and wakes the phone at this time.</string>
     <string name="streak_pick_time">When to remind</string>
     <string name="streak_pick_time_summary">Opens the Android time picker in the same light or dark theme as Reseam.</string>
+    <string name="streak_delivery">Delivery mode</string>
+    <string name="streak_delivery_summary">Auto when opened sends after the reminder time once TikTok is opened. Auto anytime sends from the alarm even while TikTok is closed. Manual only sends when you tap the reminder.</string>
+    <string name="streak_delivery_auto_open">Auto when opened</string>
+    <string name="streak_delivery_auto_full">Auto anytime</string>
+    <string name="streak_delivery_manual">Manual only</string>
     <string name="streak_message_type">Message type</string>
     <string name="streak_message_type_summary">Text sends the message below. Sticker sends a favorite TikTok sticker.</string>
     <string name="streak_message_type_text">Text</string>
@@ -211,6 +216,8 @@
     <string name="streak_notification_failed">The message didn\'t go through. Tap Send to try again.</string>
     <string name="streak_notification_send">Send</string>
     <string name="streak_notification_open">Open TikTok</string>
+    <string name="streak_notification_sending_title">Sending streak messages</string>
+    <string name="streak_notification_sending_text">Keeping your DM streak going.</string>
     <string name="streak_notification_channel">Streak reminders</string>
     <string name="streak_notification_channel_description">Daily reminders to keep a TikTok message streak going.</string>
 

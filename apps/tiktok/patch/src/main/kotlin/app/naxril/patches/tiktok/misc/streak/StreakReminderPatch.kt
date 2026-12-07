@@ -63,6 +63,7 @@ val streakReminder =
                 StreakSettings.streakReminder,
                 StreakSettings.streakRecipients,
                 StreakSettings.streakPickTime,
+                StreakSettings.streakDelivery,
                 StreakSettings.streakMessageType,
                 StreakSettings.streakMessage,
                 StreakSettings.streakStickerPick,
@@ -160,6 +161,7 @@ val streakReminder =
 
             enabledWhile(StreakSettings.streakRecipients, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakPickTime, StreakSettings.streakReminder)
+            enabledWhile(StreakSettings.streakDelivery, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakMessageType, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakMessage, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakStickerPick, StreakSettings.streakReminder)

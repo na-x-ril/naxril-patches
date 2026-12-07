@@ -51,6 +51,12 @@ private const val OPEN_BUDGET_MILLIS = 60_000L
 private const val WARM_UP_MILLIS = 10_000L
 private const val COLD_PROCESS_MILLIS = 30_000L
 
+private const val DELIVERY_AUTO_OPEN = "auto_open"
+private const val DELIVERY_AUTO_FULL = "auto_full"
+private const val DELIVERY_MANUAL = "manual"
+
+private fun delivery(): String = StreakSettings.streakDelivery.value
+
 private data class SendResult(val message: String, val allSent: Boolean)
 
 private val sending = AtomicBoolean()
@@ -70,6 +76,7 @@ fun onAppEntry(context: Context) {
 }
 
 private fun onAppEntryNow(context: Context) {
+    cancelSendingNotification(context)
     if (!StreakSettings.streakReminder.value) {
         reconcile(context)
         return
@@ -79,7 +86,15 @@ private fun onAppEntryNow(context: Context) {
     if (handles.isEmpty() || allSent(context, handles)) return
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
     val now = System.currentTimeMillis()
-    if (now < at(now, minute) || notifiedToday(context)) return
+    if (now < at(now, minute)) return
+    if (delivery() == DELIVERY_AUTO_FULL) {
+        if (!autoAttemptedToday(context)) {
+            markAutoAttempted(context)
+            startSendService(context, SOURCE_ALARM)
+        }
+        return
+    }
+    if (notifiedToday(context)) return
     if (showReminder(context)) markNotified(context)
 }
 
@@ -87,12 +102,16 @@ private fun onAppEntryNow(context: Context) {
 @Export
 fun onAppVisible(activity: Activity) {
     val context = activity.applicationContext
-    if (!StreakSettings.streakReminder.value) return
+    if (!StreakSettings.streakReminder.value || delivery() == DELIVERY_MANUAL) return
     val handles = recipients()
     if (handles.isEmpty() || allSent(context, handles)) return
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
     val now = System.currentTimeMillis()
     if (now < at(now, minute)) return
+    if (delivery() == DELIVERY_AUTO_FULL) {
+        if (autoAttemptedToday(context)) return
+        markAutoAttempted(context)
+    }
     startSend(
         context,
         requireEnabled = true,
@@ -150,12 +169,17 @@ fun sendNow(activity: Activity) {
 }
 
 /** From the notification action. The receiver keeps its process alive until [done] runs. */
-internal fun onNotificationSend(context: Context, done: () -> Unit) {
+internal fun onNotificationSend(context: Context, done: () -> Unit) =
+    onNotificationSend(context, SOURCE_NOTIFICATION, done)
+
+/** From the notification action or the daily alarm, with the process held by a foreground service. */
+internal fun onNotificationSend(context: Context, source: String, done: () -> Unit) {
     if (!StreakSettings.streakReminder.value) {
         cancelReminder(context)
         done()
         return
     }
+    Log.e("StreakAuto", "send source=$source mode=${delivery()}")
     startSend(
         context,
         requireEnabled = true,
@@ -165,7 +189,7 @@ internal fun onNotificationSend(context: Context, done: () -> Unit) {
     )
 }
 
-/** From the alarm: show the reminder, then arm the next day's alarm. */
+/** From the alarm: send by mode, then arm the next day's alarm. */
 internal fun onAlarm(context: Context, done: () -> Unit = {}) {
     if (!StreakSettings.streakReminder.value) {
         reconcile(context)
@@ -175,13 +199,38 @@ internal fun onAlarm(context: Context, done: () -> Unit = {}) {
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: DEFAULT_MINUTE
     schedule(context, nextTrigger(System.currentTimeMillis() + 60_000L, minute))
     val handles = recipients()
-    Log.e("StreakAuto", "alarm handles=${handles.size} visible=${appVisible(context)}")
+    val visible = appVisible(context)
+    val mode = delivery()
+    val attempted = autoAttemptedToday(context)
+    Log.e("StreakAuto", "alarm handles=${handles.size} visible=$visible mode=$mode attempted=$attempted")
     if (handles.isEmpty() || allSent(context, handles)) {
         cancelReminder(context)
         done()
         return
     }
-    if (appVisible(context)) {
+    if (mode == DELIVERY_AUTO_FULL && !attempted) {
+        markAutoAttempted(context)
+        if (visible) {
+            startSend(
+                context,
+                requireEnabled = true,
+                fromNotification = false,
+                force = false,
+                showToast = false,
+                remindOnFailure = true,
+                done = done,
+            )
+        } else {
+            startSendService(context, SOURCE_ALARM)
+            done()
+        }
+        return
+    }
+    if (mode == DELIVERY_AUTO_FULL) {
+        done()
+        return
+    }
+    if (mode != DELIVERY_MANUAL && !attempted && visible) {
         startSend(
             context,
             requireEnabled = true,
@@ -191,6 +240,10 @@ internal fun onAlarm(context: Context, done: () -> Unit = {}) {
             remindOnFailure = true,
             done = done,
         )
+        return
+    }
+    if (notifiedToday(context)) {
+        done()
         return
     }
     if (showReminder(context)) markNotified(context)
@@ -537,12 +590,18 @@ private fun reconcile(context: Context) {
 
 private fun schedule(context: Context, at: Long) {
     val alarms = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+    val show = showPendingIntent(context)
     try {
-        alarms.cancel(showPendingIntent(context))
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {
-            alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, showPendingIntent(context))
-        } else {
-            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, showPendingIntent(context))
+        alarms.cancel(show)
+        val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()
+        val clock = if (exact) clockPendingIntent(context) else null
+        when {
+            clock != null ->
+                alarms.setAlarmClock(AlarmManager.AlarmClockInfo(at, clock), show)
+            exact ->
+                alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, show)
+            else ->
+                alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, show)
         }
     } catch (error: Throwable) {
         Logger.warn(error) { "Streak: alarm unavailable" }
