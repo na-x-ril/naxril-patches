@@ -183,6 +183,9 @@ val streakReminder =
             onChange(StreakSettings.streakReminder) {
                 StreakReminder.settingsChanged(activity)
             }
+            onChange(StreakSettings.streakTime) {
+                StreakReminder.timeChanged(activity)
+            }
             onChange(StreakSettings.streakMessageType) {
                 StreakReminder.messageTypeChanged(activity)
             }

@@ -87,13 +87,7 @@ private fun onAppEntryNow(context: Context) {
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
     val now = System.currentTimeMillis()
     if (now < at(now, minute)) return
-    if (delivery() == DELIVERY_AUTO_FULL) {
-        if (!autoAttemptedToday(context)) {
-            markAutoAttempted(context)
-            startSendService(context, SOURCE_ALARM)
-        }
-        return
-    }
+    if (delivery() == DELIVERY_AUTO_FULL) return
     if (notifiedToday(context)) return
     if (showReminder(context)) markNotified(context)
 }
@@ -102,16 +96,16 @@ private fun onAppEntryNow(context: Context) {
 @Export
 fun onAppVisible(activity: Activity) {
     val context = activity.applicationContext
-    if (!StreakSettings.streakReminder.value || delivery() == DELIVERY_MANUAL) return
+    if (
+        !StreakSettings.streakReminder.value ||
+            delivery() == DELIVERY_MANUAL ||
+            delivery() == DELIVERY_AUTO_FULL
+    ) return
     val handles = recipients()
     if (handles.isEmpty() || allSent(context, handles)) return
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
     val now = System.currentTimeMillis()
     if (now < at(now, minute)) return
-    if (delivery() == DELIVERY_AUTO_FULL) {
-        if (autoAttemptedToday(context)) return
-        markAutoAttempted(context)
-    }
     startSend(
         context,
         requireEnabled = true,
@@ -138,6 +132,13 @@ fun settingsChanged(activity: Activity) {
     if (StreakSettings.streakReminder.value && !notificationsEnabled(context)) {
         context.showToast(TikTokStrings.streakStatusNotificationsOff)
     }
+}
+
+/** The reminder time moved: let the new slot take a fresh auto attempt today. */
+@Export
+fun timeChanged(activity: Activity) {
+    clearAutoAttempt(activity.applicationContext)
+    settingsChanged(activity)
 }
 
 @Export
@@ -283,7 +284,7 @@ fun pickTime(activity: Activity) {
     val listener =
         TimePickerDialog.OnTimeSetListener { _, hour, chosenMinute ->
             StreakSettings.streakTime.value = formatMinute(hour * 60 + chosenMinute)
-            settingsChanged(activity)
+            timeChanged(activity)
         }
     val is24Hour = DateFormat.is24HourFormat(activity)
     val theme =

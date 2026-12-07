@@ -107,6 +107,14 @@ internal fun markAutoAttempted(context: Context) {
         .commit()
 }
 
+@Synchronized
+internal fun clearAutoAttempt(context: Context) {
+    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .edit()
+        .remove(KEY_AUTO_DAY)
+        .commit()
+}
+
 internal fun today(): String =
     SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
