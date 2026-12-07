@@ -548,7 +548,18 @@ fun filter(list: FeedItemList?) {
 /** Removes hidden posts in place: the following feed returns the list it keeps appending to. */
 @Export
 fun filterFollowing(items: MutableList<FollowFeed?>?): MutableList<FollowFeed?>? {
-    items?.removeAll { hidden(it?.aweme) }
+    if (items == null) return null
+    // The presenter keeps appending from another thread, so removeAll's iterator can see the
+    // list shrink between hasNext() and next(). Walk backwards with a fresh bounds check.
+    var index = items.size - 1
+    while (index >= 0) {
+        try {
+            if (index < items.size && hidden(items[index]?.aweme)) items.removeAt(index)
+        } catch (_: IndexOutOfBoundsException) {
+            // A concurrent append or trim moved the range; the next pass will catch the rest.
+        }
+        index--
+    }
     return items
 }
 
