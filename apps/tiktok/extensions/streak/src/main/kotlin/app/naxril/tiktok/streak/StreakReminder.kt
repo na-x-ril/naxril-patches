@@ -50,6 +50,7 @@ private const val SEND_BUDGET_MILLIS = 45_000L
 private const val OPEN_BUDGET_MILLIS = 60_000L
 private const val WARM_UP_MILLIS = 10_000L
 private const val COLD_PROCESS_MILLIS = 30_000L
+private const val CATCH_UP_MILLIS = 6 * 60 * 60 * 1000L
 
 private const val DELIVERY_AUTO_OPEN = "auto_open"
 private const val DELIVERY_AUTO_FULL = "auto_full"
@@ -86,7 +87,7 @@ private fun onAppEntryNow(context: Context) {
     if (handles.isEmpty() || allSent(context, handles)) return
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
     val now = System.currentTimeMillis()
-    if (now < at(now, minute)) return
+    if (dueSince(now, minute) == null) return
     if (delivery() == DELIVERY_AUTO_FULL) return
     if (notifiedToday(context)) return
     if (showReminder(context)) markNotified(context)
@@ -105,7 +106,7 @@ fun onAppVisible(activity: Activity) {
     if (handles.isEmpty() || allSent(context, handles)) return
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
     val now = System.currentTimeMillis()
-    if (now < at(now, minute)) return
+    if (dueSince(now, minute) == null) return
     startSend(
         context,
         requireEnabled = true,
@@ -659,6 +660,12 @@ private fun minuteOfDay(value: String): Int? {
 
 private fun formatMinute(minute: Int): String =
     String.format(Locale.US, "%02d:%02d", minute / 60, minute % 60)
+
+/** The slot time when it has just passed, or null when the next one is still ahead or too old. */
+private fun dueSince(now: Long, minute: Int): Long? {
+    val due = at(now, minute)
+    return due.takeIf { now >= it && now - it <= CATCH_UP_MILLIS }
+}
 
 /** The minute after midnight on the day [now] falls on. */
 private fun at(now: Long, minute: Int): Long =
