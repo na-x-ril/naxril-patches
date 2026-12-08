@@ -50,7 +50,8 @@ private const val SEND_BUDGET_MILLIS = 45_000L
 private const val OPEN_BUDGET_MILLIS = 60_000L
 private const val WARM_UP_MILLIS = 10_000L
 private const val COLD_PROCESS_MILLIS = 30_000L
-private const val CATCH_UP_MILLIS = 6 * 60 * 60 * 1000L
+private const val CATCH_UP_MILLIS = 12 * 60 * 60 * 1000L
+private const val ALARM_IN_FLIGHT_MILLIS = 2 * 60 * 1000L
 
 private const val DELIVERY_AUTO_OPEN = "auto_open"
 private const val DELIVERY_AUTO_FULL = "auto_full"
@@ -78,17 +79,26 @@ fun onAppEntry(context: Context) {
 
 private fun onAppEntryNow(context: Context) {
     cancelSendingNotification(context)
-    if (!StreakSettings.streakReminder.value) {
-        reconcile(context)
-        return
-    }
+    val enabled = StreakSettings.streakReminder.value
+    val missed = if (enabled) missedAlarm(context, CATCH_UP_MILLIS) else null
     reconcile(context)
+    if (!enabled || missed == null) return
     val handles = recipients()
     if (handles.isEmpty() || allSent(context, handles)) return
-    val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
-    val now = System.currentTimeMillis()
-    if (dueSince(now, minute) == null) return
-    if (delivery() == DELIVERY_AUTO_FULL) return
+    if (delivery() == DELIVERY_AUTO_FULL) {
+        if (autoAttemptedToday(context)) return
+        if (System.currentTimeMillis() - missed < ALARM_IN_FLIGHT_MILLIS) return
+        markAutoAttempted(context)
+        startSend(
+            context,
+            requireEnabled = true,
+            fromNotification = false,
+            force = false,
+            showToast = false,
+            remindOnFailure = true,
+        )
+        return
+    }
     if (notifiedToday(context)) return
     if (showReminder(context)) markNotified(context)
 }
@@ -104,9 +114,7 @@ fun onAppVisible(activity: Activity) {
     ) return
     val handles = recipients()
     if (handles.isEmpty() || allSent(context, handles)) return
-    val minute = minuteOfDay(StreakSettings.streakTime.value) ?: return
-    val now = System.currentTimeMillis()
-    if (dueSince(now, minute) == null) return
+    if (missedAlarm(context, CATCH_UP_MILLIS) == null) return
     startSend(
         context,
         requireEnabled = true,
@@ -138,8 +146,16 @@ fun settingsChanged(activity: Activity) {
 /** The reminder time moved: let the new slot take a fresh auto attempt today. */
 @Export
 fun timeChanged(activity: Activity) {
-    clearAutoAttempt(activity.applicationContext)
+    val context = activity.applicationContext
+    clearAutoAttempt(context)
     settingsChanged(activity)
+    context.showToast(
+        String.format(
+            Locale.getDefault(),
+            TikTokStrings.streakToastTimeRemaining,
+            durationText(remainingUntilReminder()),
+        )
+    )
 }
 
 @Export
@@ -584,6 +600,7 @@ private fun reconcile(context: Context) {
     alarms.cancel(showPendingIntent(context))
     if (!enabled) {
         cancelReminder(context)
+        clearAlarm(context)
         return
     }
     val minute = minuteOfDay(StreakSettings.streakTime.value) ?: DEFAULT_MINUTE
@@ -605,6 +622,7 @@ private fun schedule(context: Context, at: Long) {
             else ->
                 alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, show)
         }
+        rememberAlarm(context, at)
     } catch (error: Throwable) {
         Logger.warn(error) { "Streak: alarm unavailable" }
     }
@@ -661,10 +679,22 @@ private fun minuteOfDay(value: String): Int? {
 private fun formatMinute(minute: Int): String =
     String.format(Locale.US, "%02d:%02d", minute / 60, minute % 60)
 
-/** The slot time when it has just passed, or null when the next one is still ahead or too old. */
-private fun dueSince(now: Long, minute: Int): Long? {
-    val due = at(now, minute)
-    return due.takeIf { now >= it && now - it <= CATCH_UP_MILLIS }
+/** Milliseconds left to the next armed slot. */
+private fun remainingUntilReminder(): Long {
+    val minute = minuteOfDay(StreakSettings.streakTime.value) ?: DEFAULT_MINUTE
+    val now = System.currentTimeMillis()
+    return (nextTrigger(now, minute) - now).coerceAtLeast(0L)
+}
+
+private fun durationText(millis: Long): String {
+    val seconds = millis / 1000
+    return String.format(
+        Locale.US,
+        "%02d:%02d:%02d",
+        seconds / 3600,
+        (seconds % 3600) / 60,
+        seconds % 60,
+    )
 }
 
 /** The minute after midnight on the day [now] falls on. */

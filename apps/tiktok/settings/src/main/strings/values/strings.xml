@@ -226,6 +226,7 @@
     <string name="streak_toast_failed">Couldn\'t send. Tap Send again.</string>
     <string name="streak_toast_no_recipients">Add a username in Settings first.</string>
     <string name="streak_toast_already">Already sent today.</string>
+    <string name="streak_toast_time_remaining">Reminder in %1$s.</string>
     <string name="streak_toast_busy">A send is already running.</string>
     <string name="streak_toast_signed_out">Sign in to TikTok first.</string>
     <string name="streak_toast_other_account">A different account is signed in.</string>

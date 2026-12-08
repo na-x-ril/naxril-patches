@@ -226,6 +226,7 @@
     <string name="streak_toast_failed">Gagal mengirim. Ketuk Kirim lagi.</string>
     <string name="streak_toast_no_recipients">Tambahkan nama pengguna di Pengaturan dulu.</string>
     <string name="streak_toast_already">Sudah dikirim hari ini.</string>
+    <string name="streak_toast_time_remaining">Pengingat dalam %1$s.</string>
     <string name="streak_toast_busy">Pengiriman lain sedang berjalan.</string>
     <string name="streak_toast_signed_out">Masuk ke TikTok dulu.</string>
     <string name="streak_toast_other_account">Akun lain sedang masuk.</string>

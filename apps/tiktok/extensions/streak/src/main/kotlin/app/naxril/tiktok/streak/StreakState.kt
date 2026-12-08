@@ -16,6 +16,7 @@ private const val KEY_SENT_DAY = "sent_day"
 private const val KEY_SENT_HANDLES = "sent_handles"
 private const val KEY_NOTIFIED_DAY = "notified_day"
 private const val KEY_AUTO_DAY = "auto_day"
+private const val KEY_ALARM_AT = "alarm_at"
 
 /** The account the chats belong to. A different account is refused rather than guessed at. */
 @Synchronized
@@ -113,6 +114,31 @@ internal fun clearAutoAttempt(context: Context) {
         .edit()
         .remove(KEY_AUTO_DAY)
         .commit()
+}
+
+/** The slot the last schedule() armed. Catch-up uses this, not a time recomputed from the clock. */
+@Synchronized
+internal fun rememberAlarm(context: Context, at: Long) {
+    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .edit()
+        .putLong(KEY_ALARM_AT, at)
+        .commit()
+}
+
+@Synchronized
+internal fun clearAlarm(context: Context) {
+    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .edit()
+        .remove(KEY_ALARM_AT)
+        .commit()
+}
+
+/** The armed slot when it has passed but is still within the catch-up window. */
+@Synchronized
+internal fun missedAlarm(context: Context, windowMillis: Long): Long? {
+    val at = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(KEY_ALARM_AT, 0L)
+    val now = System.currentTimeMillis()
+    return at.takeIf { it != 0L && now >= it && now - it <= windowMillis }
 }
 
 internal fun today(): String =
