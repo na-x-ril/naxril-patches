@@ -10,6 +10,10 @@
   with adjustments for the Reseam runtime.
 </p>
 
+> This is the maintained successor to
+> [onlynazril-patches](https://github.com/na-x-ril/onlynazril-patches), which is
+> final and unmaintained as of v1.8.0.
+
 <p align="center">
   <a href="https://reseam.app/add/?url=https%3A%2F%2Fgithub.com%2Fna-x-ril%2Fnaxril-patches">
     <img src=".github/assets/add-to-reseam.svg" alt="Add to Reseam">

@@ -28,3 +28,5 @@ Thumbs.db
 # Local working notes.
 PLAN.md
 PORTING-STATUS.md
+graphify-out/
+.opencode/
