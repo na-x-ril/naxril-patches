@@ -104,4 +104,6 @@
     <string name="fix_login_description">Makes signing in with Google and Facebook work in the patched app.</string>
     <string name="streak_reminder">Streak reminder</string>
     <string name="streak_reminder_description">Reminds you daily and can send to chosen chats automatically when TikTok opens or straight from the alarm, keeping a DM streak going.</string>
+    <string name="debuggable">Debuggable app</string>
+    <string name="debuggable_description">Marks TikTok debuggable so ADB run-as can read its private files for on-device debugging. Do not ship a daily-driver build with this on.</string>
 </resources>

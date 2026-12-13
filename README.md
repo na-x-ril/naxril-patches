@@ -41,6 +41,7 @@ onlynazril-patches, so expect changes between minor releases.
 | App refresh rate | Sets the app's preferred display refresh rate: Default, 60, 90, or 120 fps. |
 | Copy comments without username | Copies only the comment text, without the author name. |
 | Custom font | Shows the app in the system font or a font file you choose. |
+| Debuggable app | Marks TikTok debuggable so ADB `run-as` can read its private files. Opt-in only; rebuild without it for daily use. |
 | Downloads | Saves videos and photos without the watermark when TikTok exposes the download address. |
 | Feature flag overrides | Sets TikTok's server settings and experiments by key. |
 | Feed filter | Removes ads, survey cards, LIVE items, drama videos, TikTok Shop posts, and videos outside a view- or like-count range from the feed. |

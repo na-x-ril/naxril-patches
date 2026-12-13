@@ -104,4 +104,6 @@
     <string name="fix_login_description">Membuat login dengan Google dan Facebook berfungsi di aplikasi yang sudah di-patch.</string>
     <string name="streak_reminder">Pengingat streak</string>
     <string name="streak_reminder_description">Mengingatkan Anda harian dan bisa mengirim ke obrolan pilihan otomatis saat TikTok dibuka atau langsung dari alarm, menjaga streak DM tetap berjalan.</string>
+    <string name="debuggable">Aplikasi debuggable</string>
+    <string name="debuggable_description">Menandai TikTok sebagai debuggable agar ADB run-as dapat membaca file privatnya untuk debugging di device. Jangan gunakan pada build harian.</string>
 </resources>
