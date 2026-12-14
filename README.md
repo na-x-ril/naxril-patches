@@ -27,7 +27,7 @@
 | TikTok | `com.zhiliaoapp.musically` | `48.0.3`, `48.0.4`, `48.1.2`, `48.1.3` |
 | TikTok (Asia) | `com.ss.android.ugc.trill` | `46.9.3` |
 
-The bundle targets Reseam engine `1.2.0`.
+The bundle targets Reseam engine `1.5.0`.
 
 This is the first public port. Behavior and defaults are being aligned with
 onlynazril-patches, so expect changes between minor releases.
@@ -81,7 +81,7 @@ Requirements:
 
 - JDK 17
 - Android SDK, with `ANDROID_HOME` set
-- Reseam CLI `1.2.0` on `PATH`, or `RESEAM_BIN` pointing to it
+- Reseam CLI `1.5.0` on `PATH`, or `RESEAM_BIN` pointing to it
 
 ```bash
 ./gradlew bundle
