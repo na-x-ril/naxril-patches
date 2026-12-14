@@ -173,6 +173,17 @@
     <string name="streak_reminder_summary">Menampilkan notifikasi pada waktu di bawah. Ketuk Kirim di notifikasi untuk menjaga streak DM tetap berjalan.</string>
     <string name="streak_recipients">Siapa yang dikirimi</string>
     <string name="streak_recipients_summary">Satu nama pengguna TikTok per baris, atau dipisahkan koma. Obrolan harus sudah ada. Obrolan grup belum didukung.</string>
+    <string name="streak_recipient_pick">Pilih yang dikirimi</string>
+    <string name="streak_recipient_pick_summary">Pilih dari kontak pesan Anda, tanpa mengetik nama pengguna.</string>
+    <string name="streak_recipients_pick_title">Pilih yang dikirimi</string>
+    <string name="streak_recipients_pick_empty">Belum ada kontak pesan. Buka obrolan di TikTok dulu.</string>
+    <string name="streak_recipients_pick_save">Simpan</string>
+    <string name="streak_recipients_pick_search_hint">Cari kontak</string>
+    <string name="streak_recipients_pick_no_match">Tidak ada kontak yang cocok dengan pencarian Anda.</string>
+    <string name="streak_recipients_pick_selected">%1$d terpilih</string>
+    <string name="streak_recipients_pick_chip_all">Semua</string>
+    <string name="streak_recipients_pick_chip_friends">Teman</string>
+
     <string name="streak_time">Waktu pengingat</string>
     <string name="streak_time_summary">Waktu dalam format HH:mm, mengikuti zona waktu ponsel. Alarm memakai alarm jam sistem dan membangunkan ponsel pada waktu ini.</string>
     <string name="streak_pick_time">Waktu pengingat</string>

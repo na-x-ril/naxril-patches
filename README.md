@@ -58,7 +58,7 @@ onlynazril-patches, so expect changes between minor releases.
 | Reseam settings button | Adds a button to the Profile tab that opens Reseam Settings. |
 | Resume playback | Continues a video from the position TikTok stored, with start and end skips. |
 | Speed up only | Holding the like or comment button only speeds the video up. It no longer likes or opens the comments; a tap still does. |
-| Streak reminder | Sends a daily reminder and can message chosen chats automatically when TikTok opens or straight from the alarm. Manual mode still waits for a tap. |
+| Streak reminder | Sends a daily reminder and can message chosen chats automatically when TikTok opens or straight from the alarm. Manual mode still waits for a tap. Recipients can be picked from message contacts. |
 
 Most patches have their own setting. After patching, open the gear on the Profile tab to reach them.
 No login required, Always auto-translate comments and Remove contacts access popup are always on and have no setting row.

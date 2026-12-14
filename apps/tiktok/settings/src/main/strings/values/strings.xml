@@ -173,6 +173,17 @@
     <string name="streak_reminder_summary">Shows a notification at the time below. Tap Send in the notification to keep your DM streak going.</string>
     <string name="streak_recipients">Who to message</string>
     <string name="streak_recipients_summary">One TikTok username per line, or separated by commas. The chat must already exist. Group chats are not supported yet.</string>
+    <string name="streak_recipient_pick">Pick who to message</string>
+    <string name="streak_recipient_pick_summary">Choose from your message contacts instead of typing usernames.</string>
+    <string name="streak_recipients_pick_title">Pick who to message</string>
+    <string name="streak_recipients_pick_empty">No message contacts yet. Open a chat in TikTok first.</string>
+    <string name="streak_recipients_pick_save">Save</string>
+    <string name="streak_recipients_pick_search_hint">Search contacts</string>
+    <string name="streak_recipients_pick_no_match">No contacts match your search.</string>
+    <string name="streak_recipients_pick_selected">%1$d selected</string>
+    <string name="streak_recipients_pick_chip_all">All</string>
+    <string name="streak_recipients_pick_chip_friends">Friends</string>
+
     <string name="streak_time">When to remind</string>
     <string name="streak_time_summary">Time of day as HH:mm, in the phone\'s time zone. The alarm uses the system alarm clock and wakes the phone at this time.</string>
     <string name="streak_pick_time">When to remind</string>

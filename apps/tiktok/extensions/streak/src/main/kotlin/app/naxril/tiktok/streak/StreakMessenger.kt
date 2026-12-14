@@ -19,6 +19,7 @@ import android.os.Looper
 import android.os.SystemClock
 import app.naxril.bundle.Logger
 import app.reseam.runtime.Export
+import org.json.JSONObject
 import java.lang.reflect.Modifier
 import java.lang.reflect.Proxy
 import java.util.concurrent.CountDownLatch
@@ -57,6 +58,14 @@ fun messagingReady(core: Any?, chat: Any?): Boolean = false
 
 /** A chat to message: its TikTok conversation id and the account it belongs to. */
 internal data class Contact(val uid: String, val name: String?)
+
+/** A message contact for the recipient picker: handle, nickname, avatar url, mutual-follow flag. */
+internal data class MessageContact(
+    val handle: String,
+    val nickname: String?,
+    val avatarUrl: String?,
+    val mutual: Boolean,
+)
 
 /** Starts TikTok's IM service, creating it on first use. */
 internal fun startMessaging(): Any? =
@@ -208,6 +217,64 @@ internal fun findContact(context: Context, selfUid: String, handle: String): Con
 
 internal fun conversationFor(context: Context, selfUid: String, handle: String): String? =
     findContact(context, selfUid, handle)?.let { conversationId(selfUid, it.uid) }
+
+/** Every message contact, excluding the signed-in account itself. */
+internal fun messageContacts(context: Context, selfUid: String): List<MessageContact> {
+    val file = context.getDatabasePath("db_im_contact-$selfUid")
+    if (!file.isFile) return emptyList()
+    var database: SQLiteDatabase? = null
+    return try {
+        database =
+            SQLiteDatabase.openDatabase(
+                file.path,
+                null,
+                SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS,
+            )
+        database
+            .rawQuery(
+                "SELECT UNIQUE_ID, NICK_NAME, AVATAR_THUMB, FOLLOW_STATUS, FOLLOWER_STATUS " +
+                    "FROM IM_USER_BASE_INFO " +
+                    "WHERE UNIQUE_ID IS NOT NULL AND UNIQUE_ID != '' AND UID != ? " +
+                    "ORDER BY (NICK_NAME IS NULL OR NICK_NAME = ''), " +
+                    "NICK_NAME COLLATE NOCASE, UNIQUE_ID COLLATE NOCASE LIMIT 1000",
+                arrayOf(selfUid),
+            )
+            .use { row: Cursor ->
+                val contacts = mutableListOf<MessageContact>()
+                while (row.moveToNext()) {
+                    val handle = row.getString(0)
+                    if (!handle.isNullOrBlank()) {
+                        contacts +=
+                            MessageContact(
+                                handle,
+                                row.getString(1),
+                                avatarUrl(row.getString(2)),
+                                row.getInt(3) == 2 && row.getInt(4) == 1,
+                            )
+                    }
+                }
+                contacts
+            }
+    } catch (error: RuntimeException) {
+        Logger.info(error) { "Streak: contact list unreadable" }
+        emptyList()
+    } finally {
+        database?.close()
+    }
+}
+
+/** The first http url in an avatar column's JSON, or null when it carries none. */
+private fun avatarUrl(raw: String?): String? =
+    runCatching {
+        if (raw.isNullOrBlank()) {
+            null
+        } else {
+            val list = JSONObject(raw).optJSONArray("url_list") ?: return@runCatching null
+            (0 until list.length())
+                .mapNotNull { list.optString(it).takeIf { url -> url.startsWith("http") } }
+                .firstOrNull()
+        }
+    }.getOrNull()
 
 /** Hands one message to TikTok's notification quick reply, called on the main thread. */
 internal fun deliver(

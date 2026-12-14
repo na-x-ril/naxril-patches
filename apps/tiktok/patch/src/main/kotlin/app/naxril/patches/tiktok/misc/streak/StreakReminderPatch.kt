@@ -33,6 +33,7 @@ import app.naxril.patches.tiktok.core.tiktokSettings
 import app.naxril.tiktok.settings.StreakSettings
 import app.naxril.tiktok.settings.TikTokStrings
 import app.naxril.tiktok.streak.bindings.StreakMessenger
+import app.naxril.tiktok.streak.bindings.StreakRecipientPicker
 import app.naxril.tiktok.streak.bindings.StreakReminder
 import app.naxril.tiktok.streak.bindings.StreakStickers
 
@@ -62,6 +63,7 @@ val streakReminder =
                 TikTokStrings.sectionStreak,
                 StreakSettings.streakReminder,
                 StreakSettings.streakRecipients,
+                StreakSettings.streakRecipientPick,
                 StreakSettings.streakPickTime,
                 StreakSettings.streakDelivery,
                 StreakSettings.streakMessageType,
@@ -160,6 +162,7 @@ val streakReminder =
             onResume.before { call(StreakReminder.onAppVisible, thisObject) }
 
             enabledWhile(StreakSettings.streakRecipients, StreakSettings.streakReminder)
+            enabledWhile(StreakSettings.streakRecipientPick, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakPickTime, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakDelivery, StreakSettings.streakReminder)
             enabledWhile(StreakSettings.streakMessageType, StreakSettings.streakReminder)
@@ -191,6 +194,9 @@ val streakReminder =
             }
             onAction(StreakSettings.streakPickTime) {
                 StreakReminder.pickTime(activity)
+            }
+            onAction(StreakSettings.streakRecipientPick) {
+                StreakRecipientPicker.pickRecipients(activity)
             }
             onAction(StreakSettings.streakStickerPick) {
                 StreakStickers.pick(activity)

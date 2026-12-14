@@ -643,15 +643,15 @@ private fun setReceiverEnabled(context: Context, enabled: Boolean) {
     }
 }
 
-private fun recipients(): List<String> = handlesOf(StreakSettings.streakRecipients.value)
+internal fun recipients(): List<String> = handlesOf(StreakSettings.streakRecipients.value)
 
-private fun handlesOf(value: String): List<String> =
+internal fun handlesOf(value: String): List<String> =
     value
         .split(Regex("[,\\r\\n]+"))
         .mapNotNull { handleOf(it) }
         .distinct()
 
-private fun handleOf(entry: String): String? {
+internal fun handleOf(entry: String): String? {
     var text = entry.trim()
     if (text.isEmpty()) return null
     if (text.startsWith("http:", true) || text.startsWith("https:", true)) {

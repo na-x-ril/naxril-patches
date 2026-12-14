@@ -134,6 +134,7 @@ object StreakSettings : SettingsGroup(TikTokStrings) {
             icon = Vector.lucide("users"),
             takesEffect = TakesEffect.IMMEDIATELY,
         )
+    val streakRecipientPick by action(icon = Vector.lucide("contact-round"))
     val streakTime by
         text(
             default = "12:00",
