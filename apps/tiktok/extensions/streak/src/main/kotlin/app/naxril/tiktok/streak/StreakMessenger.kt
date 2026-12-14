@@ -153,7 +153,9 @@ internal fun awaitReady(context: Context, deadline: Long): Boolean {
         if (now >= deadline) return false
         if (!kicked && now - started >= KICK_AFTER_MILLIS) {
             kicked = true
-            kickMessaging(context)
+            // The start task is TikTok code with no timeout of its own; never block the send
+            // worker on it. Polling continues until the deadline either way.
+            Thread({ kickMessaging(context) }, "naxril-streak-kick").start()
         }
         SystemClock.sleep(POLL_MILLIS)
     }
@@ -164,8 +166,15 @@ internal fun prepareMessaging(context: Context, deadline: Long, cold: Boolean): 
     val service = startMessaging()
     if (!startedHere && (cold || !isReady())) {
         startedHere = true
-        initializeMessaging(service)
-        kickMessaging(context)
+        // Init is TikTok code that can block indefinitely in a cold process; keep it off the send
+        // worker so the deadline in awaitReady always bounds the attempt.
+        Thread(
+            {
+                initializeMessaging(service)
+                kickMessaging(context)
+            },
+            "naxril-streak-init",
+        ).start()
     }
     return awaitReady(context, deadline)
 }
